@@ -7,10 +7,8 @@ import {
   Bot,
   Briefcase,
   Building2,
-  Calendar,
   Compass,
   Layers,
-  MapPin,
   Sparkles,
   TrendingUp,
 } from "lucide-react";
@@ -19,19 +17,14 @@ import {
   COMPARISON_ROWS,
   RELATED_COMPANIES,
 } from "@/lib/home-trending-data";
-import { PM_EVENTS } from "@/lib/pm-data";
-import { CONSULTING_EVENTS } from "@/lib/consulting-data";
-import { DRIVE_RESOURCES } from "@/lib/drive-resources";
 import { usePortal } from "@/lib/portal-context";
 
 export default function HomePage() {
-  const { setActiveCase, setActiveEvent, registeredEventIds, askAiWithPrompt } =
-    usePortal();
+  const { setActiveCase, askAiWithPrompt } = usePortal();
 
   const featuredCase =
     ALL_CASE_STUDIES.find((c) => c.featured) || ALL_CASE_STUDIES[0];
   const editorialPicks = ALL_CASE_STUDIES.slice(0, 3);
-  const upcomingEvents = [PM_EVENTS[0], CONSULTING_EVENTS[0], CONSULTING_EVENTS[1]];
 
   return (
     <div className="pb-10">
@@ -53,9 +46,9 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-4 max-w-xl text-base leading-relaxed text-mist-200">
-              Roadmaps, real case studies, winning competition decks, workshops,
-              and AI-guided interview prep — built by ProdCon for students at
-              MANIT Bhopal.
+              Structured roadmaps, real case walkthroughs, frameworks, and
+              AI-guided interview prep — built by ProdCon for students at MANIT
+              Bhopal.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -94,19 +87,19 @@ export default function HomePage() {
 
               <div className="absolute left-2 top-3 rounded-2xl border border-white/20 bg-white px-4 py-2.5 text-plum-950 shadow-xl">
                 <p className="font-display text-xl font-bold text-plum-800">
-                  {DRIVE_RESOURCES.length}+
+                  {ALL_CASE_STUDIES.length}+
                 </p>
                 <p className="text-[11px] font-semibold text-slate-600">
-                  Drive Books &amp; Decks
+                  Case Walkthroughs
                 </p>
               </div>
 
               <div className="absolute right-0 top-24 rounded-2xl border border-white/20 bg-white px-4 py-2.5 text-plum-950 shadow-xl">
                 <p className="font-display text-xl font-bold text-plum-800">
-                  20+
+                  18
                 </p>
                 <p className="text-[11px] font-semibold text-slate-600">
-                  Workshops &amp; Sprints
+                  Roadmap Modules
                 </p>
               </div>
 
@@ -355,7 +348,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* 3 Editorial Cards (matching user's screenshot!) */}
+          {/* 3 Editorial Cards */}
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             {editorialPicks.map((c) => (
               <article
@@ -389,62 +382,6 @@ export default function HomePage() {
                 </div>
               </article>
             ))}
-          </div>
-        </section>
-
-        {/* UPCOMING EVENTS */}
-        <section>
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <h2 className="font-display text-2xl font-bold text-plum-900 dark:text-white">
-                Upcoming Events
-              </h2>
-              <p className="mt-1 text-sm text-slate-600 dark:text-mist-300">
-                Workshops, bootcamps &amp; alumni sessions hosted at MANIT Bhopal.
-              </p>
-            </div>
-            <Link
-              href="/resources#workshops"
-              className="inline-flex items-center gap-1 text-sm font-bold text-plum-800 hover:text-gold-600 dark:text-gold-400"
-            >
-              View all <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="mt-5 grid gap-5 md:grid-cols-3">
-            {upcomingEvents.map((ev) => {
-              const isReg = registeredEventIds.includes(ev.id);
-              return (
-                <div
-                  key={ev.id}
-                  className="flex flex-col justify-between rounded-2xl border border-mist-300 bg-white p-5 shadow-card dark:border-plum-800 dark:bg-[#1b0b1a]"
-                >
-                  <div>
-                    <span className="inline-block rounded-full bg-gold-500/20 px-2.5 py-0.5 text-[11px] font-bold text-plum-900 dark:text-gold-300">
-                      {ev.category}
-                    </span>
-                    <h3 className="mt-3 font-display text-base font-bold text-plum-900 dark:text-white">
-                      {ev.title}
-                    </h3>
-                    <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-600 dark:text-mist-300">
-                      <Calendar className="h-3.5 w-3.5 text-gold-600 dark:text-gold-400" />
-                      {ev.day} {ev.month} • {ev.time}
-                    </p>
-                    <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500 dark:text-mist-400">
-                      <MapPin className="h-3.5 w-3.5 text-plum-700 dark:text-gold-400" />
-                      {ev.venue}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setActiveEvent(ev)}
-                    className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-plum-800 hover:text-gold-600 dark:text-gold-400"
-                  >
-                    {isReg ? "Registered ✓" : "Register →"}
-                  </button>
-                </div>
-              );
-            })}
           </div>
         </section>
       </div>

@@ -3,8 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   Bot,
-  ExternalLink,
-  FileText,
   KeyRound,
   Send,
   Sparkles,
@@ -12,20 +10,11 @@ import {
 } from "lucide-react";
 import { usePortal } from "@/lib/portal-context";
 
-interface ChatResource {
-  id: string;
-  name: string;
-  url: string;
-  folderName: string;
-  fileType: string;
-}
-
 interface ChatMessage {
   id: string;
   role: "user" | "assistant";
   text: string;
   mode?: "gemini" | "built-in";
-  resources?: ChatResource[];
   suggestions?: string[];
 }
 
@@ -35,7 +24,7 @@ const STARTER_PROMPTS = [
   "Explain MECE & Issue Trees",
   "How do I write a PRD?",
   "How to approach guesstimates?",
-  "Recommend beginner casebooks",
+  "Explain RICE prioritization",
 ];
 
 function formatMessageLine(line: string) {
@@ -75,7 +64,7 @@ export function AiMentorWidget() {
     {
       id: "welcome",
       role: "assistant",
-      text: "Hi! I'm **ProdCon AI Mentor** for MANIT Bhopal. Ask me basic questions on Product Management, Consulting frameworks, Guesstimates, PRDs, or finding the right PDF in our 97-file Drive library!",
+      text: "Hi! I'm **ProdCon AI Mentor** for MANIT Bhopal. Ask me basic questions on Product Management, Consulting frameworks, Guesstimates, PRDs, or case study strategy!",
       mode: "built-in",
       suggestions: STARTER_PROMPTS.slice(0, 4),
     },
@@ -127,7 +116,6 @@ export function AiMentorWidget() {
           data.answer ||
           "Sorry, I could not generate an answer. Please try rephrasing your question.",
         mode: data.mode,
-        resources: data.resources || [],
         suggestions: data.suggestions || [],
       };
       setMessages((prev) => [...prev, botMsg]);
@@ -265,30 +253,6 @@ export function AiMentorWidget() {
                       <p key={i}>{formatMessageLine(line)}</p>
                     ))}
                   </div>
-
-                  {/* Recommended Drive PDFs */}
-                  {msg.resources && msg.resources.length > 0 && (
-                    <div className="mt-2.5 space-y-1.5 border-t border-mist-200 pt-2 dark:border-plum-800">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-plum-700 dark:text-gold-400">
-                        Recommended ProdCon Drive Files
-                      </p>
-                      {msg.resources.map((res) => (
-                        <a
-                          key={res.id}
-                          href={res.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center justify-between gap-2 rounded-lg border border-mist-200 bg-mist-50 px-2.5 py-1.5 text-[11px] font-medium text-plum-900 transition hover:border-gold-500 dark:border-plum-700 dark:bg-plum-900/60 dark:text-mist-100"
-                        >
-                          <span className="flex min-w-0 items-center gap-1.5 truncate">
-                            <FileText className="h-3.5 w-3.5 shrink-0 text-gold-600 dark:text-gold-400" />
-                            <span className="truncate">{res.name}</span>
-                          </span>
-                          <ExternalLink className="h-3 w-3 shrink-0 text-slate-400" />
-                        </a>
-                      ))}
-                    </div>
-                  )}
                 </div>
 
                 {/* Follow-up suggestions */}

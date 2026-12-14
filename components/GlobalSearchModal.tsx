@@ -2,19 +2,11 @@
 
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  BookOpen,
-  ExternalLink,
-  FileText,
-  Search,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { BookOpen, Layers, Search, Sparkles, X } from "lucide-react";
 import { usePortal } from "@/lib/portal-context";
 import { ALL_CASE_STUDIES } from "@/lib/home-trending-data";
-import { DRIVE_RESOURCES } from "@/lib/drive-resources";
-import { PM_CHEAT_SHEET } from "@/lib/pm-data";
-import { CONSULTING_CHEAT_SHEET } from "@/lib/consulting-data";
+import { PM_CHEAT_SHEET, PM_ROADMAP } from "@/lib/pm-data";
+import { CONSULTING_CHEAT_SHEET, CONSULTING_ROADMAP } from "@/lib/consulting-data";
 
 export function GlobalSearchModal() {
   const { searchOpen, setSearchOpen, setActiveCase, askAiWithPrompt } =
@@ -33,6 +25,30 @@ export function GlobalSearchModal() {
         c.track.toLowerCase().includes(q)
     ).slice(0, 4);
 
+    const modules = [
+      ...PM_ROADMAP.flatMap((tier) =>
+        tier.modules.map((m) => ({
+          ...m,
+          level: tier.level,
+          track: "PM" as const,
+        }))
+      ),
+      ...CONSULTING_ROADMAP.flatMap((tier) =>
+        tier.modules.map((m) => ({
+          ...m,
+          level: tier.level,
+          track: "Consulting" as const,
+        }))
+      ),
+    ]
+      .filter(
+        (m) =>
+          !q ||
+          m.title.toLowerCase().includes(q) ||
+          m.summary.toLowerCase().includes(q)
+      )
+      .slice(0, 4);
+
     const terms = [
       ...PM_CHEAT_SHEET.map((t) => ({ ...t, track: "PM" as const })),
       ...CONSULTING_CHEAT_SHEET.map((t) => ({
@@ -48,21 +64,16 @@ export function GlobalSearchModal() {
       )
       .slice(0, 4);
 
-    const files = DRIVE_RESOURCES.filter(
-      (f) =>
-        !q ||
-        f.name.toLowerCase().includes(q) ||
-        f.folderName.toLowerCase().includes(q) ||
-        f.tags.some((tag) => tag.toLowerCase().includes(q))
-    ).slice(0, 6);
-
-    return { cases, terms, files };
+    return { cases, modules, terms };
   }, [query]);
 
   if (!searchOpen) return null;
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Global Search"
       className="fixed inset-0 z-50 flex items-start justify-center bg-plum-950/70 p-4 pt-16 backdrop-blur-sm"
       onClick={() => setSearchOpen(false)}
     >
@@ -76,11 +87,12 @@ export function GlobalSearchModal() {
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search case studies, MECE, RICE, Zepto, IIM casebooks, HelloPM..."
+            placeholder="Search case studies, roadmap modules, MECE, RICE, Zepto..."
             className="flex-1 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-white"
           />
           <button
             type="button"
+            aria-label="Close search"
             onClick={() => setSearchOpen(false)}
             className="rounded-lg p-1 text-slate-400 hover:bg-mist-100 hover:text-slate-700 dark:hover:bg-plum-800"
           >
@@ -126,37 +138,39 @@ export function GlobalSearchModal() {
             )}
           </div>
 
-          {/* Drive Resources */}
+          {/* Roadmap Modules */}
           <div>
             <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-plum-600 dark:text-gold-400">
-              Google Drive Books &amp; Winning Decks ({DRIVE_RESOURCES.length}{" "}
-              Total)
+              Roadmap Modules
             </p>
-            {results.files.length === 0 ? (
-              <p className="text-xs text-slate-500">No matching Drive files.</p>
+            {results.modules.length === 0 ? (
+              <p className="text-xs text-slate-500">No matching modules.</p>
             ) : (
               <div className="space-y-1.5">
-                {results.files.map((f) => (
-                  <a
-                    key={f.id}
-                    href={f.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-xl border border-transparent px-3 py-2 transition hover:border-mist-300 hover:bg-mist-50 dark:hover:border-plum-700 dark:hover:bg-plum-900/50"
+                {results.modules.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => {
+                      setSearchOpen(false);
+                      router.push(
+                        m.track === "PM" ? "/pm#roadmap" : "/consulting#roadmap"
+                      );
+                    }}
+                    className="flex w-full items-center justify-between rounded-xl border border-transparent px-3 py-2 text-left transition hover:border-mist-300 hover:bg-mist-50 dark:hover:border-plum-700 dark:hover:bg-plum-900/50"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <FileText className="h-4 w-4 shrink-0 text-plum-700 dark:text-gold-400" />
+                      <Layers className="h-4 w-4 shrink-0 text-plum-700 dark:text-gold-400" />
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-slate-800 dark:text-white">
-                          {f.name}
+                          {m.title}
                         </p>
                         <p className="text-xs text-slate-500 dark:text-mist-300">
-                          {f.folderName} • {f.fileType}
+                          {m.track} • {m.level} • {m.duration}
                         </p>
                       </div>
                     </div>
-                    <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                  </a>
+                  </button>
                 ))}
               </div>
             )}
@@ -214,8 +228,8 @@ export function GlobalSearchModal() {
 
         <div className="flex items-center justify-between border-t border-mist-200 bg-mist-50 px-4 py-2 text-[11px] text-slate-500 dark:border-plum-800 dark:bg-plum-950 dark:text-mist-400">
           <span className="flex items-center gap-1">
-            <BookOpen className="h-3.5 w-3.5" /> Searching roadmaps, cases &amp; 97
-            Drive files
+            <BookOpen className="h-3.5 w-3.5" /> Searching roadmaps, cases &amp;
+            cheat sheets
           </span>
           <span>ESC to close</span>
         </div>

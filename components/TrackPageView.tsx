@@ -5,14 +5,10 @@ import Link from "next/link";
 import {
   ArrowRight,
   Bot,
-  Calendar,
   CheckCircle2,
   Circle,
   Download,
-  ExternalLink,
-  FileText,
   HelpCircle,
-  MapPin,
   RotateCcw,
   Search,
   Sparkles,
@@ -21,12 +17,10 @@ import {
 import {
   CaseStudy,
   CheatSheetTerm,
-  ClubEvent,
   QuizQuestion,
   RoadmapTier,
   Track,
 } from "@/lib/types";
-import { DRIVE_RESOURCES, getDriveResourcesByIds } from "@/lib/drive-resources";
 import { usePortal } from "@/lib/portal-context";
 
 interface TrackPageViewProps {
@@ -35,7 +29,6 @@ interface TrackPageViewProps {
   subtitle: string;
   roadmap: RoadmapTier[];
   cases: CaseStudy[];
-  events: ClubEvent[];
   cheatSheet: CheatSheetTerm[];
   quiz: QuizQuestion[];
 }
@@ -64,14 +57,11 @@ export function TrackPageView({
   subtitle,
   roadmap,
   cases,
-  events,
   cheatSheet,
   quiz,
 }: TrackPageViewProps) {
   const {
     setActiveCase,
-    setActiveEvent,
-    registeredEventIds,
     completedModuleIds,
     toggleModuleComplete,
     askAiWithPrompt,
@@ -96,17 +86,6 @@ export function TrackPageView({
         item.category.toLowerCase().includes(q)
     );
   }, [cheatSheet, termQuery]);
-
-  const trackDriveVault = useMemo(() => {
-    const targetFolders =
-      track === "pm"
-        ? ["pm-resources", "ace-case-competitions"]
-        : ["consulting-casebooks", "guesstimates", "industry-finance"];
-    return DRIVE_RESOURCES.filter((r) => targetFolders.includes(r.folderKey)).slice(
-      0,
-      8
-    );
-  }, [track]);
 
   const totalModules = roadmap.reduce((acc, t) => acc + t.modules.length, 0);
   const completedCount = roadmap
@@ -223,10 +202,8 @@ export function TrackPageView({
             {[
               { href: "#roadmap", label: "Roadmap" },
               { href: "#case-studies", label: "Case Studies" },
-              { href: "#events", label: "Events" },
               { href: "#cheat-sheet", label: "Cheat Sheet" },
               { href: "#quiz", label: "Quiz" },
-              { href: "#drive-vault", label: "Drive Library" },
             ].map((pill) => (
               <a
                 key={pill.href}
@@ -253,7 +230,7 @@ export function TrackPageView({
                 <span className="font-semibold text-plum-800 dark:text-gold-400">
                   Open modules
                 </span>{" "}
-                for syllabus, deliverables &amp; Drive PDFs.
+                for syllabus &amp; hands-on deliverables.
               </p>
             </div>
             <button
@@ -395,89 +372,7 @@ export function TrackPageView({
           </div>
         </section>
 
-        {/* 3. Events & Workshops */}
-        <section id="events" className="scroll-mt-20">
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <h2 className="font-display text-2xl font-bold text-plum-900 dark:text-white">
-                3. Events &amp; Workshops
-              </h2>
-              <p className="mt-1 text-sm text-slate-600 dark:text-mist-300">
-                Hands-on MANIT Bhopal sessions, teardowns &amp; practice sprints.
-              </p>
-            </div>
-            <Link
-              href="/resources#workshops"
-              className="inline-flex items-center gap-1 text-sm font-bold text-plum-800 hover:text-gold-600 dark:text-gold-400"
-            >
-              View calendar <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="mt-5 space-y-3">
-            {events.map((ev) => {
-              const isRegistered = registeredEventIds.includes(ev.id);
-              return (
-                <div
-                  key={ev.id}
-                  className="flex flex-col justify-between gap-4 rounded-2xl border border-mist-300 bg-white p-4 shadow-card sm:flex-row sm:items-center dark:border-plum-800 dark:bg-[#1b0b1a]"
-                >
-                  <div className="flex items-center gap-4">
-                    <div
-                      className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl font-display ${
-                        track === "pm"
-                          ? "bg-plum-800 text-gold-300"
-                          : "bg-gold-500 text-plum-950"
-                      }`}
-                    >
-                      <span className="text-lg font-bold leading-none">
-                        {ev.day}
-                      </span>
-                      <span className="mt-0.5 text-[10px] font-bold uppercase tracking-wider">
-                        {ev.month}
-                      </span>
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="rounded bg-mist-100 px-2 py-0.5 text-[10px] font-bold uppercase text-plum-800 dark:bg-plum-800 dark:text-gold-300">
-                          {ev.category}
-                        </span>
-                        <span className="flex items-center gap-1 text-xs text-slate-500 dark:text-mist-300">
-                          <Calendar className="h-3 w-3" /> {ev.time}
-                        </span>
-                      </div>
-                      <h3 className="mt-1 font-display text-base font-bold text-plum-900 dark:text-white">
-                        {ev.title}
-                      </h3>
-                      <p className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-mist-300">
-                        <span>{ev.details}</span>
-                        <span>•</span>
-                        <span className="inline-flex items-center gap-1 font-medium">
-                          <MapPin className="h-3 w-3 text-gold-600 dark:text-gold-400" />
-                          {ev.venue}
-                        </span>
-                      </p>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setActiveEvent(ev)}
-                    className={`shrink-0 rounded-xl px-4 py-2 text-xs font-bold transition ${
-                      isRegistered
-                        ? "border border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                        : "bg-plum-800 text-white hover:bg-plum-700 dark:bg-gold-500 dark:text-plum-950 dark:hover:bg-gold-400"
-                    }`}
-                  >
-                    {isRegistered ? "Registered ✓" : "Register"}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* 4 & 5. Cheat Sheet / Keywords + Quick Quiz */}
+        {/* 3 & 4. Cheat Sheet / Keywords + Quick Quiz */}
         <section className="grid gap-8 lg:grid-cols-12">
           {/* Cheat Sheet */}
           <div
@@ -487,7 +382,7 @@ export function TrackPageView({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="font-display text-xl font-bold text-plum-900 dark:text-white">
-                  4. Cheat Sheet / Keywords
+                  3. Cheat Sheet / Keywords
                 </h2>
                 <p className="text-xs text-slate-600 dark:text-mist-300">
                   {cheatSheet.length} high-yield terms for rapid interview prep
@@ -553,7 +448,7 @@ export function TrackPageView({
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="font-display text-xl font-bold text-plum-900 dark:text-white">
-                    5. Quick Quiz
+                    4. Quick Quiz
                   </h2>
                   <p className="text-xs text-slate-600 dark:text-mist-300">
                     Optional • {quiz.length} questions • instant score
@@ -721,52 +616,6 @@ export function TrackPageView({
             </div>
           </div>
         </section>
-
-        {/* Drive Highlights for this Track */}
-        <section id="drive-vault" className="scroll-mt-20">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="font-display text-xl font-bold text-plum-900 dark:text-white">
-                Curated {title} PDFs &amp; Books from ProdCon Drive
-              </h2>
-              <p className="text-xs text-slate-600 dark:text-mist-300">
-                Direct links from MANIT&apos;s official ProdCon Google Drive
-                archive.
-              </p>
-            </div>
-            <Link
-              href="/resources#drive-vault"
-              className="inline-flex items-center gap-1 text-xs font-bold text-plum-800 hover:text-gold-600 dark:text-gold-400"
-            >
-              Browse all 97 files <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {trackDriveVault.map((file) => (
-              <a
-                key={file.id}
-                href={file.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col justify-between rounded-xl border border-mist-300 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-gold-500 dark:border-plum-800 dark:bg-[#1b0b1a]"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-[10px] font-bold uppercase text-plum-700 dark:text-gold-400">
-                    <span>{file.fileType}</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
-                  </div>
-                  <p className="mt-2 line-clamp-2 text-sm font-semibold text-plum-900 dark:text-white">
-                    {file.name}
-                  </p>
-                </div>
-                <p className="mt-3 text-[11px] text-slate-500 dark:text-mist-400">
-                  {file.folderName}
-                </p>
-              </a>
-            ))}
-          </div>
-        </section>
       </div>
 
       {/* Module Syllabus Drawer/Modal */}
@@ -809,7 +658,6 @@ export function TrackPageView({
             <div className="space-y-4 p-6">
               {selectedTier.modules.map((mod) => {
                 const done = completedModuleIds.includes(mod.id);
-                const files = getDriveResourcesByIds(mod.driveResourceIds);
                 return (
                   <div
                     key={mod.id}
@@ -867,26 +715,6 @@ export function TrackPageView({
                     <div className="mt-3 rounded-xl border border-gold-400/40 bg-gold-50/80 px-3 py-2 text-xs text-plum-950 dark:bg-plum-950/70 dark:text-gold-200">
                       <strong>Hands-on Exercise:</strong> {mod.deliverable}
                     </div>
-
-                    {files.length > 0 && (
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {files.map((f) => (
-                          <a
-                            key={f.id}
-                            href={f.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-mist-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-plum-800 transition hover:border-gold-500 dark:border-plum-700 dark:bg-plum-900 dark:text-white"
-                          >
-                            <FileText className="h-3.5 w-3.5 text-gold-600 dark:text-gold-400" />
-                            <span className="max-w-[200px] truncate">
-                              {f.name}
-                            </span>
-                            <ExternalLink className="h-3 w-3 text-slate-400" />
-                          </a>
-                        ))}
-                      </div>
-                    )}
                   </div>
                 );
               })}

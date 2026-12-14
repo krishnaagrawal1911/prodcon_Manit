@@ -5,21 +5,16 @@ import {
   Bot,
   Calendar,
   CheckCircle2,
-  ExternalLink,
-  FileText,
   MapPin,
   Sparkles,
   X,
 } from "lucide-react";
 import { usePortal } from "@/lib/portal-context";
-import { getDriveResourcesByIds } from "@/lib/drive-resources";
 import { MANIT_BRANCHES, MANIT_YEARS } from "@/lib/storage-types";
 
 export function CaseStudyModal() {
   const { activeCase, setActiveCase, askAiWithPrompt } = usePortal();
   if (!activeCase) return null;
-
-  const attachedFiles = getDriveResourcesByIds(activeCase.driveResourceIds);
 
   return (
     <div
@@ -129,31 +124,6 @@ export function CaseStudyModal() {
               ))}
             </ul>
           </div>
-
-          {attachedFiles.length > 0 && (
-            <div>
-              <h3 className="font-display text-base font-bold text-plum-900 dark:text-white">
-                Reference Decks in ProdCon Drive
-              </h3>
-              <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
-                {attachedFiles.map((file) => (
-                  <a
-                    key={file.id}
-                    href={file.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-2 rounded-xl border border-mist-300 bg-mist-50 px-3.5 py-2.5 text-xs font-semibold text-plum-900 transition hover:border-gold-500 dark:border-plum-700 dark:bg-plum-900/40 dark:text-white"
-                  >
-                    <span className="flex min-w-0 items-center gap-2">
-                      <FileText className="h-4 w-4 shrink-0 text-gold-600 dark:text-gold-400" />
-                      <span className="truncate">{file.name}</span>
-                    </span>
-                    <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-mist-200 pt-4 dark:border-plum-800">
             <button

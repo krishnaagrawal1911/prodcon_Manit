@@ -18,6 +18,7 @@ const NAV_LINKS = [
   { href: "/pm", label: "Product Management" },
   { href: "/consulting", label: "Consulting" },
   { href: "/trending", label: "Trending Cases" },
+  { href: "/events", label: "Events" },
   { href: "/resources", label: "Resources" },
 ];
 
@@ -61,7 +62,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold transition-colors xl:px-3 ${
+                className={`relative whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-semibold transition-colors xl:px-2.5 xl:text-sm ${
                   active
                     ? "bg-plum-800/10 text-plum-800 dark:bg-gold-500/15 dark:text-gold-400"
                     : "text-slate-600 hover:bg-mist-100 hover:text-plum-800 dark:text-mist-200 dark:hover:bg-plum-800/40 dark:hover:text-white"

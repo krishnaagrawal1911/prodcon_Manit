@@ -4,7 +4,6 @@ import React from "react";
 import { TrackPageView } from "@/components/TrackPageView";
 import {
   CONSULTING_CHEAT_SHEET,
-  CONSULTING_EVENTS,
   CONSULTING_QUIZ,
   CONSULTING_ROADMAP,
 } from "@/lib/consulting-data";
@@ -22,7 +21,6 @@ export default function ConsultingPage() {
       subtitle="Structure ambiguous problems, crack profitability and market-entry cases, ace guesstimates, and think like a strategy consultant."
       roadmap={CONSULTING_ROADMAP}
       cases={consultingCases}
-      events={CONSULTING_EVENTS}
       cheatSheet={CONSULTING_CHEAT_SHEET}
       quiz={CONSULTING_QUIZ}
     />
