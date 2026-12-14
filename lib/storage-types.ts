@@ -1,12 +1,8 @@
-export interface ClubApplication {
+export interface QuerySubmission {
   id: string;
-  name: string;
+  username: string;
   email: string;
-  scholarNo: string;
-  branch: string;
-  year: string;
-  track: string;
-  note: string;
+  query: string;
   createdAt: string;
 }
 
@@ -35,7 +31,7 @@ export interface CaseSolutionSubmission {
 }
 
 export interface ProdConDatabase {
-  clubApplications: ClubApplication[];
+  queries: QuerySubmission[];
   eventRegistrations: EventRegistration[];
   caseSolutions: CaseSolutionSubmission[];
 }

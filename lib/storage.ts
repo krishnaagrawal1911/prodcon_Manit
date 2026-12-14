@@ -4,14 +4,13 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import type {
   CaseSolutionSubmission,
-  ClubApplication,
   EventRegistration,
   ProdConDatabase,
+  QuerySubmission,
 } from "./storage-types";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const DB_PATH = path.join(DATA_DIR, "prodcon.db");
-const LEGACY_JSON_PATH = path.join(DATA_DIR, "submissions.json");
 
 let dbInstance: InstanceType<typeof DatabaseSync> | null = null;
 
@@ -23,15 +22,11 @@ function getDb() {
   db.exec("PRAGMA journal_mode = WAL;");
 
   db.exec(`
-    CREATE TABLE IF NOT EXISTS club_applications (
+    CREATE TABLE IF NOT EXISTS queries (
       id TEXT PRIMARY KEY,
-      name TEXT NOT NULL,
+      username TEXT NOT NULL,
       email TEXT NOT NULL,
-      scholar_no TEXT NOT NULL,
-      branch TEXT NOT NULL,
-      year TEXT NOT NULL,
-      track TEXT NOT NULL,
-      note TEXT NOT NULL,
+      query TEXT NOT NULL,
       created_at TEXT NOT NULL
     );
 
@@ -59,86 +54,14 @@ function getDb() {
       created_at TEXT NOT NULL
     );
 
+    DROP TABLE IF EXISTS club_applications;
     DROP TABLE IF EXISTS mock_bookings;
   `);
 
-  // One-time import from legacy submissions.json if tables are empty
-  const clubCount = db
-    .prepare("SELECT COUNT(*) as c FROM club_applications")
-    .get() as { c: number };
   const caseCount = db
     .prepare("SELECT COUNT(*) as c FROM case_solutions")
     .get() as { c: number };
-
-  if (clubCount.c === 0 && caseCount.c === 0 && fs.existsSync(LEGACY_JSON_PATH)) {
-    try {
-      const legacy = JSON.parse(
-        fs.readFileSync(LEGACY_JSON_PATH, "utf-8")
-      ) as Partial<ProdConDatabase>;
-
-      const insertClub = db.prepare(
-        `INSERT OR IGNORE INTO club_applications (id, name, email, scholar_no, branch, year, track, note, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
-      );
-      for (const a of legacy.clubApplications ?? []) {
-        insertClub.run(
-          a.id,
-          a.name,
-          a.email,
-          a.scholarNo,
-          a.branch,
-          a.year,
-          a.track,
-          a.note || "",
-          a.createdAt
-        );
-      }
-
-      const insertEvent = db.prepare(
-        `INSERT OR IGNORE INTO event_registrations (id, event_id, event_title, name, scholar_no, branch, year, email, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
-      );
-      for (const r of legacy.eventRegistrations ?? []) {
-        insertEvent.run(
-          r.id,
-          r.eventId,
-          r.eventTitle,
-          r.name,
-          r.scholarNo,
-          r.branch,
-          r.year,
-          r.email,
-          r.createdAt
-        );
-      }
-
-      const insertCase = db.prepare(
-        `INSERT OR IGNORE INTO case_solutions (id, case_id, case_title, author, branch, year, approach, deck_url, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
-      );
-      for (const s of legacy.caseSolutions ?? []) {
-        insertCase.run(
-          s.id,
-          s.caseId,
-          s.caseTitle,
-          s.author,
-          s.branch,
-          s.year,
-          s.approach,
-          s.deckUrl ?? null,
-          s.createdAt
-        );
-      }
-    } catch {
-      // Ignore legacy parse issues
-    }
-  }
-
-  // Ensure default seed examples exist if case_solutions is still empty
-  const afterCaseCount = db
-    .prepare("SELECT COUNT(*) as c FROM case_solutions")
-    .get() as { c: number };
-  if (afterCaseCount.c === 0) {
+  if (caseCount.c === 0) {
     const insertCase = db.prepare(
       `INSERT OR IGNORE INTO case_solutions (id, case_id, case_title, author, branch, year, approach, deck_url, created_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
@@ -174,12 +97,12 @@ function getDb() {
 export function readDatabase(): ProdConDatabase {
   const db = getDb();
 
-  const clubApplications = db
+  const queries = db
     .prepare(
-      `SELECT id, name, email, scholar_no as scholarNo, branch, year, track, note, created_at as createdAt
-       FROM club_applications ORDER BY created_at DESC`
+      `SELECT id, username, email, query, created_at as createdAt
+       FROM queries ORDER BY created_at DESC`
     )
-    .all() as unknown as ClubApplication[];
+    .all() as unknown as QuerySubmission[];
 
   const eventRegistrations = db
     .prepare(
@@ -196,28 +119,18 @@ export function readDatabase(): ProdConDatabase {
     .all() as unknown as CaseSolutionSubmission[];
 
   return {
-    clubApplications,
+    queries,
     eventRegistrations,
     caseSolutions,
   };
 }
 
-export function insertClubApplication(entry: ClubApplication): void {
+export function insertQuery(entry: QuerySubmission): void {
   const db = getDb();
   db.prepare(
-    `INSERT INTO club_applications (id, name, email, scholar_no, branch, year, track, note, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
-  ).run(
-    entry.id,
-    entry.name,
-    entry.email,
-    entry.scholarNo,
-    entry.branch,
-    entry.year,
-    entry.track,
-    entry.note,
-    entry.createdAt
-  );
+    `INSERT INTO queries (id, username, email, query, created_at)
+     VALUES (?, ?, ?, ?, ?)`
+  ).run(entry.id, entry.username, entry.email, entry.query, entry.createdAt);
 }
 
 export function insertEventRegistration(entry: EventRegistration): void {
@@ -257,12 +170,12 @@ export function insertCaseSolution(entry: CaseSolutionSubmission): void {
 }
 
 export function deleteRecordByType(
-  type: "club" | "event" | "case",
+  type: "query" | "event" | "case",
   id: string
 ): boolean {
   const db = getDb();
   const tableMap = {
-    club: "club_applications",
+    query: "queries",
     event: "event_registrations",
     case: "case_solutions",
   } as const;

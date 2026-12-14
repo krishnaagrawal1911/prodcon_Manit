@@ -9,7 +9,7 @@ import { AiMentorWidget } from "@/components/AiMentorWidget";
 import {
   CaseStudyModal,
   EventRegisterModal,
-  JoinClubModal,
+  SendQueryModal,
 } from "@/components/Modals";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -55,7 +55,7 @@ export default function RootLayout({
           <AiMentorWidget />
           <CaseStudyModal />
           <EventRegisterModal />
-          <JoinClubModal />
+          <SendQueryModal />
         </PortalProvider>
       </body>
     </html>

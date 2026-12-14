@@ -4,8 +4,8 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { CaseStudy, ClubEvent } from "./types";
 import type {
   CaseSolutionSubmission,
-  ClubApplication,
   EventRegistration,
+  QuerySubmission,
 } from "./storage-types";
 
 interface PortalContextValue {
@@ -17,8 +17,8 @@ interface PortalContextValue {
   setAiOpen: (open: boolean) => void;
   aiInitialPrompt: string | null;
   askAiWithPrompt: (prompt: string) => void;
-  joinOpen: boolean;
-  setJoinOpen: (open: boolean) => void;
+  queryOpen: boolean;
+  setQueryOpen: (open: boolean) => void;
   activeCase: CaseStudy | null;
   setActiveCase: (c: CaseStudy | null) => void;
   activeEvent: ClubEvent | null;
@@ -26,11 +26,11 @@ interface PortalContextValue {
   completedModuleIds: string[];
   toggleModuleComplete: (moduleId: string) => void;
   registeredEventIds: string[];
-  clubApplications: ClubApplication[];
+  queries: QuerySubmission[];
   eventRegistrations: EventRegistration[];
   submissions: CaseSolutionSubmission[];
-  submitClubApplication: (
-    app: Omit<ClubApplication, "id" | "createdAt">
+  submitQuery: (
+    q: Omit<QuerySubmission, "id" | "createdAt">
   ) => Promise<boolean>;
   submitEventRegistration: (
     reg: Omit<EventRegistration, "id" | "createdAt">
@@ -50,12 +50,12 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
   const [aiInitialPrompt, setAiInitialPrompt] = useState<string | null>(null);
-  const [joinOpen, setJoinOpen] = useState(false);
+  const [queryOpen, setQueryOpen] = useState(false);
   const [activeCase, setActiveCase] = useState<CaseStudy | null>(null);
   const [activeEvent, setActiveEvent] = useState<ClubEvent | null>(null);
   const [completedModuleIds, setCompletedModuleIds] = useState<string[]>([]);
   const [registeredEventIds, setRegisteredEventIds] = useState<string[]>([]);
-  const [clubApplications, setClubApplications] = useState<ClubApplication[]>([]);
+  const [queries, setQueries] = useState<QuerySubmission[]>([]);
   const [eventRegistrations, setEventRegistrations] = useState<EventRegistration[]>([]);
   const [submissions, setSubmissions] = useState<CaseSolutionSubmission[]>([]);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -65,7 +65,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       const res = await fetch("/api/submissions", { cache: "no-store" });
       if (!res.ok) return;
       const data = await res.json();
-      setClubApplications(data.clubApplications || []);
+      setQueries(data.queries || []);
       setEventRegistrations(data.eventRegistrations || []);
       setSubmissions(data.caseSolutions || []);
       if (Array.isArray(data.eventRegistrations)) {
@@ -148,7 +148,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
   };
 
   const postToDb = async (
-    type: "club" | "event" | "case",
+    type: "query" | "event" | "case",
     data: Record<string, unknown>
   ): Promise<boolean> => {
     try {
@@ -165,10 +165,8 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const submitClubApplication = async (
-    app: Omit<ClubApplication, "id" | "createdAt">
-  ) => {
-    return postToDb("club", app);
+  const submitQuery = async (q: Omit<QuerySubmission, "id" | "createdAt">) => {
+    return postToDb("query", q);
   };
 
   const submitEventRegistration = async (
@@ -207,8 +205,8 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
         setAiOpen,
         aiInitialPrompt,
         askAiWithPrompt,
-        joinOpen,
-        setJoinOpen,
+        queryOpen,
+        setQueryOpen,
         activeCase,
         setActiveCase,
         activeEvent,
@@ -216,10 +214,10 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
         completedModuleIds,
         toggleModuleComplete,
         registeredEventIds,
-        clubApplications,
+        queries,
         eventRegistrations,
         submissions,
-        submitClubApplication,
+        submitQuery,
         submitEventRegistration,
         addSubmission,
         refreshSubmissions,

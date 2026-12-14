@@ -2,11 +2,11 @@
 
 import React from "react";
 import Link from "next/link";
-import { Bot, MapPin, Sparkles } from "lucide-react";
+import { Bot, MapPin, MessageSquare, Sparkles } from "lucide-react";
 import { usePortal } from "@/lib/portal-context";
 
 export function Footer() {
-  const { setJoinOpen, setAiOpen } = usePortal();
+  const { setQueryOpen, setAiOpen } = usePortal();
 
   return (
     <footer className="mt-16 border-t border-plum-800/80 bg-[#21071e] text-mist-100">
@@ -92,6 +92,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/contact"
+                  className="transition hover:text-gold-400"
+                >
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/submissions"
                   className="transition hover:text-gold-400"
                 >
@@ -107,24 +115,31 @@ export function Footer() {
               Contribute &amp; Connect
             </h4>
             <p className="mt-4 text-sm leading-relaxed text-mist-300">
-              Written a product teardown or cracked a case study? Submit your
-              approach with ProdCon MANIT or ask our AI Mentor.
+              Have a question for ProdCon MANIT or want to share a case study
+              approach? Reach out below.
             </p>
             <div className="mt-4 flex flex-wrap gap-2.5">
-              <Link
-                href="/trending#submit-solution"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gold-500 px-4 py-2 text-xs font-bold text-plum-950 transition hover:bg-gold-400"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                Submit a Case Study
-              </Link>
               <button
                 type="button"
-                onClick={() => setJoinOpen(true)}
+                onClick={() => setQueryOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-gold-500 px-4 py-2 text-xs font-bold text-plum-950 transition hover:bg-gold-400"
+              >
+                <MessageSquare className="h-3.5 w-3.5" />
+                Send Query
+              </button>
+              <Link
+                href="/contact"
                 className="inline-flex items-center gap-1.5 rounded-xl border border-plum-500 bg-plum-800/80 px-4 py-2 text-xs font-semibold text-white transition hover:border-gold-500"
               >
-                Join ProdCon
-              </button>
+                Contact Us
+              </Link>
+              <Link
+                href="/trending#submit-solution"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-plum-600 px-3.5 py-2 text-xs font-semibold text-mist-200 transition hover:border-gold-500 hover:text-gold-300"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-gold-400" />
+                Submit Case
+              </Link>
               <button
                 type="button"
                 onClick={() => setAiOpen(true)}

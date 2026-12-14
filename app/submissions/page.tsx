@@ -5,13 +5,13 @@ import {
   CalendarCheck,
   Database,
   Download,
+  MessageSquare,
   RefreshCw,
   Trash2,
-  UserPlus,
 } from "lucide-react";
 import { usePortal } from "@/lib/portal-context";
 
-type TabType = "club" | "events" | "cases";
+type TabType = "query" | "events" | "cases";
 
 function toCsvCell(val: string | undefined) {
   const s = (val ?? "").replace(/"/g, '""');
@@ -20,21 +20,23 @@ function toCsvCell(val: string | undefined) {
 
 export default function SubmissionsPage() {
   const {
-    clubApplications,
+    queries,
     eventRegistrations,
     submissions,
     refreshSubmissions,
-    setJoinOpen,
+    setQueryOpen,
     showToast,
   } = usePortal();
 
-  const [tab, setTab] = useState<TabType>("club");
+  const [tab, setTab] = useState<TabType>("query");
   const [refreshing, setRefreshing] = useState(false);
 
   const handleDelete = async (type: TabType, id: string) => {
     try {
+      const apiType =
+        type === "events" ? "event" : type === "cases" ? "case" : "query";
       const res = await fetch(
-        `/api/submissions?type=${encodeURIComponent(type === "events" ? "event" : type === "cases" ? "case" : "club")}&id=${encodeURIComponent(id)}`,
+        `/api/submissions?type=${encodeURIComponent(apiType)}&id=${encodeURIComponent(id)}`,
         { method: "DELETE" }
       );
       if (res.ok) {
@@ -58,19 +60,10 @@ export default function SubmissionsPage() {
     let rows: string[][] = [];
     let filename = "prodcon_data.csv";
 
-    if (tab === "club") {
-      headers = ["Name", "Scholar No", "Email", "Branch", "Year", "Track", "Note", "Created At"];
-      rows = clubApplications.map((a) => [
-        a.name,
-        a.scholarNo,
-        a.email,
-        a.branch,
-        a.year,
-        a.track,
-        a.note,
-        a.createdAt,
-      ]);
-      filename = "prodcon_club_applications.csv";
+    if (tab === "query") {
+      headers = ["Username", "Email ID", "Query", "Submitted At"];
+      rows = queries.map((q) => [q.username, q.email, q.query, q.createdAt]);
+      filename = "prodcon_student_queries.csv";
     } else if (tab === "events") {
       headers = ["Event", "Name", "Scholar No", "Branch", "Year", "Email", "Created At"];
       rows = eventRegistrations.map((r) => [
@@ -126,12 +119,12 @@ export default function SubmissionsPage() {
                 Saved Club Data &amp; Coordinator View
               </h1>
               <p className="mt-1.5 max-w-2xl text-sm text-mist-200">
-                Every Join-Club application, Workshop registration, and Case
-                solution is stored in a real SQLite database (
+                Every Student Query, Event registration, and Case solution is
+                stored in a real SQLite database (
                 <code className="rounded bg-white/15 px-1.5 py-0.5 text-gold-300">
                   data/prodcon.db
                 </code>
-                ) with 3 normalized tables and one-click CSV export.
+                ) with one-click CSV export.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -164,9 +157,9 @@ export default function SubmissionsPage() {
           {(
             [
               {
-                id: "club",
-                label: `Club Applications (${clubApplications.length})`,
-                icon: UserPlus,
+                id: "query",
+                label: `Student Queries (${queries.length})`,
+                icon: MessageSquare,
               },
               {
                 id: "events",
@@ -201,19 +194,19 @@ export default function SubmissionsPage() {
 
         {/* Table Content */}
         <div className="overflow-hidden rounded-2xl border border-mist-300 bg-white shadow-card dark:border-plum-800 dark:bg-[#1b0b1a]">
-          {tab === "club" && (
+          {tab === "query" && (
             <div className="p-5">
-              {clubApplications.length === 0 ? (
+              {queries.length === 0 ? (
                 <div className="py-10 text-center">
                   <p className="text-sm font-semibold text-slate-600 dark:text-mist-300">
-                    No club membership applications saved yet.
+                    No student queries saved yet.
                   </p>
                   <button
                     type="button"
-                    onClick={() => setJoinOpen(true)}
+                    onClick={() => setQueryOpen(true)}
                     className="mt-3 rounded-xl bg-gold-500 px-4 py-2 text-xs font-bold text-plum-950"
                   >
-                    Test Join the Club Form
+                    Test Send Query Form
                   </button>
                 </div>
               ) : (
@@ -221,38 +214,32 @@ export default function SubmissionsPage() {
                   <table className="w-full text-left text-xs">
                     <thead className="bg-mist-100 text-plum-900 dark:bg-plum-900 dark:text-gold-300">
                       <tr>
-                        <th className="px-3 py-2.5 font-bold">Name</th>
-                        <th className="px-3 py-2.5 font-bold">Scholar No.</th>
-                        <th className="px-3 py-2.5 font-bold">Branch</th>
-                        <th className="px-3 py-2.5 font-bold">Year</th>
-                        <th className="px-3 py-2.5 font-bold">Track</th>
-                        <th className="px-3 py-2.5 font-bold">Email</th>
-                        <th className="px-3 py-2.5 font-bold">Note</th>
+                        <th className="px-3 py-2.5 font-bold">Username</th>
+                        <th className="px-3 py-2.5 font-bold">Email ID</th>
+                        <th className="px-3 py-2.5 font-bold">Query</th>
+                        <th className="px-3 py-2.5 font-bold">Submitted At</th>
                         <th className="px-3 py-2.5 font-bold">Action</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-mist-200 dark:divide-plum-800">
-                      {clubApplications.map((app) => (
-                        <tr key={app.id}>
+                      {queries.map((q) => (
+                        <tr key={q.id}>
                           <td className="px-3 py-3 font-bold text-plum-900 dark:text-white">
-                            {app.name}
+                            {q.username}
                           </td>
-                          <td className="px-3 py-3">{app.scholarNo}</td>
-                          <td className="px-3 py-3">{app.branch}</td>
-                          <td className="px-3 py-3">{app.year}</td>
-                          <td className="px-3 py-3 font-semibold text-plum-700 dark:text-gold-300">
-                            {app.track}
+                          <td className="px-3 py-3">{q.email}</td>
+                          <td className="max-w-md px-3 py-3 text-slate-700 dark:text-mist-200">
+                            {q.query}
                           </td>
-                          <td className="px-3 py-3">{app.email}</td>
-                          <td className="max-w-xs px-3 py-3 text-slate-600 dark:text-mist-300">
-                            {app.note || "—"}
+                          <td className="px-3 py-3 text-slate-500 dark:text-mist-400">
+                            {new Date(q.createdAt).toLocaleString()}
                           </td>
                           <td className="px-3 py-3">
                             <button
                               type="button"
-                              onClick={() => handleDelete("club", app.id)}
+                              onClick={() => handleDelete("query", q.id)}
                               className="rounded-lg p-1.5 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
-                              aria-label={`Delete ${app.name}`}
+                              aria-label={`Delete query from ${q.username}`}
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -270,8 +257,7 @@ export default function SubmissionsPage() {
             <div className="p-5">
               {eventRegistrations.length === 0 ? (
                 <p className="py-10 text-center text-sm text-slate-500 dark:text-mist-300">
-                  No workshop registrations saved yet. Register for any event on
-                  Home, PM, or Consulting pages!
+                  No event registrations saved yet.
                 </p>
               ) : (
                 <div className="overflow-x-auto">

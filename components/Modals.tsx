@@ -319,44 +319,32 @@ export function EventRegisterModal() {
   );
 }
 
-export function JoinClubModal() {
-  const { joinOpen, setJoinOpen, submitClubApplication, showToast } =
-    usePortal();
-  const [name, setName] = useState("");
+export function SendQueryModal() {
+  const { queryOpen, setQueryOpen, submitQuery, showToast } = usePortal();
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
-  const [scholarNo, setScholarNo] = useState("");
-  const [branch, setBranch] = useState(MANIT_BRANCHES[0]);
-  const [year, setYear] = useState(MANIT_YEARS[1]);
-  const [track, setTrack] = useState("Both PM & Consulting");
-  const [note, setNote] = useState("");
+  const [query, setQuery] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  if (!joinOpen) return null;
+  if (!queryOpen) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-    const ok = await submitClubApplication({
-      name,
+    const ok = await submitQuery({
+      username,
       email,
-      scholarNo,
-      branch,
-      year,
-      track,
-      note,
+      query,
     });
     setSubmitting(false);
     if (ok) {
-      showToast(
-        "Application saved! View all saved entries under Saved Data (/submissions)."
-      );
-      setName("");
+      showToast("Query saved! Our ProdCon MANIT team will get back to you.");
+      setUsername("");
       setEmail("");
-      setScholarNo("");
-      setNote("");
-      setJoinOpen(false);
+      setQuery("");
+      setQueryOpen(false);
     } else {
-      showToast("Could not save application. Please try again.");
+      showToast("Could not save query. Please check all fields.");
     }
   };
 
@@ -364,27 +352,27 @@ export function JoinClubModal() {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Join ProdCon MANIT"
+      aria-label="Send Query"
       className="fixed inset-0 z-50 flex items-center justify-center bg-plum-950/70 p-4 backdrop-blur-sm"
-      onClick={() => setJoinOpen(false)}
+      onClick={() => setQueryOpen(false)}
     >
       <div
-        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-mist-300 bg-white shadow-2xl dark:border-plum-700 dark:bg-[#190918]"
+        className="w-full max-w-md overflow-hidden rounded-2xl border border-mist-300 bg-white shadow-2xl dark:border-plum-700 dark:bg-[#190918]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="bg-plum-hero flex items-center justify-between px-5 py-4 text-white">
           <div>
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-gold-400">
-              <Sparkles className="h-3.5 w-3.5" /> MANIT Bhopal
+              <Sparkles className="h-3.5 w-3.5" /> ProdCon MANIT Bhopal
             </p>
             <h3 className="mt-1 font-display text-lg font-bold">
-              Join ProdCon MANIT
+              Send Query
             </h3>
           </div>
           <button
             type="button"
-            aria-label="Close join club modal"
-            onClick={() => setJoinOpen(false)}
+            aria-label="Close send query modal"
+            onClick={() => setQueryOpen(false)}
             className="rounded-lg p-1 text-white/80 hover:bg-white/10"
           >
             <X className="h-4 w-4" />
@@ -392,116 +380,44 @@ export function JoinClubModal() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-3.5 p-5">
-          {/* Section 1: Personal Details */}
-          <div className="rounded-xl border border-mist-200 bg-mist-50/70 p-3.5 dark:border-plum-800 dark:bg-plum-900/30">
-            <p className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-plum-800 dark:text-gold-400">
-              1. Student Details
-            </p>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-mist-200">
-                  Full Name
-                </label>
-                <input
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Your full name"
-                  className="mt-1 w-full rounded-xl border border-mist-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-plum-600 focus:outline-none dark:border-plum-700 dark:bg-plum-950 dark:text-white"
-                />
-              </div>
-              <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-mist-200">
-                  Scholar No.
-                </label>
-                <input
-                  required
-                  value={scholarNo}
-                  onChange={(e) => setScholarNo(e.target.value)}
-                  placeholder="e.g., 231120145"
-                  className="mt-1 w-full rounded-xl border border-mist-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-plum-600 focus:outline-none dark:border-plum-700 dark:bg-plum-950 dark:text-white"
-                />
-              </div>
-            </div>
-            <div className="mt-3">
-              <label className="text-xs font-semibold text-slate-700 dark:text-mist-200">
-                Email Address
-              </label>
-              <input
-                required
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@stu.manit.ac.in"
-                className="mt-1 w-full rounded-xl border border-mist-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-plum-600 focus:outline-none dark:border-plum-700 dark:bg-plum-950 dark:text-white"
-              />
-            </div>
-          </div>
-
-          {/* Section 2: Academic Branch (Separate) */}
-          <div className="rounded-xl border border-mist-200 bg-mist-50/70 p-3.5 dark:border-plum-800 dark:bg-plum-900/30">
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-plum-800 dark:text-gold-400">
-              2. Branch / Department
-            </p>
-            <select
+          <div>
+            <label className="text-xs font-semibold text-slate-700 dark:text-mist-200">
+              Username
+            </label>
+            <input
               required
-              value={branch}
-              onChange={(e) => setBranch(e.target.value)}
-              aria-label="Select Branch"
-              className="w-full rounded-xl border border-mist-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-plum-600 focus:outline-none dark:border-plum-700 dark:bg-plum-950 dark:text-white"
-            >
-              {MANIT_BRANCHES.map((b) => (
-                <option key={b} value={b}>
-                  {b}
-                </option>
-              ))}
-            </select>
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Enter your name / username"
+              className="mt-1 w-full rounded-xl border border-mist-300 bg-mist-50 px-3 py-2 text-sm text-slate-900 focus:border-plum-600 focus:outline-none dark:border-plum-700 dark:bg-plum-900/60 dark:text-white"
+            />
           </div>
 
-          {/* Section 3: Academic Year (Separate) */}
-          <div className="rounded-xl border border-mist-200 bg-mist-50/70 p-3.5 dark:border-plum-800 dark:bg-plum-900/30">
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-plum-800 dark:text-gold-400">
-              3. Year of Study
-            </p>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {MANIT_YEARS.map((y) => (
-                <button
-                  key={y}
-                  type="button"
-                  onClick={() => setYear(y)}
-                  className={`rounded-xl border px-2.5 py-2 text-xs font-semibold transition ${
-                    year === y
-                      ? "border-gold-500 bg-plum-800 text-gold-300 dark:bg-gold-500 dark:text-plum-950"
-                      : "border-mist-300 bg-white text-slate-700 hover:border-plum-400 dark:border-plum-700 dark:bg-plum-950 dark:text-mist-200"
-                  }`}
-                >
-                  {y}
-                </button>
-              ))}
-            </div>
+          <div>
+            <label className="text-xs font-semibold text-slate-700 dark:text-mist-200">
+              Email ID
+            </label>
+            <input
+              required
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@stu.manit.ac.in"
+              className="mt-1 w-full rounded-xl border border-mist-300 bg-mist-50 px-3 py-2 text-sm text-slate-900 focus:border-plum-600 focus:outline-none dark:border-plum-700 dark:bg-plum-900/60 dark:text-white"
+            />
           </div>
 
-          {/* Section 4: Track & Note */}
-          <div className="rounded-xl border border-mist-200 bg-mist-50/70 p-3.5 dark:border-plum-800 dark:bg-plum-900/30">
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-plum-800 dark:text-gold-400">
-              4. Track Preference &amp; Motivation
-            </p>
-            <select
-              value={track}
-              onChange={(e) => setTrack(e.target.value)}
-              className="w-full rounded-xl border border-mist-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-plum-600 focus:outline-none dark:border-plum-700 dark:bg-plum-950 dark:text-white"
-            >
-              <option>Both PM &amp; Consulting</option>
-              <option>Product Management</option>
-              <option>Strategy &amp; Management Consulting</option>
-              <option>Design / Case Deck Operations</option>
-            </select>
+          <div>
+            <label className="text-xs font-semibold text-slate-700 dark:text-mist-200">
+              Your Query
+            </label>
             <textarea
-              rows={2}
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              placeholder="Why are you excited about ProdCon? (optional)"
-              className="mt-2.5 w-full rounded-xl border border-mist-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-plum-600 focus:outline-none dark:border-plum-700 dark:bg-plum-950 dark:text-white"
+              required
+              rows={4}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Ask your question about ProdCon, roadmaps, or events..."
+              className="mt-1 w-full rounded-xl border border-mist-300 bg-mist-50 px-3 py-2 text-sm text-slate-900 focus:border-plum-600 focus:outline-none dark:border-plum-700 dark:bg-plum-900/60 dark:text-white"
             />
           </div>
 
@@ -510,7 +426,7 @@ export function JoinClubModal() {
             disabled={submitting}
             className="w-full rounded-xl bg-gold-500 py-2.5 text-sm font-bold text-plum-950 transition hover:bg-gold-400 disabled:opacity-60"
           >
-            {submitting ? "Saving Application..." : "Submit Club Application"}
+            {submitting ? "Saving Query..." : "Submit Query"}
           </button>
         </form>
       </div>

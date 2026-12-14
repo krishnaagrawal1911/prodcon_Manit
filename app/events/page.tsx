@@ -2,11 +2,11 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CalendarOff, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarOff, MessageSquare, Sparkles } from "lucide-react";
 import { usePortal } from "@/lib/portal-context";
 
 export default function EventsPage() {
-  const { setJoinOpen } = usePortal();
+  const { setQueryOpen } = usePortal();
 
   return (
     <div className="pb-16">
@@ -35,17 +35,18 @@ export default function EventsPage() {
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600 dark:text-mist-300">
             This section is currently empty while our team plans the next lineup
-            of MANIT Bhopal sessions. Join the club to get notified as soon as
-            new events go live.
+            of MANIT Bhopal sessions. Have a workshop suggestion? Send us a
+            query!
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={() => setJoinOpen(true)}
+              onClick={() => setQueryOpen(true)}
               className="inline-flex items-center gap-2 rounded-xl bg-gold-500 px-5 py-2.5 text-xs font-bold text-plum-950 transition hover:bg-gold-400"
             >
-              Join ProdCon MANIT
+              <MessageSquare className="h-3.5 w-3.5" />
+              Send Query
             </button>
             <Link
               href="/pm"

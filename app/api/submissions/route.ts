@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   deleteRecordByType,
   insertCaseSolution,
-  insertClubApplication,
   insertEventRegistration,
+  insertQuery,
   readDatabase,
 } from "@/lib/storage";
 
@@ -38,25 +38,21 @@ export async function POST(req: NextRequest) {
     const now = new Date().toISOString();
     const id = `${type}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
-    if (type === "club") {
+    if (type === "query") {
       const entry = {
         id,
-        name: String(payload.name || "").trim(),
+        username: String(payload.username || "").trim(),
         email: String(payload.email || "").trim(),
-        scholarNo: String(payload.scholarNo || "").trim(),
-        branch: String(payload.branch || "").trim(),
-        year: String(payload.year || "").trim(),
-        track: String(payload.track || "").trim(),
-        note: String(payload.note || "").trim(),
+        query: String(payload.query || "").trim(),
         createdAt: now,
       };
-      if (!entry.name || !entry.branch || !entry.year) {
+      if (!entry.username || !entry.email || !entry.query) {
         return NextResponse.json(
-          { error: "Name, Branch, and Year are required." },
+          { error: "Username, Email ID, and Query are required." },
           { status: 400 }
         );
       }
-      insertClubApplication(entry);
+      insertQuery(entry);
       return NextResponse.json({ ok: true, entry });
     }
 
@@ -120,13 +116,13 @@ export async function POST(req: NextRequest) {
 export async function DELETE(req: NextRequest) {
   try {
     const type = req.nextUrl.searchParams.get("type") as
-      | "club"
+      | "query"
       | "event"
       | "case"
       | null;
     const id = req.nextUrl.searchParams.get("id");
 
-    if (!type || !id || !["club", "event", "case"].includes(type)) {
+    if (!type || !id || !["query", "event", "case"].includes(type)) {
       return NextResponse.json(
         { error: "Valid type and id query params are required." },
         { status: 400 }

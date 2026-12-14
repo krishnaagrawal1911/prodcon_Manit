@@ -59,7 +59,7 @@ function formatMessageLine(line: string) {
 }
 
 export function AiMentorWidget() {
-  const { aiOpen, setAiOpen, aiInitialPrompt, activeCase, activeEvent, joinOpen, searchOpen } = usePortal();
+  const { aiOpen, setAiOpen, aiInitialPrompt, activeCase, activeEvent, queryOpen, searchOpen } = usePortal();
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: "welcome",
@@ -141,7 +141,7 @@ export function AiMentorWidget() {
     }
   }, [aiOpen, aiInitialPrompt]);
 
-  const anyModalOpen = Boolean(activeCase || activeEvent || joinOpen || searchOpen);
+  const anyModalOpen = Boolean(activeCase || activeEvent || queryOpen || searchOpen);
 
   return (
     <>
