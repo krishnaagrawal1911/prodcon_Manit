@@ -1,4 +1,4 @@
-import { CheatSheetTerm, ClubEvent, QuizQuestion, RoadmapTier } from "./types";
+import { CheatSheetTerm, QuizQuestion, RoadmapTier } from "./types";
 
 export const CONSULTING_ROADMAP: RoadmapTier[] = [
   {
@@ -21,11 +21,12 @@ export const CONSULTING_ROADMAP: RoadmapTier[] = [
           "Analyst / Associate Consultant day-to-day workflow",
           "Campus hiring expectations & spike-based resumes",
         ],
-        deliverable: "Map 5 target firms recruiting from NITs and identify their core practice areas.",
-        driveResourceIds: [
-          "1sptoskfDvR_6Eeecyp_JCbY6oLOZiRiY",
-          "1BSiPKs7xvigMEXG9MScDHlm-CQxq_-8I",
+        studyNotes: [
+          "Strategy firms (McKinsey, BCG, Bain) advise CXOs on growth, M&A, and turnaround; Big 4 (Deloitte, PwC, EY, KPMG) blend advisory, tech implementation, deals, and risk.",
+          "Consultants bring three assets clients lack: external cross-industry benchmarks, structured analytical bandwidth, and objective executive alignment.",
+          "Consulting resumes look for 'spikes': quantified leadership PORs, national case competition podiums, high CGPA, and crisp 'Action Verb + Impact + Method' bullets.",
         ],
+        deliverable: "Map 5 target firms recruiting from NITs and identify their core practice areas.",
       },
       {
         id: "con-b2",
@@ -38,11 +39,12 @@ export const CONSULTING_ROADMAP: RoadmapTier[] = [
           "Hypothesis-driven problem solving vs boiling the ocean",
           "Minto Pyramid Principle: Answer first, then supporting pillars",
         ],
-        deliverable: "Draw a 3-level MECE issue tree for declining attendance at a college fest.",
-        driveResourceIds: [
-          "1pya6HwZa3227DtwCyVzN0e_IQ19MpEw3",
-          "1WAcnZMjyniWvBYkZh4LQ-u6bYPzsZ0jD",
+        studyNotes: [
+          "Four clean ways to make any tree MECE: (1) Algebraic (Profit = Rev − Cost), (2) Process/Value Chain (Sourcing → Mfg → Dist → Sales), (3) Segment (Age/Geography/Channel), (4) Conceptual (Internal vs External).",
+          "Hypothesis-driven solving saves 50% time: state an informed Day-1 hypothesis, identify what data would prove/disprove it, and pivot fast when evidence rejects it.",
+          "Minto Pyramid Principle: state your recommendation upfront ('So-What' first), then back it with 2–3 mutually exclusive supporting pillars.",
         ],
+        deliverable: "Draw a 3-level MECE issue tree for declining attendance at a college fest.",
       },
       {
         id: "con-b3",
@@ -55,11 +57,12 @@ export const CONSULTING_ROADMAP: RoadmapTier[] = [
           "Percentage changes, breakeven & weighted averages in 30s",
           "Formatting competition-ready strategy slides",
         ],
-        deliverable: "Rewrite 4 weak slide titles into sharp insight-led action titles.",
-        driveResourceIds: [
-          "1zUfcbPhR_1OsRxk2HAizMVA2_1LeO-5y",
-          "1tpAk0jNeZUNfzCg8OnISdFUvPVGXmwGV",
+        studyNotes: [
+          "Never write descriptive titles like 'Market Overview'. Write an insight-led Action Title: 'India Q-Commerce is growing at 73% CAGR toward $9.95B with 93% headroom left'.",
+          "Mental math essentials: convert large Indian numbers cleanly (1 Lakh = 10^5, 1 Crore = 10^7 = 10 Million; 100 Crore = 1 Billion) and round cleanly while stating approximations.",
+          "Follow the Rule of 3: group every chart takeaway, risk list, and recommendation into 3 scannable bullets.",
         ],
+        deliverable: "Rewrite 4 weak slide titles into sharp insight-led action titles.",
       },
     ],
   },
@@ -83,11 +86,12 @@ export const CONSULTING_ROADMAP: RoadmapTier[] = [
           "Value-chain cost decomposition (Procurement → Distribution)",
           "Validating root causes with targeted interviewer questions",
         ],
-        deliverable: "Walk through 2 retail & manufacturing profitability cases from IIM Casebooks.",
-        driveResourceIds: [
-          "1BAjdG1DUGDP0aQeeMAjtUiVcWrQPcpN1",
-          "1jDmzYP8y7JoB4NILXnj3VtkaEO7pJECq",
+        studyNotes: [
+          "Start with Profit = (Price × Volume) − (Fixed Costs + Variable Costs), then clarify immediately: is this company-specific or an industry-wide margin squeeze?",
+          "Watch out for Product-Mix Shift: total revenue and unit volume can rise even while profits drop if lower-margin SKUs cannibalize high-margin flagship sales.",
+          "Decompose Variable Costs along the physical value chain: Raw Material Procurement → Inbound Logistics → Manufacturing/Yield → Warehousing → Outbound/Last-Mile → Marketing/Returns.",
         ],
+        deliverable: "Walk through 2 retail & manufacturing profitability cases from IIM Casebooks.",
       },
       {
         id: "con-i2",
@@ -100,12 +104,12 @@ export const CONSULTING_ROADMAP: RoadmapTier[] = [
           "Demand-side vs Supply-side bottleneck checks",
           "Sanity-checking final numbers & sensitivity ranges",
         ],
-        deliverable: "Solve: Estimate daily Swiggy Instamart orders in Bhopal.",
-        driveResourceIds: [
-          "1epGD7JmlTkq4hq-tAQ7svnH9XsLcli34",
-          "1iO6LkRxRxt-P3hnTg0Ttjs8HE1xu3ZVL",
-          "1OuXnp3Nk4_5A-adL-mZ0MKfqWblF6NgP",
+        studyNotes: [
+          "Memorize India's baseline funnel: 140 Cr population (~30% urban / 70% rural), avg household size 4–5, age split 0–15 (30%), 15–35 (40%), 35–60 (25%), 60+ (5%).",
+          "Use Demand-Side (Population → Demographics → Adoption → Frequency) for consumer goods; use Supply-Side (# outlets/seats/riders × utilization × hours) when physical capacity bottlenecks demand.",
+          "Always finish with a 15-second sanity check (compare per-capita share or known market benchmark) to catch missing zeros.",
         ],
+        deliverable: "Solve: Estimate daily Swiggy Instamart orders in Bhopal.",
       },
       {
         id: "con-i3",
@@ -118,11 +122,12 @@ export const CONSULTING_ROADMAP: RoadmapTier[] = [
           "How should we enter? (Build, Buy, Partner)",
           "Porter's 5 Forces & 4P localization for Tier-2 Indian cities",
         ],
-        deliverable: "Structure a market entry recommendation for an EV brand entering MP.",
-        driveResourceIds: [
-          "1pDNfMY5VOKu9KkbDoVYw9jMGWqyQZC1L",
-          "1cwUajXPWqeh5Q9rEOOTLf9Ly0YMcxqn_",
+        studyNotes: [
+          "Structure every Market Entry around 4 pillars: (1) Market Attractiveness (TAM/SAM/SOM & growth), (2) Competition (Porter's 5 Forces), (3) Capabilities & Fit (3C), (4) Entry Mode & Financial Payback.",
+          "Entry Mode Trade-off: Organic Build (full control, slow GTM), Acquisition/M&A (instant share & channels, integration risk & high CapEx), Joint Venture (shared local expertise & lower CapEx).",
+          "Check regulatory approvals (e.g., RDSO, RBI, FSSAI) and local unit-economics feasibility before committing capital.",
         ],
+        deliverable: "Structure a market entry recommendation for an EV brand entering MP.",
       },
     ],
   },
@@ -146,12 +151,12 @@ export const CONSULTING_ROADMAP: RoadmapTier[] = [
           "Sector value drivers: FMCG, E-Commerce, Banking, Telecom",
           "Spotting margin traps in financial exhibits",
         ],
-        deliverable: "Compute dark-store breakeven AOV and orders/day from unit economics data.",
-        driveResourceIds: [
-          "1ICcnmwkSHjjHmR4GkTGBIzbps-o_LQL7",
-          "1xsLivO3GDYhqzA3FrPmrX2H1eYTnSH-l",
-          "1eyLSgqyv6afNe8ucEmYsk2gpJHPKleHX",
+        studyNotes: [
+          "Connect the 3 Financial Statements: Income Statement measures accrual profit over a period, Balance Sheet shows Assets = Liabilities + Equity at a snapshot, Cash Flow tracks real cash across Operating/Investing/Financing.",
+          "Contribution Margin = Price − Variable Cost per unit; Breakeven Orders = Fixed Store Cost / CM per order.",
+          "Know sector KPIs cold: Dark-store AOV & inventory days (Q-Commerce), ARPU & churn (Telecom/SaaS), NIM & NPA (Banking), Capacity Utilization & CapEx payback (Industrial/EV).",
         ],
+        deliverable: "Compute dark-store breakeven AOV and orders/day from unit economics data.",
       },
       {
         id: "con-e2",
@@ -164,12 +169,12 @@ export const CONSULTING_ROADMAP: RoadmapTier[] = [
           "Cross-sell revenue synergies vs redundant SG&A savings",
           "Post-merger integration & regulatory/antitrust risks",
         ],
-        deliverable: "Solve 2 M&A cases from IIM Calcutta & IIM Lucknow 2024-25 Casebooks.",
-        driveResourceIds: [
-          "1i3XH3gqzY5uFcOFOgUDcsKpykzJ74i1K",
-          "1LqvoeIDVPtX3jCohty5OPTCG9P7Wkctc",
-          "1a5Ff5C2QbH-t0SfBLcL_P7enfVjgZsRj",
+        studyNotes: [
+          "Value any deal as: Target Standalone Value + Revenue Synergies (new geo/product cross-sell) + Cost Synergies (shared warehouses, procurement scale, duplicate SG&A) − Integration & Cultural Risks.",
+          "Distinguish Strategic Buyers (seek long-term synergies & ecosystem moats) from Financial/PE Buyers (focus on EBITDA multiple expansion, cash flow debt paydown, and 3–5 yr exit).",
+          "Always test 'Make vs Buy vs Partner'—paying an acquisition premium only makes sense if speed or IP outweighs organic build cost.",
         ],
+        deliverable: "Solve 2 M&A cases from IIM Calcutta & IIM Lucknow 2024-25 Casebooks.",
       },
       {
         id: "con-e3",
@@ -182,53 +187,17 @@ export const CONSULTING_ROADMAP: RoadmapTier[] = [
           "Primary survey validation & financial impact modeling",
           "Handling Q&A pushback with poise and data",
         ],
-        deliverable: "Deconstruct 2 winning decks and prepare a 5-slide executive pitch.",
-        driveResourceIds: [
-          "1-rPuGzAStmaXfGBVNn3O_pavekWWv5Ze",
-          "1XMQiS6_qC90iNhjbbRqbn4kC0VPTY92A",
-          "12yEk-Tpsn5Y-_DoJtzk6PEWI0JGmn2DS",
-          "1MSX2wRZJUA83tvfkxXjP8xW8Rqm3tNiN",
+        studyNotes: [
+          "Winning national competition decks combine primary validation (25–50 targeted user interviews or store visits) with clean secondary benchmarks (RedSeer, Statista, McKinsey).",
+          "Every solution needs a quantified P&L / breakeven slide showing exact investment required, expected margin lift, and payback months.",
+          "Prepare 5–6 Appendix backup slides for Q&A (sensitivity tables, regulatory timelines, competitor deep-dives) to handle judge pushback seamlessly.",
         ],
+        deliverable: "Deconstruct 2 winning decks and prepare a 5-slide executive pitch.",
       },
     ],
   },
 ];
 
-export const CONSULTING_EVENTS: ClubEvent[] = [
-  {
-    id: "con-evt-1",
-    track: "consulting",
-    day: "14",
-    month: "DEC",
-    category: "Bootcamp",
-    title: "Case Interview Bootcamp",
-    details: "MECE structuring, profitability trees & live mock case breakdown",
-    venue: "MANIT Seminar Hall",
-    time: "4:00 PM",
-  },
-  {
-    id: "con-evt-2",
-    track: "consulting",
-    day: "22",
-    month: "DEC",
-    category: "Alumni Talk",
-    title: "Alumni Talk: Life in Consulting",
-    details: "Candid Q&A with MANIT alumni at McKinsey, BCG & Accenture Strategy",
-    venue: "Online (Zoom / Meet)",
-    time: "6:30 PM",
-  },
-  {
-    id: "con-evt-3",
-    track: "consulting",
-    day: "08",
-    month: "JAN",
-    category: "Contest",
-    title: "Guesstimate Sprint",
-    details: "Fast-paced team estimation showdown with ProdCon prizes",
-    venue: "MANIT Auditorium / Hybrid",
-    time: "5:00 PM",
-  },
-];
 
 export const CONSULTING_CHEAT_SHEET: CheatSheetTerm[] = [
   {

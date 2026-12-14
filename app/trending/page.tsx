@@ -137,12 +137,27 @@ export default function TrendingCasesPage() {
       <div className="mx-auto max-w-7xl space-y-12 px-4 pt-10 sm:px-6 lg:px-8">
         {/* Featured Spotlight */}
         <section className="grid overflow-hidden rounded-2xl border border-mist-300 bg-white shadow-card md:grid-cols-12 dark:border-plum-800 dark:bg-[#1b0b1a]">
-          <div className="bg-plum-hero flex flex-col justify-between p-6 text-white md:col-span-5">
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-gold-500 px-3 py-1 text-[11px] font-bold text-plum-950">
-              <Sparkles className="h-3.5 w-3.5" /> Featured •{" "}
-              {featuredCase.track === "pm" ? "PM" : "Consulting"}
-            </span>
-            <div className="mt-8 grid grid-cols-2 gap-2.5">
+          <div className="bg-plum-hero flex flex-col justify-between gap-6 p-6 text-white md:col-span-5">
+            <div>
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-gold-500 px-3 py-1 text-[11px] font-bold text-plum-950">
+                <Sparkles className="h-3.5 w-3.5" /> Featured •{" "}
+                {featuredCase.track === "pm" ? "PM" : "Consulting"}
+              </span>
+              <p className="mt-4 text-xs font-semibold text-gold-300">
+                {featuredCase.company} • {featuredCase.industry}
+              </p>
+              <p className="mt-1 font-display text-lg font-bold leading-snug text-white">
+                {featuredCase.frameworkUsed}
+              </p>
+              <ul className="mt-4 space-y-2 border-t border-white/15 pt-4 text-xs text-mist-200">
+                {featuredCase.keyTakeaways.map((kt) => (
+                  <li key={kt} className="leading-relaxed">
+                    • {kt}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
               {featuredCase.contextMetrics.map((m) => (
                 <div
                   key={m.label}
@@ -165,7 +180,7 @@ export default function TrendingCasesPage() {
               <h2 className="mt-2 font-display text-2xl font-bold text-plum-900 dark:text-white">
                 {featuredCase.title}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-mist-300">
+              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-mist-300">
                 {featuredCase.problemStatement}
               </p>
               <p className="mt-3 text-xs font-semibold text-plum-800 dark:text-gold-300">

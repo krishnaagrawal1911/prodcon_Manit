@@ -79,7 +79,7 @@ export function CaseStudyModal() {
             <p className="text-xs font-bold uppercase tracking-wider text-plum-700 dark:text-gold-400">
               Problem Statement
             </p>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-mist-100">
+            <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-slate-700 dark:text-mist-100">
               {activeCase.problemStatement}
             </p>
             <p className="mt-2 text-xs font-semibold text-plum-800 dark:text-gold-300">

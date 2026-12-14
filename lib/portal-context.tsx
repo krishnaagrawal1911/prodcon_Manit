@@ -8,6 +8,11 @@ import type {
   QuerySubmission,
 } from "./storage-types";
 
+export interface AiPromptRequest {
+  id: number;
+  prompt: string;
+}
+
 interface PortalContextValue {
   theme: "light" | "dark";
   toggleTheme: () => void;
@@ -15,7 +20,7 @@ interface PortalContextValue {
   setSearchOpen: (open: boolean) => void;
   aiOpen: boolean;
   setAiOpen: (open: boolean) => void;
-  aiInitialPrompt: string | null;
+  aiPromptRequest: AiPromptRequest | null;
   askAiWithPrompt: (prompt: string) => void;
   queryOpen: boolean;
   setQueryOpen: (open: boolean) => void;
@@ -49,7 +54,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [searchOpen, setSearchOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
-  const [aiInitialPrompt, setAiInitialPrompt] = useState<string | null>(null);
+  const [aiPromptRequest, setAiPromptRequest] = useState<AiPromptRequest | null>(null);
   const [queryOpen, setQueryOpen] = useState(false);
   const [activeCase, setActiveCase] = useState<CaseStudy | null>(null);
   const [activeEvent, setActiveEvent] = useState<ClubEvent | null>(null);
@@ -104,6 +109,14 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setSearchOpen((prev) => !prev);
+        return;
+      }
+      if (e.key === "Escape") {
+        setSearchOpen(false);
+        setQueryOpen(false);
+        setActiveCase(null);
+        setActiveEvent(null);
+        setAiOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -129,7 +142,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
   };
 
   const askAiWithPrompt = (prompt: string) => {
-    setAiInitialPrompt(prompt);
+    setAiPromptRequest({ id: Date.now(), prompt });
     setAiOpen(true);
   };
 
@@ -203,7 +216,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
         setSearchOpen,
         aiOpen,
         setAiOpen,
-        aiInitialPrompt,
+        aiPromptRequest,
         askAiWithPrompt,
         queryOpen,
         setQueryOpen,

@@ -41,14 +41,14 @@ export async function POST(req: NextRequest) {
     if (type === "query") {
       const entry = {
         id,
-        username: String(payload.username || "").trim(),
-        email: String(payload.email || "").trim(),
-        query: String(payload.query || "").trim(),
+        username: String(payload.username || "").trim().slice(0, 120),
+        email: String(payload.email || "").trim().slice(0, 160),
+        query: String(payload.query || "").trim().slice(0, 2000),
         createdAt: now,
       };
-      if (!entry.username || !entry.email || !entry.query) {
+      if (!entry.username || !entry.email.includes("@") || !entry.query) {
         return NextResponse.json(
-          { error: "Username, Email ID, and Query are required." },
+          { error: "Valid Username, Email ID, and Query are required." },
           { status: 400 }
         );
       }

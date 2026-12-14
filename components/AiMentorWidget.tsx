@@ -59,7 +59,7 @@ function formatMessageLine(line: string) {
 }
 
 export function AiMentorWidget() {
-  const { aiOpen, setAiOpen, aiInitialPrompt, activeCase, activeEvent, queryOpen, searchOpen } = usePortal();
+  const { aiOpen, setAiOpen, aiPromptRequest, activeCase, activeEvent, queryOpen, searchOpen } = usePortal();
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: "welcome",
@@ -74,7 +74,7 @@ export function AiMentorWidget() {
   const [interactionId, setInteractionId] = useState<string | null>(null);
   const [showKeyConfig, setShowKeyConfig] = useState(false);
   const [customApiKey, setCustomApiKey] = useState("");
-  const lastConsumedPrompt = useRef<string | null>(null);
+  const lastConsumedPromptId = useRef<number | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -135,11 +135,15 @@ export function AiMentorWidget() {
   };
 
   useEffect(() => {
-    if (aiOpen && aiInitialPrompt && aiInitialPrompt !== lastConsumedPrompt.current) {
-      lastConsumedPrompt.current = aiInitialPrompt;
-      sendQuestion(aiInitialPrompt);
+    if (
+      aiOpen &&
+      aiPromptRequest &&
+      aiPromptRequest.id !== lastConsumedPromptId.current
+    ) {
+      lastConsumedPromptId.current = aiPromptRequest.id;
+      sendQuestion(aiPromptRequest.prompt);
     }
-  }, [aiOpen, aiInitialPrompt]);
+  }, [aiOpen, aiPromptRequest]);
 
   const anyModalOpen = Boolean(activeCase || activeEvent || queryOpen || searchOpen);
 
@@ -213,7 +217,10 @@ export function AiMentorWidget() {
               <input
                 type="password"
                 value={customApiKey}
-                onChange={(e) => setCustomApiKey(e.target.value)}
+                onChange={(e) => {
+                  setCustomApiKey(e.target.value);
+                  setInteractionId(null);
+                }}
                 placeholder="AIza... (kept in browser memory only)"
                 className="mt-2 w-full rounded-lg border border-mist-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-plum-600 focus:outline-none dark:border-plum-700 dark:bg-plum-900 dark:text-white"
               />

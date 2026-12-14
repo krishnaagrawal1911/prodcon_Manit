@@ -4,43 +4,33 @@ import React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Bot,
+  Briefcase,
+  Calculator,
   Calendar,
   CheckCircle2,
+  Cpu,
   FileSpreadsheet,
+  FileText,
   Presentation,
   Sparkles,
   XCircle,
 } from "lucide-react";
-import { FINANCE_MODULES, RESUME_CHECKLIST } from "@/lib/home-trending-data";
-
-const PPT_SLIDE_TEMPLATES = [
-  {
-    slide: "01. Executive Summary",
-    purpose: "Lead with the recommendation ('So-What'), quantified impact, and 3 supporting pillars.",
-  },
-  {
-    slide: "02. Situation & Problem Framing",
-    purpose: "Establish baseline KPIs, market context, and core bottleneck using MECE decomposition.",
-  },
-  {
-    slide: "03. User / Market Segmentation",
-    purpose: "TAM/SAM/SOM funnel or persona table showing pain points and willingness to pay.",
-  },
-  {
-    slide: "04. Solution & Feature Architecture",
-    purpose: "Prioritized roadmap (RICE / 2×2 matrix), user flows, and MVP vs Phase-2 rollout.",
-  },
-  {
-    slide: "05. Unit Economics & Financial Impact",
-    purpose: "Contribution margin, breakeven sensitivity, CAC/LTV, and 12-month revenue projection.",
-  },
-  {
-    slide: "06. Risks, Guardrails & Next Steps",
-    purpose: "Key execution risks, guardrail metrics, and owner-wise 90-day implementation plan.",
-  },
-];
+import {
+  AI_PM_GUIDE,
+  FINANCE_MODULES,
+  GUESSTIMATE_BENCHMARKS,
+  GUESSTIMATE_EXAMPLES,
+  INDUSTRY_PRIMERS,
+  PPT_SLIDE_TEMPLATES,
+  PRD_SECTIONS,
+  RESUME_CHECKLIST,
+} from "@/lib/resources-data";
+import { usePortal } from "@/lib/portal-context";
 
 export default function ResourcesHubPage() {
+  const { askAiWithPrompt } = usePortal();
+
   return (
     <div className="pb-14">
       {/* Hero Banner */}
@@ -49,30 +39,65 @@ export default function ResourcesHubPage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/50 bg-gold-500/20 px-3 py-1 text-xs font-bold text-gold-300">
-                <Sparkles className="h-3.5 w-3.5" /> Prep Toolkit
+                <Sparkles className="h-3.5 w-3.5" /> Complete Prep Library
               </span>
               <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
                 Resources Hub
               </h1>
               <p className="mt-2 max-w-2xl text-sm text-mist-200 sm:text-base">
-                Everything extra you need to get interview-ready: PPT slide
-                structures, finance formulas, and PM &amp; Consulting resume
-                checklists.
+                Self-contained guides for MANIT Bhopal students: 6-slide PPT
+                blueprints, Guesstimate benchmarks &amp; worked cases, 4-sector
+                Industry Primers, 3-Statement Finance Handbook, PRD &amp; AI PM
+                playbooks, and Resume checklists.
               </p>
             </div>
-            <Link
-              href="/events"
-              className="inline-flex items-center gap-2 rounded-xl bg-gold-500 px-4 py-2.5 text-xs font-bold text-plum-950 shadow-lg transition hover:bg-gold-400"
-            >
-              <Calendar className="h-4 w-4" />
-              View Events Section
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  askAiWithPrompt(
+                    "Quiz me on a Guesstimate or Finance concept from the Resources Hub."
+                  )
+                }
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition hover:border-gold-400"
+              >
+                <Bot className="h-4 w-4 text-gold-400" />
+                Practice with AI
+              </button>
+              <Link
+                href="/events"
+                className="inline-flex items-center gap-2 rounded-xl bg-gold-500 px-4 py-2.5 text-xs font-bold text-plum-950 shadow-lg transition hover:bg-gold-400"
+              >
+                <Calendar className="h-4 w-4" />
+                Events Section
+              </Link>
+            </div>
+          </div>
+
+          {/* Section Jump Pills */}
+          <div className="mt-6 flex flex-wrap gap-2">
+            {[
+              { href: "#ppt-samples", label: "PPT Blueprint" },
+              { href: "#guesstimates", label: "Guesstimates" },
+              { href: "#industry-primers", label: "Industry Primers" },
+              { href: "#finance", label: "Finance Handbook" },
+              { href: "#prd-aipm", label: "PRD & AI PM" },
+              { href: "#resume", label: "Resume Guide" },
+            ].map((pill) => (
+              <a
+                key={pill.href}
+                href={pill.href}
+                className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:border-gold-400 hover:bg-gold-500 hover:text-plum-950"
+              >
+                {pill.label}
+              </a>
+            ))}
           </div>
         </div>
       </section>
 
       <div className="mx-auto max-w-7xl space-y-14 px-4 pt-10 sm:px-6 lg:px-8">
-        {/* Feature Overview Cards */}
+        {/* Quick Access Cards */}
         <section className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
@@ -80,23 +105,47 @@ export default function ResourcesHubPage() {
               color: "bg-plum-700 text-gold-300",
               title: "PPT Formats & Slide Blueprints",
               desc: "6-slide consulting & product case deck structure with action-title guidance.",
-              cta: "Explore blueprint",
+              cta: "View blueprint",
               href: "#ppt-samples",
+            },
+            {
+              letter: "G",
+              color: "bg-emerald-600 text-white",
+              title: "Guesstimates & Market Sizing",
+              desc: "India demographic cheat sheet + 3 step-by-step worked estimation cases.",
+              cta: "Master sizing",
+              href: "#guesstimates",
+            },
+            {
+              letter: "I",
+              color: "bg-amber-600 text-white",
+              title: "4-Sector Industry Primers",
+              desc: "EV, Fintech, Oil & Gas, and Infrastructure value chains, shares & drivers.",
+              cta: "Read primers",
+              href: "#industry-primers",
             },
             {
               letter: "F",
               color: "bg-sky-700 text-white",
-              title: "Finance Content",
-              desc: "Financial statements, unit economics, valuation multiples & core case formulas.",
-              cta: "Start learning",
+              title: "3-Statement Finance Handbook",
+              desc: "P&L, Balance Sheet, Cash Flow, EBITDA, LTV/CAC & breakeven formulas.",
+              cta: "Study finance",
               href: "#finance",
+            },
+            {
+              letter: "A",
+              color: "bg-plum-900 text-gold-400",
+              title: "PRD Template & AI PM Guide",
+              desc: "6-block PRD anatomy, non-goals, RAG vs fine-tuning, evals & token unit cost.",
+              cta: "Open playbook",
+              href: "#prd-aipm",
             },
             {
               letter: "R",
               color: "bg-rose-700 text-white",
               title: "Resume Samples & Checklist",
-              desc: "PM and consulting resume XYZ bullet formula, do's & don'ts.",
-              cta: "View checklist",
+              desc: "Action-verb bullet formula, left-half scan rule, power verbs & Do's/Don'ts.",
+              cta: "Check resume",
               href: "#resume",
             },
           ].map((item) => (
@@ -123,7 +172,7 @@ export default function ResourcesHubPage() {
           ))}
         </section>
 
-        {/* PPT Formats & Slide Blueprints */}
+        {/* 1. PPT Formats & Slide Blueprints */}
         <section id="ppt-samples" className="scroll-mt-20">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -133,7 +182,7 @@ export default function ResourcesHubPage() {
               </h2>
             </div>
             <span className="text-xs font-semibold text-slate-500 dark:text-mist-300">
-              Standard 6-slide Pyramid Principle deck structure
+              Standard 6-slide Pyramid Principle competition deck structure
             </span>
           </div>
 
@@ -141,28 +190,152 @@ export default function ResourcesHubPage() {
             {PPT_SLIDE_TEMPLATES.map((item) => (
               <div
                 key={item.slide}
-                className="rounded-2xl border border-mist-300 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-[#1b0b1a]"
+                className="flex flex-col justify-between rounded-2xl border border-mist-300 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-[#1b0b1a]"
               >
-                <span className="rounded-full bg-plum-800/10 px-2.5 py-0.5 text-[11px] font-bold text-plum-800 dark:bg-gold-500/20 dark:text-gold-300">
-                  Slide Format
-                </span>
-                <h3 className="mt-3 font-display text-base font-bold text-plum-900 dark:text-white">
-                  {item.slide}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-mist-300">
-                  {item.purpose}
+                <div>
+                  <span className="rounded-full bg-plum-800/10 px-2.5 py-0.5 text-[11px] font-bold text-plum-800 dark:bg-gold-500/20 dark:text-gold-300">
+                    Slide Format
+                  </span>
+                  <h3 className="mt-3 font-display text-base font-bold text-plum-900 dark:text-white">
+                    {item.slide}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-mist-300">
+                    {item.purpose}
+                  </p>
+                </div>
+                <p className="mt-3 rounded-xl bg-mist-50 p-2.5 text-[11px] text-plum-900 dark:bg-plum-900/40 dark:text-gold-200">
+                  <strong>Pro Tip:</strong> {item.tip}
                 </p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Finance Content */}
+        {/* 2. Guesstimates & Market Sizing Compendium */}
+        <section id="guesstimates" className="scroll-mt-20 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Calculator className="h-5 w-5 text-emerald-600 dark:text-gold-400" />
+              <h2 className="font-display text-2xl font-bold text-plum-900 dark:text-white">
+                Guesstimates &amp; Market Sizing Compendium
+              </h2>
+            </div>
+            <span className="text-xs font-semibold text-slate-500 dark:text-mist-300">
+              India Demographic Cheat Sheet + Worked Solutions
+            </span>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {GUESSTIMATE_BENCHMARKS.map((b) => (
+              <div
+                key={b.label}
+                className="rounded-2xl border border-mist-300 bg-white p-4 shadow-sm dark:border-plum-800 dark:bg-[#1b0b1a]"
+              >
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-mist-400">
+                  {b.label}
+                </p>
+                <p className="mt-1 font-display text-base font-bold text-plum-900 dark:text-gold-300">
+                  {b.value}
+                </p>
+                <p className="mt-1 text-[11px] text-slate-600 dark:text-mist-300">
+                  {b.note}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {GUESSTIMATE_EXAMPLES.map((ex) => (
+              <div
+                key={ex.title}
+                className="rounded-2xl border border-mist-300 bg-white p-5 shadow-card dark:border-plum-800 dark:bg-[#1b0b1a]"
+              >
+                <span className="rounded-full bg-emerald-600/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-300">
+                  {ex.approach}
+                </span>
+                <h3 className="mt-3 font-display text-base font-bold text-plum-900 dark:text-white">
+                  {ex.title}
+                </h3>
+                <ol className="mt-3 space-y-2 border-t border-mist-200 pt-3 text-xs text-slate-700 dark:border-plum-800 dark:text-mist-200">
+                  {ex.steps.map((step, idx) => (
+                    <li key={step} className="leading-relaxed">
+                      <strong className="text-plum-800 dark:text-gold-400">
+                        {idx + 1}.
+                      </strong>{" "}
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 3. Industry Primers */}
+        <section id="industry-primers" className="scroll-mt-20">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Briefcase className="h-5 w-5 text-amber-600 dark:text-gold-400" />
+              <h2 className="font-display text-2xl font-bold text-plum-900 dark:text-white">
+                4-Sector Industry Primers
+              </h2>
+            </div>
+            <span className="text-xs font-semibold text-slate-500 dark:text-mist-300">
+              Value chains, market shares &amp; growth drivers for case interviews
+            </span>
+          </div>
+
+          <div className="mt-4 grid gap-5 md:grid-cols-2">
+            {INDUSTRY_PRIMERS.map((ind) => (
+              <div
+                key={ind.sector}
+                className="rounded-2xl border border-mist-300 bg-white p-5 shadow-card dark:border-plum-800 dark:bg-[#1b0b1a]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-lg font-bold text-plum-900 dark:text-white">
+                    {ind.sector}
+                  </h3>
+                  <span className="rounded-full bg-gold-500/20 px-2.5 py-0.5 text-[10px] font-bold text-plum-900 dark:text-gold-300">
+                    Primer
+                  </span>
+                </div>
+                <div className="mt-3 space-y-2.5 text-xs text-slate-700 dark:text-mist-200">
+                  <p>
+                    <strong className="text-plum-800 dark:text-gold-400">
+                      Scale:
+                    </strong>{" "}
+                    {ind.marketSize}
+                  </p>
+                  <p>
+                    <strong className="text-plum-800 dark:text-gold-400">
+                      Value Chain:
+                    </strong>{" "}
+                    {ind.valueChain}
+                  </p>
+                  <p>
+                    <strong className="text-plum-800 dark:text-gold-400">
+                      Key Players:
+                    </strong>{" "}
+                    {ind.keyPlayers}
+                  </p>
+                  <p className="rounded-xl bg-mist-50 p-2.5 dark:bg-plum-900/40">
+                    <strong className="text-plum-900 dark:text-gold-300">
+                      Drivers &amp; Risks:
+                    </strong>{" "}
+                    {ind.driversAndRisks}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 4. Finance Content */}
         <section id="finance" className="scroll-mt-20">
           <div className="flex items-center gap-2">
             <FileSpreadsheet className="h-5 w-5 text-gold-500" />
             <h2 className="font-display text-2xl font-bold text-plum-900 dark:text-white">
-              Finance Content &amp; Key Formulas
+              3-Statement Finance Handbook &amp; Formulas
             </h2>
           </div>
 
@@ -196,14 +369,78 @@ export default function ResourcesHubPage() {
           </div>
         </section>
 
-        {/* Resume Samples & Checklist */}
+        {/* 5. PRD Template & AI Product Management Playbook */}
+        <section id="prd-aipm" className="grid scroll-mt-20 gap-6 lg:grid-cols-12">
+          <div className="rounded-2xl border border-mist-300 bg-white p-6 shadow-card lg:col-span-7 dark:border-plum-800 dark:bg-[#1b0b1a]">
+            <div className="flex items-center gap-2">
+              <FileText className="h-5 w-5 text-plum-800 dark:text-gold-400" />
+              <h2 className="font-display text-xl font-bold text-plum-900 dark:text-white">
+                PRD Anatomy (6-Block Playbook)
+              </h2>
+            </div>
+            <p className="mt-1 text-xs text-slate-600 dark:text-mist-300">
+              How top PMs scope features clearly for engineering &amp; design.
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {PRD_SECTIONS.map((sec) => (
+                <div
+                  key={sec.step}
+                  className="rounded-xl border border-mist-200 bg-mist-50/70 p-3.5 dark:border-plum-800 dark:bg-plum-900/40"
+                >
+                  <p className="font-display text-xs font-bold text-plum-900 dark:text-gold-300">
+                    {sec.step}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-mist-200">
+                    {sec.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-mist-300 bg-white p-6 shadow-card lg:col-span-5 dark:border-plum-800 dark:bg-[#1b0b1a]">
+            <div className="flex items-center gap-2">
+              <Cpu className="h-5 w-5 text-gold-500" />
+              <h2 className="font-display text-xl font-bold text-plum-900 dark:text-white">
+                AI Product Management Guide
+              </h2>
+            </div>
+            <p className="mt-1 text-xs text-slate-600 dark:text-mist-300">
+              Building valuable, usable, feasible &amp; viable AI products.
+            </p>
+            <div className="mt-4 space-y-4">
+              {AI_PM_GUIDE.map((block) => (
+                <div
+                  key={block.pillar}
+                  className="rounded-xl border border-mist-200 bg-mist-50/70 p-3.5 dark:border-plum-800 dark:bg-plum-900/40"
+                >
+                  <p className="font-display text-xs font-bold text-plum-900 dark:text-gold-300">
+                    {block.pillar}
+                  </p>
+                  <ul className="mt-2 space-y-1.5">
+                    {block.points.map((pt) => (
+                      <li
+                        key={pt}
+                        className="text-xs leading-relaxed text-slate-700 dark:text-mist-200"
+                      >
+                        • {pt}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Resume Samples & Checklist */}
         <section
           id="resume"
           className="scroll-mt-20 rounded-2xl border border-mist-300 bg-white p-6 shadow-card dark:border-plum-800 dark:bg-[#1b0b1a]"
         >
           <div>
             <h2 className="font-display text-xl font-bold text-plum-900 dark:text-white">
-              Resume Samples — PM &amp; Consulting Do&apos;s &amp; Don&apos;ts
+              Resume Samples — PM &amp; Consulting Do&apos;s, Don&apos;ts &amp; Power Verbs
             </h2>
             <p className="mt-1 text-xs text-slate-600 dark:text-mist-300">
               Craft an ATS-friendly 1-page resume calibrated for APM and
@@ -244,6 +481,22 @@ export default function ResourcesHubPage() {
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+
+          <div className="mt-5 rounded-xl border border-mist-200 bg-mist-50 p-4 dark:border-plum-800 dark:bg-plum-900/40">
+            <p className="text-xs font-bold uppercase tracking-wider text-plum-800 dark:text-gold-400">
+              High-Impact Resume Action Verbs
+            </p>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {RESUME_CHECKLIST.powerVerbs.map((verb) => (
+                <span
+                  key={verb}
+                  className="rounded-full border border-mist-300 bg-white px-3 py-1 text-xs font-semibold text-plum-900 dark:border-plum-700 dark:bg-plum-950 dark:text-gold-300"
+                >
+                  {verb}
+                </span>
+              ))}
             </div>
           </div>
         </section>

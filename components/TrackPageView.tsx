@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -76,6 +76,15 @@ export function TrackPageView({
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [quizFinished, setQuizFinished] = useState(false);
 
+  useEffect(() => {
+    if (!selectedTier) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedTier(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedTier]);
+
   const filteredTerms = useMemo(() => {
     const q = termQuery.trim().toLowerCase();
     if (!q) return cheatSheet;
@@ -95,12 +104,19 @@ export function TrackPageView({
   const activeQuestion = quiz[currentQIndex];
   const score = quiz.filter((q) => answers[q.id] === q.correctIndex).length;
 
+  const escapeHtml = (s: string) =>
+    s
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
   const handleDownloadCheatSheet = () => {
     const htmlContent = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>ProdCon MANIT - ${title} Cheat Sheet</title>
+<title>ProdCon MANIT - ${escapeHtml(title)} Cheat Sheet</title>
 <style>
   body { font-family: system-ui, -apple-system, sans-serif; background: #DDE3E8; color: #1c101b; margin: 0; padding: 32px; }
   .sheet { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #C5D0DA; }
@@ -118,16 +134,16 @@ export function TrackPageView({
 <body>
   <div class="sheet">
     <div class="hero">
-      <h1>ProdCon MANIT • ${title} Cheat Sheet</h1>
+      <h1>ProdCon MANIT • ${escapeHtml(title)} Cheat Sheet</h1>
       <p>Product Management &amp; Consulting Club, MANIT Bhopal — Quick Revision Reference</p>
     </div>
     <div class="grid">
       ${cheatSheet
         .map(
           (item) => `<div class="card">
-            <div><span class="term">${item.term}</span><span class="cat">${item.category}</span></div>
-            <p class="def">${item.shortDef}</p>
-            <p class="ex"><strong>Example:</strong> ${item.example}</p>
+            <div><span class="term">${escapeHtml(item.term)}</span><span class="cat">${escapeHtml(item.category)}</span></div>
+            <p class="def">${escapeHtml(item.shortDef)}</p>
+            <p class="ex"><strong>Example:</strong> ${escapeHtml(item.example)}</p>
           </div>`
         )
         .join("")}
@@ -711,6 +727,24 @@ export function TrackPageView({
                         </li>
                       ))}
                     </ul>
+
+                    {mod.studyNotes && mod.studyNotes.length > 0 && (
+                      <div className="mt-3 rounded-xl border border-mist-300 bg-white p-3 dark:border-plum-700 dark:bg-plum-950/60">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-plum-800 dark:text-gold-400">
+                          Core Study Notes &amp; Frameworks
+                        </p>
+                        <ul className="mt-1.5 space-y-1.5">
+                          {mod.studyNotes.map((note) => (
+                            <li
+                              key={note}
+                              className="text-xs leading-relaxed text-slate-600 dark:text-mist-200"
+                            >
+                              – {note}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
 
                     <div className="mt-3 rounded-xl border border-gold-400/40 bg-gold-50/80 px-3 py-2 text-xs text-plum-950 dark:bg-plum-950/70 dark:text-gold-200">
                       <strong>Hands-on Exercise:</strong> {mod.deliverable}

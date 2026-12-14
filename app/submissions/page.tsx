@@ -18,6 +18,12 @@ function toCsvCell(val: string | undefined) {
   return `"${s}"`;
 }
 
+function formatTimestamp(val: string) {
+  const ts = Date.parse(val);
+  if (Number.isNaN(ts)) return val;
+  return new Date(ts).toLocaleString();
+}
+
 export default function SubmissionsPage() {
   const {
     queries,
@@ -232,7 +238,7 @@ export default function SubmissionsPage() {
                             {q.query}
                           </td>
                           <td className="px-3 py-3 text-slate-500 dark:text-mist-400">
-                            {new Date(q.createdAt).toLocaleString()}
+                            {formatTimestamp(q.createdAt)}
                           </td>
                           <td className="px-3 py-3">
                             <button
@@ -270,6 +276,7 @@ export default function SubmissionsPage() {
                         <th className="px-3 py-2.5 font-bold">Branch</th>
                         <th className="px-3 py-2.5 font-bold">Year</th>
                         <th className="px-3 py-2.5 font-bold">Email</th>
+                        <th className="px-3 py-2.5 font-bold">Action</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-mist-200 dark:divide-plum-800">
@@ -283,6 +290,16 @@ export default function SubmissionsPage() {
                           <td className="px-3 py-3">{reg.branch}</td>
                           <td className="px-3 py-3">{reg.year}</td>
                           <td className="px-3 py-3">{reg.email}</td>
+                          <td className="px-3 py-3">
+                            <button
+                              type="button"
+                              onClick={() => handleDelete("events", reg.id)}
+                              className="rounded-lg p-1.5 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                              aria-label={`Delete registration from ${reg.name}`}
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -303,6 +320,7 @@ export default function SubmissionsPage() {
                       <th className="px-3 py-2.5 font-bold">Branch</th>
                       <th className="px-3 py-2.5 font-bold">Year</th>
                       <th className="px-3 py-2.5 font-bold">Approach</th>
+                      <th className="px-3 py-2.5 font-bold">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-mist-200 dark:divide-plum-800">
@@ -316,6 +334,16 @@ export default function SubmissionsPage() {
                         <td className="px-3 py-3">{s.year}</td>
                         <td className="max-w-md px-3 py-3 text-slate-600 dark:text-mist-300">
                           {s.approach}
+                        </td>
+                        <td className="px-3 py-3">
+                          <button
+                            type="button"
+                            onClick={() => handleDelete("cases", s.id)}
+                            className="rounded-lg p-1.5 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                            aria-label={`Delete case solution from ${s.author}`}
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
                         </td>
                       </tr>
                     ))}

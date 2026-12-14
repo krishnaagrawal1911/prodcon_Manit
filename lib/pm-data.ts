@@ -1,4 +1,4 @@
-import { CheatSheetTerm, ClubEvent, QuizQuestion, RoadmapTier } from "./types";
+import { CheatSheetTerm, QuizQuestion, RoadmapTier } from "./types";
 
 export const PM_ROADMAP: RoadmapTier[] = [
   {
@@ -21,11 +21,12 @@ export const PM_ROADMAP: RoadmapTier[] = [
           "Product thinking & user empathy interviews",
           "Identifying real user pain points vs feature requests",
         ],
-        deliverable: "Write a 1-page teardown of an app you use daily at MANIT (e.g., UPI, Zomato, or Swiggy).",
-        driveResourceIds: [
-          "1GwQFlNCKi0Gn1cxYTeh9Cbm_iequk7pd",
-          "1rrZESa9Y4Qd2I8bxNTT1iqztkTn89NES",
+        studyNotes: [
+          "A Product Manager owns the 'What' and 'Why' at the intersection of UX (desirable), Tech (feasible), and Business (viable)—unlike Project Managers who focus on timelines/delivery.",
+          "Always separate symptoms/feature requests ('Add a dark mode button') from underlying user pain ('Students read late at night in hostels and strain their eyes').",
+          "Use The Mom Test during discovery: ask about past behavior ('Walk me through the last time you ordered food with friends') instead of hypothetical opinions ('Would you use feature X?').",
         ],
+        deliverable: "Write a 1-page teardown of an app you use daily at MANIT (e.g., UPI, Zomato, or Swiggy).",
       },
       {
         id: "pm-b2",
@@ -38,11 +39,12 @@ export const PM_ROADMAP: RoadmapTier[] = [
           "MVP scoping & hypothesis testing",
           "User personas & Jobs-To-Be-Done (JTBD)",
         ],
-        deliverable: "Define 2 user personas and an MVP feature cut for a campus carpool app.",
-        driveResourceIds: [
-          "1b5h7fMtpAcxW1LSYwjvc8sVEFYVMT7MH",
-          "1qUYd0Vdg-TbsmhsWnWjSeEBT3tzPDxF9",
+        studyNotes: [
+          "Double Diamond splits work into Discover → Define (Problem Space) and Develop → Deliver (Solution Space)—never jump to wireframes before validating the problem.",
+          "Jobs-To-Be-Done (JTBD): 'When [situation], I want to [motivation], so I can [expected outcome].' Focus on the progress the user wants, not demographics alone.",
+          "An MVP (Minimum Viable Product) tests your riskiest assumption with minimal engineering—sometimes a WhatsApp concierge flow or clickable prototype beats 4 weeks of coding.",
         ],
+        deliverable: "Define 2 user personas and an MVP feature cut for a campus carpool app.",
       },
       {
         id: "pm-b3",
@@ -55,11 +57,12 @@ export const PM_ROADMAP: RoadmapTier[] = [
           "Writing 'As a [user], I want [action] so that [value]' stories",
           "Scrum ceremonies, backlog grooming & edge cases",
         ],
-        deliverable: "Draft a mini-PRD for adding group order splitting inside a food delivery app.",
-        driveResourceIds: [
-          "14cZM0VCYz7dxRl_PLxygJbSFXDa0pNJR",
-          "1YFfT_TFXVMhHELGgSaQz0Dr2fRBQlo4p",
+        studyNotes: [
+          "Every high-signal PRD covers 6 blocks: Context & 'Why Now', Goals + North Star + Guardrail Metrics, Explicit Non-Goals, Personas & User Stories, Flows & Edge Cases, and Rollout/Experiment Plan.",
+          "Explicit Non-Goals prevent mid-sprint scope creep by aligning PM, Design, and Engineering on what is intentionally deferred to v2.",
+          "Edge cases separate junior PMs from great ones: always specify empty states, slow 3G/offline retries, payment failures, and permission denials.",
         ],
+        deliverable: "Draft a mini-PRD for adding group order splitting inside a food delivery app.",
       },
     ],
   },
@@ -83,8 +86,12 @@ export const PM_ROADMAP: RoadmapTier[] = [
           "MoSCoW & Value-vs-Effort 2×2 matrix",
           "Kano model: Basic, Performance, Delighter features",
         ],
+        studyNotes: [
+          "RICE = (Reach × Impact × Confidence%) / Effort (person-months). Use Impact scales like 3 (massive), 2 (high), 1 (medium), 0.5 (low) and Confidence 100%/80%/50%.",
+          "Kano Model maps features into Basic Threshold (expected table stakes like UPI reliability), Performance (linear satisfaction like faster delivery), and Excitement/Delighters.",
+          "Without an explicit product vision, prioritization frameworks fail—teams end up scoring vanity features requested by the loudest stakeholder.",
+        ],
         deliverable: "Score 6 backlog features for an ed-tech platform using RICE.",
-        driveResourceIds: ["1DAfoPzrzQKjrL9Zci0i9rFqlGTWxEftj"],
       },
       {
         id: "pm-i2",
@@ -97,11 +104,12 @@ export const PM_ROADMAP: RoadmapTier[] = [
           "AARRR funnel diagnostics & cohort retention",
           "Internal vs external RCA checklist (UI bug, seasonality, competitor)",
         ],
-        deliverable: "Build a metric tree and RCA flowchart for a sudden drop in Spotify podcast plays.",
-        driveResourceIds: [
-          "116Qe5115huotA0x6DtYKL7ZEduptVzjO",
-          "1hhItwceWPMdot9UI10_wWvDyAwvuyq22",
+        studyNotes: [
+          "A strong North Star Metric reflects core user value delivered AND drives long-term revenue (e.g., Time Spent Listening for Spotify; Weekly Delivered Orders for Blinkit).",
+          "In Root Cause Analysis (RCA), always slice by Platform (iOS/Android/Web), Geography, User Cohort (New vs Returning), and Funnel Step before brainstorming fixes.",
+          "Check Internal factors (recent deploy, crash spike, OTP/payment gateway outage, telemetry logging bug) before External factors (exams, festivals, rival promo).",
         ],
+        deliverable: "Build a metric tree and RCA flowchart for a sudden drop in Spotify podcast plays.",
       },
       {
         id: "pm-i3",
@@ -114,11 +122,12 @@ export const PM_ROADMAP: RoadmapTier[] = [
           "Low-fidelity wireframing & user flow states",
           "REST APIs, caching, SQL basics & A/B significance",
         ],
-        deliverable: "Sketch a 3-screen wireframe flow and define API touchpoints for a feature.",
-        driveResourceIds: [
-          "1ZnWFf_A29DHQ2ZKdF9w509w9ct3appp7",
-          "1DEa6ZGzw3sq4VQxu2McEyWEr6IVy7Y_z",
+        studyNotes: [
+          "Outcome roadmaps ('Now / Next / Later' organized around KPI goals like reducing checkout abandonment) beat rigid Gantt feature-date charts.",
+          "Tech literacy for PMs: understand client-server REST calls (GET/POST, status codes 2xx/4xx/5xx), caching (Redis) to cut latency, and SQL joins/group-by for self-serve funnel queries.",
+          "In A/B testing, define sample size, primary metric, p-value (<0.05), and experiment duration (at least 1–2 weekly cycles) before launching.",
         ],
+        deliverable: "Sketch a 3-screen wireframe flow and define API touchpoints for a feature.",
       },
     ],
   },
@@ -142,13 +151,12 @@ export const PM_ROADMAP: RoadmapTier[] = [
           "AI PM stack: RAG vs fine-tuning, evals, latency & hallucinations",
           "Evaluating GenAI ROI for consumer & B2B SaaS",
         ],
-        deliverable: "Design an AI feature PRD including offline eval metrics and fallback UX.",
-        driveResourceIds: [
-          "130PURBR4Dso9wloeRsnlWWBbcX3fg5jY",
-          "1RpmnkVhAb4iUS7K4cxcTn9_riSZGxc2p",
-          "1c_wQtPXM4RkEBDMpnwk052p6RwqlXtMu",
-          "1UvAnNrKQ_2OkRtj8ViTIloH6KR00Dia6",
+        studyNotes: [
+          "AI PMs operate across 3 tracks: AI-Enabled PM (using AI workflows), Applied AI PM (building LLM/RAG features inside products), and Core AI PM (training models/infra).",
+          "Start with Prompting → RAG (Retrieval-Augmented Generation for fresh private docs with source citations) before investing in costly Fine-Tuning.",
+          "Build Evals early (golden test dataset checking accuracy, groundedness, latency, and token cost per task) and design graceful fallback UX for probabilistic failures.",
         ],
+        deliverable: "Design an AI feature PRD including offline eval metrics and fallback UX.",
       },
       {
         id: "pm-e2",
@@ -161,11 +169,12 @@ export const PM_ROADMAP: RoadmapTier[] = [
           "Beta → Waitlist → Tier-1 launch playbooks",
           "Payback period, LTV:CAC & expansion MRR",
         ],
-        deliverable: "Create a 90-day GTM launch and pricing matrix for RazorpayX's mid-market suite.",
-        driveResourceIds: [
-          "1xlC-qdXPgYZD2xdroiM-sjqFEZninkbL",
-          "1jvY68fa7NZbfHegfEKyw5A8Ib4CkSzD9",
+        studyNotes: [
+          "Value-based pricing captures a fair share of customer ROI (e.g., 10–20% of hours/rupees saved) instead of anchoring blindly on server cost.",
+          "SaaS health rule of thumb: LTV:CAC ≥ 3:1 and CAC Payback < 12 months; Net Revenue Retention (NRR) > 110% signals strong expansion moat.",
+          "In India's price-sensitive consumer markets, micro-sachets (weekly/daily passes) + UPI Autopay often unlock higher conversion than annual-only plans.",
         ],
+        deliverable: "Create a 90-day GTM launch and pricing matrix for RazorpayX's mid-market suite.",
       },
       {
         id: "pm-e3",
@@ -178,53 +187,17 @@ export const PM_ROADMAP: RoadmapTier[] = [
           "Flipkart APM, Google, Meta & IIM PM case drills",
           "Structuring crisp trade-off & product critique answers",
         ],
-        deliverable: "Solve 3 timed prompts from the IIMC, MDI & XLRI PM Casebooks.",
-        driveResourceIds: [
-          "1luzwp9MJd76RBDlqS8d935OhS_45S__-",
-          "16AsIqAGMQ5a1D1L3R4pKwU44NRJPdwmk",
-          "192_kmqNrh1xVku533XKTJBOq6buuGWnW",
-          "1j-Yf3D8dHQUf6JZIVSvaXqanlEDKSV9e",
+        studyNotes: [
+          "CIRCLES (Comprehend, Identify users, Report needs, Cut, List solutions, Evaluate trade-offs, Summarize) works best when conversational—always pause to align with the interviewer on target persona first.",
+          "When proposing solutions, pitch 3 distinct ideas: 1 high-confidence MVP fix, 1 growth/engagement lever, and 1 bold moonshot—then explicitly pick one to build first.",
+          "End every Product Design case with exact launch metrics, a counter-metric (guardrail), and key execution risks.",
         ],
+        deliverable: "Solve 3 timed prompts from the IIMC, MDI & XLRI PM Casebooks.",
       },
     ],
   },
 ];
 
-export const PM_EVENTS: ClubEvent[] = [
-  {
-    id: "pm-evt-1",
-    track: "pm",
-    day: "12",
-    month: "DEC",
-    category: "Workshop",
-    title: "PRD Writing Workshop",
-    details: "Hands-on session: problem framing, user stories & edge cases",
-    venue: "Seminar Hall, MANIT Bhopal",
-    time: "5:00 PM",
-  },
-  {
-    id: "pm-evt-2",
-    track: "pm",
-    day: "20",
-    month: "DEC",
-    category: "Teardown",
-    title: "Product Teardown Night",
-    details: "Live teardown of Blinkit & Spotify India with guest APM speaker",
-    venue: "Online (Google Meet)",
-    time: "7:00 PM",
-  },
-  {
-    id: "pm-evt-3",
-    track: "pm",
-    day: "05",
-    month: "JAN",
-    category: "Interview Prep",
-    title: "Mock PM Interviews",
-    details: "1-on-1 product sense & RCA mock interviews with seniors & alumni",
-    venue: "LRC Study Wing / Hybrid",
-    time: "4:30 PM",
-  },
-];
 
 export const PM_CHEAT_SHEET: CheatSheetTerm[] = [
   {

@@ -1,31 +1,14 @@
 export type Track = "pm" | "consulting";
 export type Difficulty = "Beginner" | "Intermediate" | "Expert";
 
-export interface DriveResource {
-  id: string;
-  name: string;
-  mime: string;
-  url: string;
-  folderId: string;
-  folderKey:
-    | "ace-case-competitions"
-    | "consulting-casebooks"
-    | "guesstimates"
-    | "industry-finance"
-    | "pm-resources";
-  folderName: string;
-  fileType: "PDF" | "PPTX" | "MP4" | "DOC";
-  tags: string[];
-}
-
 export interface RoadmapModule {
   id: string;
   title: string;
   duration: string;
   summary: string;
   topics: string[];
+  studyNotes: string[];
   deliverable: string;
-  driveResourceIds: string[];
 }
 
 export interface RoadmapTier {
@@ -56,7 +39,6 @@ export interface CaseStudy {
     detail: string;
   }[];
   keyTakeaways: string[];
-  driveResourceIds: string[];
 }
 
 export interface ClubEvent {
