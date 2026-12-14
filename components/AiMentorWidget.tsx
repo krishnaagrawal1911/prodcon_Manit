@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { usePortal } from "@/lib/portal-context";
+import { answerBasicQuestion } from "@/lib/ai-knowledge";
 
 interface ChatMessage {
   id: string;
@@ -96,42 +97,18 @@ export function AiMentorWidget() {
     setInput("");
     setLoading(true);
 
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: trimmed,
-          previousInteractionId: interactionId ?? undefined,
-          apiKey: customApiKey.trim() || undefined,
-        }),
-      });
-      const data = await res.json();
-      if (data.interactionId) setInteractionId(data.interactionId);
-
+    setTimeout(() => {
+      const reply = answerBasicQuestion(trimmed);
       const botMsg: ChatMessage = {
         id: `a-${Date.now()}`,
         role: "assistant",
-        text:
-          data.answer ||
-          "Sorry, I could not generate an answer. Please try rephrasing your question.",
-        mode: data.mode,
-        suggestions: data.suggestions || [],
+        text: reply.answer,
+        mode: "built-in",
+        suggestions: reply.suggestions,
       };
       setMessages((prev) => [...prev, botMsg]);
-    } catch {
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `err-${Date.now()}`,
-          role: "assistant",
-          text: "Network error reaching the AI mentor endpoint. Please check your local server.",
-          mode: "built-in",
-        },
-      ]);
-    } finally {
       setLoading(false);
-    }
+    }, 180);
   };
 
   useEffect(() => {

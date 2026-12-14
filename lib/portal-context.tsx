@@ -43,6 +43,7 @@ interface PortalContextValue {
   addSubmission: (
     sub: Omit<CaseSolutionSubmission, "id" | "createdAt">
   ) => Promise<boolean>;
+  deleteSubmission: (type: "query" | "event" | "case", id: string) => void;
   refreshSubmissions: () => Promise<void>;
   toastMessage: string | null;
   showToast: (msg: string) => void;
@@ -50,40 +51,67 @@ interface PortalContextValue {
 
 const PortalContext = createContext<PortalContextValue | null>(null);
 
+const SEED_CASES: CaseSolutionSubmission[] = [
+  {
+    id: "sub-seed-1",
+    caseId: "case-zepto-unit-economics",
+    caseTitle: "Zepto: 10-Min Delivery Profitability & Tier-2/3 Expansion Strategy",
+    author: "Aarav Verma",
+    branch: "Computer Science & Engineering (CSE)",
+    year: "3rd Year",
+    approach:
+      "Modeled dark-store payback by lifting AOV from ₹460 to ₹545 via private-label staples + 2-order apartment batching to drop rider payout by ₹11/order.",
+    createdAt: "Seed Example",
+  },
+  {
+    id: "sub-seed-2",
+    caseId: "case-blinkit-discovery-retention",
+    caseTitle: "BlinkIt Product Strategy: Fixing 45% Retention Plateau & AOV Gap",
+    author: "Ananya Tiwari",
+    branch: "Electronics & Communication (ECE)",
+    year: "4th Year",
+    approach:
+      "Prioritized Hindi/English voice search + 1-tap biometric checkout to cut 40% search failure & 22% cart abandonment.",
+    createdAt: "Seed Example",
+  },
+];
+
 export function PortalProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [searchOpen, setSearchOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
-  const [aiPromptRequest, setAiPromptRequest] = useState<AiPromptRequest | null>(null);
+  const [aiPromptRequest, setAiPromptRequest] =
+    useState<AiPromptRequest | null>(null);
   const [queryOpen, setQueryOpen] = useState(false);
   const [activeCase, setActiveCase] = useState<CaseStudy | null>(null);
   const [activeEvent, setActiveEvent] = useState<ClubEvent | null>(null);
   const [completedModuleIds, setCompletedModuleIds] = useState<string[]>([]);
   const [registeredEventIds, setRegisteredEventIds] = useState<string[]>([]);
   const [queries, setQueries] = useState<QuerySubmission[]>([]);
-  const [eventRegistrations, setEventRegistrations] = useState<EventRegistration[]>([]);
-  const [submissions, setSubmissions] = useState<CaseSolutionSubmission[]>([]);
+  const [eventRegistrations, setEventRegistrations] = useState<
+    EventRegistration[]
+  >([]);
+  const [submissions, setSubmissions] =
+    useState<CaseSolutionSubmission[]>(SEED_CASES);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  const refreshSubmissions = async () => {
+  const loadFromStorage = () => {
     try {
-      const res = await fetch("/api/submissions", { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
-      setQueries(data.queries || []);
-      setEventRegistrations(data.eventRegistrations || []);
-      setSubmissions(data.caseSolutions || []);
-      if (Array.isArray(data.eventRegistrations)) {
-        setRegisteredEventIds((prev) => {
-          const fromServer = (data.eventRegistrations as EventRegistration[]).map(
-            (r) => r.eventId
-          );
-          return Array.from(new Set([...prev, ...fromServer]));
-        });
-      }
+      const savedQueries = localStorage.getItem("prodcon_queries");
+      if (savedQueries) setQueries(JSON.parse(savedQueries));
+
+      const savedRegs = localStorage.getItem("prodcon_event_regs");
+      if (savedRegs) setEventRegistrations(JSON.parse(savedRegs));
+
+      const savedCases = localStorage.getItem("prodcon_case_solutions");
+      if (savedCases) setSubmissions(JSON.parse(savedCases));
     } catch {
-      // Ignore fetch errors during mount
+      // ignore
     }
+  };
+
+  const refreshSubmissions = async () => {
+    loadFromStorage();
   };
 
   useEffect(() => {
@@ -101,7 +129,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore storage parsing errors
     }
-    refreshSubmissions();
+    loadFromStorage();
   }, []);
 
   useEffect(() => {
@@ -160,51 +188,108 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
-  const postToDb = async (
-    type: "query" | "event" | "case",
-    data: Record<string, unknown>
+  const submitQuery = async (
+    q: Omit<QuerySubmission, "id" | "createdAt">
   ): Promise<boolean> => {
-    try {
-      const res = await fetch("/api/submissions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type, data }),
-      });
-      if (!res.ok) return false;
-      await refreshSubmissions();
-      return true;
-    } catch {
-      return false;
-    }
-  };
-
-  const submitQuery = async (q: Omit<QuerySubmission, "id" | "createdAt">) => {
-    return postToDb("query", q);
+    const entry: QuerySubmission = {
+      ...q,
+      id: `query-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+    };
+    setQueries((prev) => {
+      const next = [entry, ...prev];
+      try {
+        localStorage.setItem("prodcon_queries", JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+    return true;
   };
 
   const submitEventRegistration = async (
     reg: Omit<EventRegistration, "id" | "createdAt">
-  ) => {
-    const ok = await postToDb("event", reg);
-    if (ok) {
-      setRegisteredEventIds((prev) => {
-        if (prev.includes(reg.eventId)) return prev;
-        const next = [...prev, reg.eventId];
+  ): Promise<boolean> => {
+    const entry: EventRegistration = {
+      ...reg,
+      id: `event-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+    };
+    setEventRegistrations((prev) => {
+      const next = [entry, ...prev];
+      try {
+        localStorage.setItem("prodcon_event_regs", JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+    setRegisteredEventIds((prev) => {
+      if (prev.includes(reg.eventId)) return prev;
+      const next = [...prev, reg.eventId];
+      try {
+        localStorage.setItem("prodcon_registered_events", JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+    return true;
+  };
+
+  const addSubmission = async (
+    sub: Omit<CaseSolutionSubmission, "id" | "createdAt">
+  ): Promise<boolean> => {
+    const entry: CaseSolutionSubmission = {
+      ...sub,
+      id: `case-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+    };
+    setSubmissions((prev) => {
+      const next = [entry, ...prev];
+      try {
+        localStorage.setItem("prodcon_case_solutions", JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+    return true;
+  };
+
+  const deleteSubmission = (type: "query" | "event" | "case", id: string) => {
+    if (type === "query") {
+      setQueries((prev) => {
+        const next = prev.filter((item) => item.id !== id);
         try {
-          localStorage.setItem("prodcon_registered_events", JSON.stringify(next));
+          localStorage.setItem("prodcon_queries", JSON.stringify(next));
+        } catch {
+          // ignore
+        }
+        return next;
+      });
+    } else if (type === "event") {
+      setEventRegistrations((prev) => {
+        const next = prev.filter((item) => item.id !== id);
+        try {
+          localStorage.setItem("prodcon_event_regs", JSON.stringify(next));
+        } catch {
+          // ignore
+        }
+        return next;
+      });
+    } else {
+      setSubmissions((prev) => {
+        const next = prev.filter((item) => item.id !== id);
+        try {
+          localStorage.setItem("prodcon_case_solutions", JSON.stringify(next));
         } catch {
           // ignore
         }
         return next;
       });
     }
-    return ok;
-  };
-
-  const addSubmission = async (
-    sub: Omit<CaseSolutionSubmission, "id" | "createdAt">
-  ) => {
-    return postToDb("case", sub);
   };
 
   return (
@@ -233,6 +318,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
         submitQuery,
         submitEventRegistration,
         addSubmission,
+        deleteSubmission,
         refreshSubmissions,
         toastMessage,
         showToast,

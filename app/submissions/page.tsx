@@ -29,6 +29,7 @@ export default function SubmissionsPage() {
     queries,
     eventRegistrations,
     submissions,
+    deleteSubmission,
     refreshSubmissions,
     setQueryOpen,
     showToast,
@@ -37,21 +38,11 @@ export default function SubmissionsPage() {
   const [tab, setTab] = useState<TabType>("query");
   const [refreshing, setRefreshing] = useState(false);
 
-  const handleDelete = async (type: TabType, id: string) => {
-    try {
-      const apiType =
-        type === "events" ? "event" : type === "cases" ? "case" : "query";
-      const res = await fetch(
-        `/api/submissions?type=${encodeURIComponent(apiType)}&id=${encodeURIComponent(id)}`,
-        { method: "DELETE" }
-      );
-      if (res.ok) {
-        await refreshSubmissions();
-        showToast("Record deleted from SQLite database.");
-      }
-    } catch {
-      showToast("Failed to delete record.");
-    }
+  const handleDelete = (type: TabType, id: string) => {
+    const apiType =
+      type === "events" ? "event" : type === "cases" ? "case" : "query";
+    deleteSubmission(apiType, id);
+    showToast("Record deleted.");
   };
 
   const handleRefresh = async () => {
@@ -118,19 +109,14 @@ export default function SubmissionsPage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/50 bg-gold-500/20 px-3 py-1 text-xs font-bold text-gold-300">
-                <Database className="h-3.5 w-3.5" /> SQLite Database •
-                data/prodcon.db
+                <Database className="h-3.5 w-3.5" /> Saved Local Data
               </span>
               <h1 className="mt-3 font-display text-3xl font-bold tracking-tight">
                 Saved Club Data &amp; Coordinator View
               </h1>
               <p className="mt-1.5 max-w-2xl text-sm text-mist-200">
-                Every Student Query, Event registration, and Case solution is
-                stored in a real SQLite database (
-                <code className="rounded bg-white/15 px-1.5 py-0.5 text-gold-300">
-                  data/prodcon.db
-                </code>
-                ) with one-click CSV export.
+                View Student Queries, Event registrations, and Case solutions
+                with one-click CSV export.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
