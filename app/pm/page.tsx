@@ -10,7 +10,7 @@ import {
 import { ALL_CASE_STUDIES } from "@/lib/home-trending-data";
 
 export default function ProductManagementPage() {
-  const pmCases = ALL_CASE_STUDIES.filter((c) => c.track === "pm").slice(0, 3);
+  const pmCases = ALL_CASE_STUDIES.filter((c) => c.track === "pm");
 
   return (
     <TrackPageView

@@ -110,6 +110,34 @@ export const INDUSTRY_PRIMERS = [
     keyPlayers: "Adani (ACC/Ambuja Cement acquisition), L&T (acquired Mindtree for construction tech), Smart Cities & Green Buildings ($394B)",
     driversAndRisks: "Drivers: +11% FY24-25 govt CapEx, rapid urbanization, AI/BIM project tech (+4.2% boost). Risks: Skilled labor shortage, supply delays, thin margins.",
   },
+  {
+    sector: "E-Commerce & Quick Commerce",
+    marketSize: "$188B India E-Commerce (2025) • Quick Commerce $3.34B (FY24) → $9.95B (2029)",
+    valueChain: "Brand/Seller Sourcing → Mother Hubs & Dark Stores (2.5K–4K sq ft) → Mid-Mile Routing → 10-Min Last-Mile Delivery",
+    keyPlayers: "Flipkart (48% overall / 60% Tier 2-3), Amazon India (30%), Meesho (120M+ MAU), BlinkIt (45% Q-Comm), Zepto (₹607 AOV), Swiggy Instamart",
+    driversAndRisks: "Drivers: 60% Tier 2/3 growth, 45% vernacular shopping, 10-min convenience. Risks: High dark-store burn, 54% bounce on clutter, return/mismatch costs.",
+  },
+  {
+    sector: "FMCG & Consumer Goods",
+    marketSize: "India FMCG > $110B; Global Snacking $450B → $650B (6.34% CAGR); Healthy Snacking $6B → $10B",
+    valueChain: "Agri/Raw Sourcing → Automated Manufacturing & QC → C&F Agents & Distributors → Kiranas, Modern Trade & Q-Commerce",
+    keyPlayers: "HUL, ITC, Nestlé India, Marico, Dabur, Britannia, Coca-Cola (HCCB), ABInBev India",
+    driversAndRisks: "Drivers: Rural/upcountry E-B2B digitization, clean-label/protein trends, AI SKU rationalization. Risks: Commodity inflation, channel conflict, counterfeits.",
+  },
+  {
+    sector: "Banking & Financial Services",
+    marketSize: "78% adult bank account penetration; rapid shift to UPI, micro-credit & digital wealth",
+    valueChain: "Deposits (CASA) & Capital → Credit Underwriting & Risk → Branch/Agent/Mobile Distribution → Treasury & Fee Services",
+    keyPlayers: "HDFC Bank, ICICI Bank, SBI, Axis Bank, IDFC First, Union Bank + NBFCs & Digital Fintechs",
+    driversAndRisks: "Drivers: Account Aggregator, rural agent/BC networks, AI fraud/credit scoring. Risks: CASA ratio compression, NPAs, digital literacy trust deficit.",
+  },
+  {
+    sector: "Healthcare & Pharma",
+    marketSize: "India Healthcare growing >16% CAGR; Diagnostics, Telehealth & Preventive Wellness surging",
+    valueChain: "R&D / APIs → Formulations & MedTech → Hospital Chains & Pharmacies → Diagnostics & Insurance Payers",
+    keyPlayers: "Sun Pharma, Cipla, Dr. Reddy's, Apollo Hospitals, PharmEasy, Tata 1mg",
+    driversAndRisks: "Drivers: Preventive care, Tier 2/3 hospital expansion, e-pharmacy & AI triage. Risks: Regulatory price caps, attrition, rural specialist shortage.",
+  },
 ];
 
 export const PRD_SECTIONS = [
@@ -207,7 +235,7 @@ export const RESUME_CHECKLIST = {
     "Lead with top-left visual priority—fold the CV vertically; your strongest spikes must sit in the left half & top third",
     "Use crisp ≥10–11pt standard fonts (Calibri, Arial, Times) inside a clean single-table structure for rock-solid alignment",
     "Keep SI/currency units consistent across all bullets (e.g., ₹ Lakhs or $ Millions everywhere, never mixed)",
-    "Highlight Product builds, Case competitions (Flipkart WiRED, Accenture, ProdCon) & POR ownership showing Initiative + Analytics",
+    "Highlight Product builds, Case competitions (Flipkart WiRED, Accenture, PMC Ace) & POR ownership showing Initiative + Analytics",
   ],
   donts: [
     "Never reuse someone else's heavily modified file with broken spacing—start clean and triple-check every typo",
@@ -228,3 +256,199 @@ export const RESUME_CHECKLIST = {
     "Accelerated",
   ],
 };
+
+
+export interface DriveResourceItem {
+  title: string;
+  category: string;
+  summary: string;
+  url: string;
+}
+
+export const DRIVE_MAIN_FOLDER = {
+  title: "PMC Ace Complete Prep Drive Vault",
+  url: "https://drive.google.com/drive/folders/1aTNi4nMULJXcaZ_gZqkWv9N2g1pxXbtn",
+};
+
+export const DRIVE_LIBRARY_FOLDERS = [
+  {
+    title: "PM Resources",
+    count: "18+ Books, Casebooks & Decks",
+    description: "Cracking the PM Interview, The Product Book, XLRI/MDI/IIMC PM Casebooks, HelloPM AI PM & PRD guides, and winning product decks.",
+    url: "https://drive.google.com/drive/folders/1iHW_mmSLK-z-nKIVKtKXeVxCdNdzBZe_",
+  },
+  {
+    title: "Ace Case Competitions",
+    count: "13+ Winning Case Decks",
+    description: "Flipkart WiRED, Meesho DICE, Accenture Strategy, Maruti, MakeMyTrip, Coca-Cola Disrupt, Marico OTW, Samsung E.D.G.E., ABInBev, Kirloskar & more.",
+    url: "https://drive.google.com/drive/folders/1SyLMM2pLIDi2Z9xTqxPpqDPSRtjMeHXB",
+  },
+  {
+    title: "Consulting Books & Casebooks",
+    count: "13+ B-School & Classic Guides",
+    description: "IIM A, IIM B, IIM C, IIM L, FMS, SRCC, XLRI CRUX, Victor Cheng, Case in Point, Case Interviews Cracked, LBS, INSEAD & Kellogg.",
+    url: "https://drive.google.com/drive/folders/1jO7-uovawK5tH-7q7QT--NOFTk3x78Ts",
+  },
+  {
+    title: "Industry Primers & Finance",
+    count: "14+ Sector Deep Dives + PwC",
+    description: "SRCRC 10-Sector Industry Primer, IIT Bombay Primer (EV, Fintech, Oil & Gas, Infra) & PwC 3-Statement Financials.",
+    url: "https://drive.google.com/drive/folders/1BsGHXp_nDlzTtXYOtgc1D4zbgi5IJaxf",
+  },
+  {
+    title: "Guesstimates Compendium",
+    count: "3 Dedicated Estimation Books",
+    description: "180DC SRCC Guesstimate Book Vol 1, IIT Guwahati Guess-It-Matters & Guesstimates Compendium.",
+    url: "https://drive.google.com/drive/folders/1YSx-91YUhpC3JCFWcvOgu04HktNCZYn2",
+  },
+];
+
+export const PM_DRIVE_RESOURCES: DriveResourceItem[] = [
+  {
+    title: "Cracking the PM Interview",
+    category: "Core PM Book",
+    summary: "Gayle Laakmann McDowell & Jackie Bavaro's classic guide to PM resumes, product design, estimation, and tech interviews.",
+    url: "https://drive.google.com/file/d/1j-Yf3D8dHQUf6JZIVSvaXqanlEDKSV9e/view?usp=drivesdk",
+  },
+  {
+    title: "The Product Book (2nd Edition)",
+    category: "Core PM Book",
+    summary: "Product School's end-to-end handbook on opportunity hypotheses, design/eng collaboration, and shipping products.",
+    url: "https://drive.google.com/file/d/1b5h7fMtpAcxW1LSYwjvc8sVEFYVMT7MH/view?usp=drivesdk",
+  },
+  {
+    title: "Product Mindset",
+    category: "Core PM Book",
+    summary: "Customer-centric product discovery, user voice, MVP building, and habit-forming product psychology.",
+    url: "https://drive.google.com/file/d/1rrZESa9Y4Qd2I8bxNTT1iqztkTn89NES/view?usp=drivesdk",
+  },
+  {
+    title: "IIM Calcutta PM Casebook (2023-24)",
+    category: "PM Casebook",
+    summary: "Product design, RCA, app critiques (Flipkart, Zomato, Spotify, PhonePe), GTM & pricing cases.",
+    url: "https://drive.google.com/file/d/1luzwp9MJd76RBDlqS8d935OhS_45S__-/view?usp=drivesdk",
+  },
+  {
+    title: "XLRI PM Casebook (Prometheus)",
+    category: "PM Casebook",
+    summary: "PM fundamentals, tech terminologies (Cloud, AI/ML, AR/VR, Web3), frameworks, and product teardowns.",
+    url: "https://drive.google.com/file/d/16AsIqAGMQ5a1D1L3R4pKwU44NRJPdwmk/view?usp=drivesdk",
+  },
+  {
+    title: "MDI PM Casebook (2024-25)",
+    category: "PM Casebook",
+    summary: "CIRCLES, Root Cause Analysis, product pricing, non-tech cases, and guesstimates.",
+    url: "https://drive.google.com/file/d/1CMkUX_qIeo7r-COM99YYp5FdJkZbAFyv/view?usp=drivesdk",
+  },
+  {
+    title: "The Product Case III (PM School)",
+    category: "PM Casebook",
+    summary: "Top winning product case solutions for WhatsApp Fintech, Zynga, Farmrise, YouTube Music, LinkedIn & Bumble.",
+    url: "https://drive.google.com/file/d/1B9prPluOd3A3OANVHpXofITOA75pn_Hu/view?usp=drivesdk",
+  },
+  {
+    title: "Ultimate Product Case Guide (IITG)",
+    category: "PM Casebook",
+    summary: "Guesstimates, metrics, product improvement, RCA, and product design interview walkthroughs.",
+    url: "https://drive.google.com/file/d/116Qe5115huotA0x6DtYKL7ZEduptVzjO/view?usp=drivesdk",
+  },
+  {
+    title: "AI Agents: The Illustrated Guidebook",
+    category: "AI PM & Tech",
+    summary: "Agent vs LLM vs RAG, 5 Agentic AI design patterns, MCP tools, and multi-agent architectures.",
+    url: "https://drive.google.com/file/d/1c_wQtPXM4RkEBDMpnwk052p6RwqlXtMu/view?usp=drivesdk",
+  },
+  {
+    title: "AI Product Management (HelloPM)",
+    category: "AI PM & Tech",
+    summary: "AI PDLC, RAG, Evals, Applied vs Core AI PM roles, and building AI-first products.",
+    url: "https://drive.google.com/file/d/130PURBR4Dso9wloeRsnlWWBbcX3fg5jY/view?usp=drivesdk",
+  },
+  {
+    title: "How to Draft a PRD Like a $500K PM",
+    category: "PRD & Execution",
+    summary: "Deep-dive guide on problem framing, non-goals, functional specs, edge cases, and launch metrics.",
+    url: "https://drive.google.com/file/d/1YFfT_TFXVMhHELGgSaQz0Dr2fRBQlo4p/view?usp=drivesdk",
+  },
+  {
+    title: "Prioritization Playbook (Roman Pichler)",
+    category: "PRD & Execution",
+    summary: "Proven prioritization methodologies, stakeholder alignment, and roadmap impact frameworks.",
+    url: "https://drive.google.com/file/d/1DAfoPzrzQKjrL9Zci0i9rFqlGTWxEftj/view?usp=drivesdk",
+  },
+  {
+    title: "Tech for Product Managers (HelloPM)",
+    category: "AI PM & Tech",
+    summary: "3-tier architecture, APIs, databases, system design basics, and cracking PM tech rounds.",
+    url: "https://drive.google.com/file/d/1ZnWFf_A29DHQ2ZKdF9w509w9ct3appp7/view?usp=drivesdk",
+  },
+  {
+    title: "Flipkart APM & Product Discovery Decks",
+    category: "Winning PM Decks",
+    summary: "Flipkart APM prep deck & Tier 2/3 discovery funnel case study.",
+    url: "https://drive.google.com/file/d/1DEa6ZGzw3sq4VQxu2McEyWEr6IVy7Y_z/view?usp=drivesdk",
+  },
+  {
+    title: "Meesho DICE Challenge Winning Deck",
+    category: "Winning PM Decks",
+    summary: "IIT Guwahati winning PM deck on increasing orders per user and fixing 32.8% delivery delays.",
+    url: "https://drive.google.com/file/d/1gHib5MjapiaPZ1Tzug-z50wCXX07PP9m/view?usp=drivesdk",
+  },
+  {
+    title: "Top 44 ChatGPT Prompts for PMs",
+    category: "AI PM & Tech",
+    summary: "Actionable AI prompts for roadmaps, PRDs, A/B testing, user personas, and competitive analysis.",
+    url: "https://drive.google.com/file/d/12ewW5trsSmid-ith0XeKieS5YrwO2NOe/view?usp=drivesdk",
+  },
+];
+
+export const CONSULTING_DRIVE_RESOURCES: DriveResourceItem[] = [
+  {
+    title: "IIM Ahmedabad Consult Prep (2024-25)",
+    category: "IIM Casebook",
+    summary: "96 cases, 22 guesstimates, and 25 industry panorama reports from IIMA Consult Club.",
+    url: "https://drive.google.com/file/d/1BAjdG1DUGDP0aQeeMAjtUiVcWrQPcpN1/view?usp=drivesdk",
+  },
+  {
+    title: "IIM Bangalore Casebook (2024-25)",
+    category: "IIM Casebook",
+    summary: "Vol 14(b) featuring McKinsey, BCG & Bain interview transcripts + 18 industry reports.",
+    url: "https://drive.google.com/file/d/1jDmzYP8y7JoB4NILXnj3VtkaEO7pJECq/view?usp=drivesdk",
+  },
+  {
+    title: "IIM Calcutta Casebook (2024-25)",
+    category: "IIM Casebook",
+    summary: "5th Edition covering profitability, market entry, growth, pricing & M&A interview cases.",
+    url: "https://drive.google.com/file/d/1i3XH3gqzY5uFcOFOgUDcsKpykzJ74i1K/view?usp=drivesdk",
+  },
+  {
+    title: "IIM Lucknow Casebook (2025)",
+    category: "IIM Casebook",
+    summary: "Comprehensive MBB, Accenture & Kearney transcripts with 16 sector primers.",
+    url: "https://drive.google.com/file/d/1LqvoeIDVPtX3jCohty5OPTCG9P7Wkctc/view?usp=drivesdk",
+  },
+  {
+    title: "FMS Consulting Casebook (2024-25)",
+    category: "B-School Casebook",
+    summary: "Issue 5 covering management, strategy, risk, and operations consulting transcripts.",
+    url: "https://drive.google.com/file/d/1a5Ff5C2QbH-t0SfBLcL_P7enfVjgZsRj/view?usp=drivesdk",
+  },
+  {
+    title: "180DC SRCC Case Interview Guide 4.0",
+    category: "UG Casebook",
+    summary: "45+ structured cases across profitability, growth, and market entry with difficulty tags.",
+    url: "https://drive.google.com/file/d/1-y7R-J-teif7-q9BC5FwgUx5yt5F05i6/view?usp=drivesdk",
+  },
+  {
+    title: "Case Interview Secrets (Victor Cheng)",
+    category: "Classic Guide",
+    summary: "Hypothesis-driven issue trees, profitability/business situation frameworks & synthesis.",
+    url: "https://drive.google.com/file/d/1tpAk0jNeZUNfzCg8OnISdFUvPVGXmwGV/view?usp=drivesdk",
+  },
+  {
+    title: "Case in Point (Marc Cosentino)",
+    category: "Classic Guide",
+    summary: "Ivy Case Method and classic consulting frameworks for structured case solving.",
+    url: "https://drive.google.com/file/d/1sptoskfDvR_6Eeecyp_JCbY6oLOZiRiY/view?usp=drivesdk",
+  },
+];

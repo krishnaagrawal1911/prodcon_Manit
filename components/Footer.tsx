@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Bot, MapPin, MessageSquare, Sparkles } from "lucide-react";
+import { Bot, MessageSquare, Sparkles } from "lucide-react";
 import { usePortal } from "@/lib/portal-context";
 
 export function Footer() {
@@ -16,11 +16,11 @@ export function Footer() {
           <div className="md:col-span-5">
             <div className="flex items-center gap-2.5">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold-500/60 bg-plum-800 font-display text-sm font-bold text-gold-400">
-                PC
+                PA
               </div>
               <div>
                 <h3 className="font-display text-lg font-bold text-white">
-                  ProdCon MANIT
+                  PMC Ace
                 </h3>
                 <p className="text-xs text-mist-300">
                   Learn • Practice • Crack Placements
@@ -28,18 +28,11 @@ export function Footer() {
               </div>
             </div>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-mist-300">
-              The Product Management &amp; Consulting Society of Maulana Azad
-              National Institute of Technology (NIT Bhopal). Empowering student
-              builders and problem-solvers through structured mentorship and
-              real-world case teardowns.
+              A private Product Management &amp; Consulting preparation hub.
+              Empowering builders and problem-solvers through structured
+              roadmaps, frameworks, and real-world case teardowns.
             </p>
-            <div className="mt-4 flex items-start gap-2 text-xs text-mist-400">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
-              <span>
-                MANIT Bhopal, Link Road Number 3, Near Kali Mata Mandir, Bhopal,
-                Madhya Pradesh 462003
-              </span>
-            </div>
+
           </div>
 
           {/* Middle Links */}
@@ -103,7 +96,7 @@ export function Footer() {
                   href="/submissions"
                   className="transition hover:text-gold-400"
                 >
-                  Saved Club Data &amp; Exports
+                  Saved Data &amp; Exports
                 </Link>
               </li>
             </ul>
@@ -115,7 +108,7 @@ export function Footer() {
               Contribute &amp; Connect
             </h4>
             <p className="mt-4 text-sm leading-relaxed text-mist-300">
-              Have a question for ProdCon MANIT or want to share a case study
+              Have a question for PMC Ace or want to share a case study
               approach? Reach out below.
             </p>
             <div className="mt-4 flex flex-wrap gap-2.5">
@@ -154,10 +147,9 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-plum-800/80 pt-6 pb-14 text-xs text-mist-400 sm:flex-row md:pb-2 md:pr-44">
           <p>
-            © {new Date().getFullYear()} ProdCon — Product Management &amp;
-            Consulting Club, MANIT Bhopal.
+            © {new Date().getFullYear()} PMC Ace — Product Management &amp;
+            Consulting.
           </p>
-          <p>Built with #DDE3E8 • #3A0F34 • #EAA000</p>
         </div>
       </div>
     </footer>

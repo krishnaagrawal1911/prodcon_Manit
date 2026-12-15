@@ -49,18 +49,18 @@ export default function SubmissionsPage() {
     setRefreshing(true);
     await refreshSubmissions();
     setRefreshing(false);
-    showToast("Refreshed saved records from SQLite (data/prodcon.db)");
+    showToast("Refreshed saved records from SQLite (data/pmc_ace.db)");
   };
 
   const handleExportCsv = () => {
     let headers: string[] = [];
     let rows: string[][] = [];
-    let filename = "prodcon_data.csv";
+    let filename = "pmc_ace_data.csv";
 
     if (tab === "query") {
       headers = ["Username", "Email ID", "Query", "Submitted At"];
       rows = queries.map((q) => [q.username, q.email, q.query, q.createdAt]);
-      filename = "prodcon_student_queries.csv";
+      filename = "pmc_ace_queries.csv";
     } else if (tab === "events") {
       headers = ["Event", "Name", "Scholar No", "Branch", "Year", "Email", "Created At"];
       rows = eventRegistrations.map((r) => [
@@ -72,7 +72,7 @@ export default function SubmissionsPage() {
         r.email,
         r.createdAt,
       ]);
-      filename = "prodcon_event_registrations.csv";
+      filename = "pmc_ace_event_registrations.csv";
     } else {
       headers = ["Case", "Author", "Branch", "Year", "Approach", "Deck URL", "Created At"];
       rows = submissions.map((s) => [
@@ -84,7 +84,7 @@ export default function SubmissionsPage() {
         s.deckUrl || "",
         s.createdAt,
       ]);
-      filename = "prodcon_case_solutions.csv";
+      filename = "pmc_ace_case_solutions.csv";
     }
 
     const csv = [
@@ -112,7 +112,7 @@ export default function SubmissionsPage() {
                 <Database className="h-3.5 w-3.5" /> Saved Local Data
               </span>
               <h1 className="mt-3 font-display text-3xl font-bold tracking-tight">
-                Saved Club Data &amp; Coordinator View
+                Saved Data &amp; Coordinator View
               </h1>
               <p className="mt-1.5 max-w-2xl text-sm text-mist-200">
                 View Student Queries, Event registrations, and Case solutions

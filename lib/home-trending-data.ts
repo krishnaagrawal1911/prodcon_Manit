@@ -508,6 +508,580 @@ Objective: Architect a scalable, cost-effective data strategy connecting supply 
       "Connecting downstream quick-commerce POS directly to upstream sourcing turns analytics into measurable waste reduction.",
     ],
   },
+  {
+    id: "case-flipkart-ppi-winning-ppt",
+    slug: "flipkart-wired-ppi-winning-ppt-team-erudites",
+    track: "pm",
+    level: "Expert",
+    badge: "Flipkart WiRED PPI Winner • Team Erudites",
+    industry: "E-Commerce",
+    company: "Flipkart",
+    title: "Flipkart WiRED PPI Winner: Growing 2.5x Customers in The Big Billion Days",
+    subtitle:
+      "Primary research (175 survey, 15 interviews, 2 FGDs), 3 Bharat personas, and 5 growth levers (Desi Connect, AirKart, Swiftlink) to 2.5x TBBD adoption.",
+    readTime: "14 min read",
+    month: "Dec 2026",
+    problemStatement: `Background: Flipkart's Big Billion Days (TBBD) drives 1B customer visits, 35M app downloads, 4M first-time customers, 60% shoppers from Tier 2 & 3 cities, and 45% shopping in vernacular languages (48.7% internet penetration, 70% users aged 18–34). Yet 64% are affected by limited-time offers, 49.22% bounce rate persists, and non-participants cite stockouts, fear of damaged goods, return friction, and lack of TBBD awareness.
+
+Primary Research (Team Erudites): 175 survey respondents, 15 in-depth interviews, and 2 Focus Group Discussions (FGDs).
+Competitive Snapshot: Flipkart discounted 54% of products in TBBD (outmatching Amazon's Great Indian Festival deals), yet lags Amazon in perceived customer support and product range clarity.
+
+Objective: Bridge online-offline trust barriers across Bharat cohorts and grow TBBD customer participation by 2.5x.`,
+    contextMetrics: [
+      { label: "TBBD Visits / Tier 2-3", value: "1B / 60% Tier 2-3" },
+      { label: "Vernacular Shoppers", value: "45% (4M new)" },
+      { label: "Primary Research", value: "175 Survey + 15 Int." },
+      { label: "TBBD Discount Edge", value: "54% Products" },
+    ],
+    frameworkUsed: "Primary & Secondary Research + 3-Cohort Journey Mapping + Flipkart vs Amazon Benchmarking",
+    walkthroughSteps: [
+      {
+        stepTitle: "1. Segment Three Core Indian E-Commerce Personas",
+        detail:
+          "(a) Shop-Savvy Swati (24, Student, Mumbai): compares prices, relies on online reviews/influencers, fears missing out on better deals; (b) Bazaar Babu (45, Teacher, Ahmedabad): loves local shopkeeper trust, resistant to online due to lack of community & authenticity; (c) Not-So-Netizen Nilesh (33, Guard, New Delhi): limited internet, orders via young peers, faces digital literacy & awareness barriers.",
+      },
+      {
+        stepTitle: "2. Desi Connect ('Judo Dil Se') — Social Influence Hub",
+        detail:
+          "Build an in-app social influence hub where shoppers rate products, earn Community Points, and share verified local reviews—directly solving Bazaar Babu's trust deficit and Swati's need for peer validation.",
+      },
+      {
+        stepTitle: "3. AirKart & Swiftlink — Bridging Connectivity & Offline Trust",
+        detail:
+          "Partner with Airtel ('AirKart: Shop Smart, Connect Smarter') to offer free mobile data deals on TBBD purchases, and deploy 'Swiftlink' (Print Media + Category QR Codes) so offline newspaper/flyer readers scan straight into curated vernacular sale pages.",
+      },
+      {
+        stepTitle: "4. CAPtivate Campus Ambassadors & Cricket World Cup Buzz",
+        detail:
+          "Launch Campus Ambassadorship Program (#CAPtivated for TBBD) across colleges alongside Cricket World Cup (CWC) FOMO campaigns, TBBD Anthem, and 'I Dare You' social challenges to drive 2.5x viral acquisition.",
+      },
+    ],
+    keyTakeaways: [
+      "Winning PPI decks pair deep primary research (175+ respondents) with distinct Bharat personas beyond metro users.",
+      "Offline-to-online bridges (AirKart data packs + Swiftlink print QR) unlock Tier 3 & low-literacy cohorts.",
+      "Benchmarking customer perception vs actual discount reality (54% TBBD deals) pinpoints communication gaps.",
+    ],
+  },
+  {
+    id: "case-flipkart-product-discovery",
+    slug: "flipkart-product-discovery-tier2-3-funnel",
+    track: "pm",
+    level: "Intermediate",
+    badge: "PM Deck • Drive Library",
+    industry: "E-Commerce",
+    company: "Flipkart",
+    title: "Flipkart Product Discovery: Cutting 54.4% Bounce Rate in Tier 2 & 3 Cities",
+    subtitle:
+      "Improving discovery-to-engagement conversion by 5% in 3 months via AI-guided query translation, simplified filters, and vernacular trust cues.",
+    readTime: "11 min read",
+    month: "Dec 2026",
+    problemStatement: `Background: Flipkart holds ~48% overall e-commerce share (60% in Tier 2 & 3 cities, ~₹70.5K Cr FY24 GMV, 50Cr+ downloads). However, 60% of Tier 2/3 users struggle with irrelevant search results, homepage clutter, and overwhelming filters—driving a 54.4% bounce rate within the first 1–2 minutes despite 74.4% mobile traffic.
+
+Primary Research (40+ Tier 2/3 users): Users rely heavily on Ratings & Reviews (31), Brand Name (24), and Product Photos (13) to build trust, while failing on code-mixed queries (e.g., 'kurti under 500').
+
+Goal: Improve the product discovery-to-engagement funnel to lift order conversion by 5% within 3 months.`,
+    contextMetrics: [
+      { label: "Tier 2/3 Share", value: "60% of Market" },
+      { label: "Bounce Rate", value: "54.4% (<2 min)" },
+      { label: "Mobile Traffic", value: "74.4%" },
+      { label: "Conversion Goal", value: "+5% in 3 months" },
+    ],
+    frameworkUsed: "Funnel Drop-off Audit + 3-Persona Discovery Mapping + AI Search UX",
+    walkthroughSteps: [
+      {
+        stepTitle: "1. Diagnose 3 Discovery Personas",
+        detail:
+          "(a) Cautious Optimizer (compares 10–15 items, shares screenshots, blocked by hard-to-compare variants); (b) Impatient Seeker (bounces in <90s on cluttered homepages); (c) Vernacular Explorer (uses mixed-language queries and visual navigation).",
+      },
+      {
+        stepTitle: "2. Conversational AI Search & Code-Mixed NLP",
+        detail:
+          "Translate unclear or Hinglish/regional queries into structured intent filters automatically, reducing zero-result and irrelevant top-of-page listings.",
+      },
+      {
+        stepTitle: "3. Trust-First Cards & Progressive Filters",
+        detail:
+          "Surface verified review counts, clear seller ratings, and return-policy badges directly on search cards while collapsing 20+ filters into 3–4 intent-based smart chips.",
+      },
+    ],
+    keyTakeaways: [
+      "Tier 2/3 discovery fails on code-mixed search NLP and visual clutter, not lack of catalog.",
+      "Surfacing trust signals (verified reviews + return policy) at the search card level prevents early bounces.",
+    ],
+  },
+  {
+    id: "case-netflix-senior-citizens",
+    slug: "netflix-product-design-senior-citizens",
+    track: "pm",
+    level: "Beginner",
+    badge: "PM Design • Asked by Netflix",
+    industry: "Media & OTT",
+    company: "Netflix",
+    title: "Netflix for Senior Citizens: Designing Inclusive OTT for 60+ Users",
+    subtitle:
+      "Using CIRCLES + RICE to solve email/autopay friction, small fonts, and content discovery via OTP login and Hindi voice navigation.",
+    readTime: "9 min read",
+    month: "Nov 2026",
+    problemStatement: `Problem Statement: Design Netflix for senior citizens (60+ years) in India across app and web to increase average engagement time.
+
+Key Barriers Identified:
+• Sign-up & Payment: Many seniors lack active email IDs or struggle with autopay setup.
+• Content Discovery: Overwhelmed by endless carousels; struggle to locate classic movies or favorite actors.
+• App Navigation & Accessibility: Weak eyesight makes small metadata hard to read; switching subtitles or audio languages is buried in menus.`,
+    contextMetrics: [
+      { label: "Target Cohort", value: "60+ Years (India)" },
+      { label: "Top RICE Score", value: "12.5 (OTP & Lang)" },
+      { label: "North Star", value: "% Avg Session Time" },
+      { label: "Framework", value: "CIRCLES + RICE" },
+    ],
+    frameworkUsed: "CIRCLES Product Design + User Journey Pain-Point Mapping + RICE Prioritization",
+    walkthroughSteps: [
+      {
+        stepTitle: "1. Frictionless OTP Sign-Up & First-Screen Language Lock",
+        detail:
+          "Introduce mobile-number + OTP login (RICE 12.5) and an upfront regional language selector during onboarding, paired with optional family-assisted payment links.",
+      },
+      {
+        stepTitle: "2. Voice-Enabled Search & Navigation",
+        detail:
+          "Let seniors speak commands like 'Search Dilwale Dulhaniya Le Jayenge' or 'Change subtitles to Hindi', plus actor/actress-based browsing tiles.",
+      },
+      {
+        stepTitle: "3. High-Contrast Bigger Fonts & Nostalgia Curations",
+        detail:
+          "Provide a 'Senior Mode' toggle with larger typography (RICE 9) and curated classic cinema/serial rows to cut discovery paralysis.",
+      },
+    ],
+    keyTakeaways: [
+      "Designing for 60+ users starts at onboarding—replacing email/password with OTP removes the #1 drop-off.",
+      "Voice navigation turns multi-tap settings (like subtitles) into single-step actions.",
+    ],
+  },
+  {
+    id: "case-meta-park-connect",
+    slug: "meta-product-design-park-connect",
+    track: "pm",
+    level: "Beginner",
+    badge: "PM Design • Asked by Meta",
+    industry: "Social & Consumer",
+    company: "Meta",
+    title: "Meta Product Design: 'Park Connect' for Real-World Social Gatherings",
+    subtitle:
+      "Designing an activity-matching app for runners, dog walkers, and sports groups using MoSCoW prioritization and safety guardrails.",
+    readTime: "9 min read",
+    month: "Nov 2026",
+    problemStatement: `Problem Statement: Design an innovative product for Meta to make park gatherings more social with strangers (ages 18–50 in Indian metros like Bengaluru, Gurugram, Hyderabad), focusing on user acquisition and engagement.
+
+User Segments: Morning walkers/runners, pick-up sports players (cricket/football), parents with kids, and dog owners.`,
+    contextMetrics: [
+      { label: "Target Age", value: "18 – 50 Years" },
+      { label: "Focus", value: "Acquisition & Engagement" },
+      { label: "Prioritization", value: "MoSCoW Framework" },
+      { label: "North Star", value: "Activity Join Texts" },
+    ],
+    frameworkUsed: "CIRCLES + MoSCoW Prioritization + Second-Order Safety Analysis",
+    walkthroughSteps: [
+      {
+        stepTitle: "1. Must-Have MVP: Park Directory & Activity Feed",
+        detail:
+          "Launch a nearby-parks list (hours, facilities like tracks/playgrounds) paired with user profiles and a park-specific activity feed ('Morning Joggers Club', 'Looking for 2 cricket players').",
+      },
+      {
+        stepTitle: "2. Privacy-First Matching (Won't-Have Guardrails)",
+        detail:
+          "Keep in-app messaging inside Meta's platform; explicitly exclude live exact-location pins or auto-exposing personal WhatsApp numbers to prevent stalking/security risks.",
+      },
+      {
+        stepTitle: "3. Trust & Safety Layer",
+        detail:
+          "Embed 1-tap profile reporting and an SOS emergency-contact alert button, tracking weekly active group joins as the North Star metric.",
+      },
+    ],
+    keyTakeaways: [
+      "Explicitly defining 'Won't-Have' features (no raw WhatsApp/live-location leaks) shows strong second-order product judgment.",
+    ],
+  },
+  {
+    id: "case-amazon-choice-overload",
+    slug: "amazon-reducing-choice-overload",
+    track: "pm",
+    level: "Intermediate",
+    badge: "PM Teardown • Drive Library",
+    industry: "E-Commerce",
+    company: "Amazon",
+    title: "Amazon Shopping App: Reducing Choice Overload & Decision Fatigue",
+    subtitle:
+      "Applying 5 Whys and First/Second-Order Thinking to fix duplicate listings, fake-review distrust, and missing side-by-side comparison tools.",
+    readTime: "10 min read",
+    month: "Nov 2026",
+    problemStatement: `Core Problem: Users face severe decision fatigue on Amazon due to near-identical white-labeled listings, review farming, irrelevant sponsored ads, and no native side-by-side comparison—leading to lower trust and abandoned carts.`,
+    contextMetrics: [
+      { label: "Root Cause Tool", value: "5 Whys Analysis" },
+      { label: "Risk Lens", value: "1st & 2nd Order Effects" },
+      { label: "Core Fix", value: "AI Review + Compare" },
+      { label: "Target", value: "Decision Speed & Trust" },
+    ],
+    frameworkUsed: "5 Whys + First-Principle Thinking + First/Second-Order Effect Evaluation",
+    walkthroughSteps: [
+      {
+        stepTitle: "1. AI-Verified Reviews & Transparent Sponsored Labels",
+        detail:
+          "Deploy fake-review detection badges and clearer ad separation. Second-order check: avoid over-policing authentic niche/new seller reviews.",
+      },
+      {
+        stepTitle: "2. Smart Side-by-Side Product Comparison",
+        detail:
+          "Let shoppers compare 2–3 shortlisted SKUs across key specs, warranty, and verified buyer pros/cons directly in the mobile app.",
+      },
+      {
+        stepTitle: "3. Refined AI Personalization Without Filter Bubbles",
+        detail:
+          "Curate top 3–5 'Best Pick' options tuned to budget and past intent while keeping an easy toggle to explore broader catalog variety.",
+      },
+    ],
+    keyTakeaways: [
+      "Evaluating second-order effects (e.g., filter bubbles or hurting new sellers) separates senior PM answers from basic feature lists.",
+    ],
+  },
+  {
+    id: "case-spotify-engagement-retention",
+    slug: "spotify-engagement-and-retention-product-deck",
+    track: "pm",
+    level: "Intermediate",
+    badge: "PM Deck • Product Marathon",
+    industry: "Media & Audio",
+    company: "Spotify",
+    title: "Spotify India: Driving Engagement & Retention Across Music and Podcasts",
+    subtitle:
+      "Mapping 8 core user flows across Avid Aarthi, Podcast Priya, and Casual Karthik to deepen social Blend and podcast community loops.",
+    readTime: "10 min read",
+    month: "Oct 2026",
+    problemStatement: `Objective: Increase daily engagement and long-term retention for Spotify's Indian user base across both music streaming and podcasts (where self-improvement, true crime, and spiritual podcasts dominate).`,
+    contextMetrics: [
+      { label: "Personas", value: "3 Core Segments" },
+      { label: "User Flows", value: "8 Interconnected Flows" },
+      { label: "Framework", value: "ACE (Access/Content/Exp)" },
+      { label: "Key Hook", value: "Blend + Podcast Comments" },
+    ],
+    frameworkUsed: "Mom-Test User Interviews + ACE Value Framework + Impact-Effort Matrix",
+    walkthroughSteps: [
+      {
+        stepTitle: "1. Persona-Led Consumption Mapping",
+        detail:
+          "Avid Aarthi (60–120 min/day, 5+ playlists, flexes Wrapped & Blend), Podcast Priya (45–90 min/day, excited about podcast comments), Casual Karthik (10–30 min/day, relies on friends' recs & doesn't know Blend).",
+      },
+      {
+        stepTitle: "2. Bridge Discovery to Social Retention",
+        detail:
+          "Prompt power users like Aarthi to onboard casual listeners like Karthik into shared Blend playlists, and expand interactive podcast comments/clips to turn passive listeners into community contributors.",
+      },
+    ],
+    keyTakeaways: [
+      "Power users (Avid Aarthi) are the best viral acquisition channel for casual listeners via collaborative features like Blend.",
+    ],
+  },
+  {
+    id: "case-nykaa-repeat-purchases",
+    slug: "nykaa-capstone-repeat-purchases-loyalty",
+    track: "pm",
+    level: "Intermediate",
+    badge: "Winning Deck • Product Space S12",
+    industry: "Beauty & Retail",
+    company: "Nykaa",
+    title: "Nykaa Capstone: Driving Repeat Purchases & Loyalty Among First-Time Buyers",
+    subtitle:
+      "Leveraging content-commerce, AR try-ons, and 100+ omnichannel stores to lift retention against Myntra, Purplle, Tira, and Amazon.",
+    readTime: "11 min read",
+    month: "Oct 2026",
+    problemStatement: `Background: Nykaa (~15–18M MAU, 2,000+ brands, 100+ stores) leads in authentic beauty & content-commerce, yet faces rising competition from Purplle (8–10M MAU, Tier 2/3 price focus), Tira (Reliance omnichannel), and Myntra (40–45M MAU). Goal: Convert one-time beauty buyers into loyal repeat shoppers.`,
+    contextMetrics: [
+      { label: "Nykaa MAU", value: "15 – 18 Million" },
+      { label: "Brand Catalog", value: "2,000+ Brands" },
+      { label: "Offline Stores", value: "100+ Stores" },
+      { label: "Goal", value: "1st-Time → Repeat LTV" },
+    ],
+    frameworkUsed: "Competitor Benchmarking + Content-Commerce Loop + Replenishment UX",
+    walkthroughSteps: [
+      {
+        stepTitle: "1. Post-Purchase Routine & Shade-Match Lock-In",
+        detail:
+          "Save verified skin-tone/AR try-on profiles after the first order and trigger timely replenishment nudges before serums/foundations run out.",
+      },
+      {
+        stepTitle: "2. Omnichannel Loyalty & Content Integration",
+        detail:
+          "Unify online tutorial engagement with in-store beauty advisor perks so first-time buyers experience high-trust discovery without waiting for deep-discount sales.",
+      },
+    ],
+    keyTakeaways: [
+      "Authenticity + personalized routine memory creates a moat that pure discount marketplaces struggle to replicate.",
+    ],
+  },
+  {
+    id: "case-meesho-dice-orders",
+    slug: "meesho-dice-challenge-increasing-orders-per-user",
+    track: "pm",
+    level: "Expert",
+    badge: "Meesho DICE Winner • IIT Guwahati",
+    industry: "Social Commerce",
+    company: "Meesho",
+    title: "Meesho DICE Challenge: Fixing Delivery Delays & Increasing Orders Per User",
+    subtitle:
+      "Diagnosing 32.8% delivery delays and 54.4% product mismatches across 125 surveyed users & 10,000+ reviews to boost repeat orders.",
+    readTime: "12 min read",
+    month: "Oct 2026",
+    problemStatement: `Background: Meesho (120M+ MAU, 500M+ downloads, $3.9B valuation) serves Tier 2–4 resellers and buyers, yet faces 55% bounce rate, 47.2% occasional users, 50.4% support dissatisfaction, and NPS = 6 (17% ≤3-star Play Store reviews across 10,000+ analyzed reviews).
+
+Primary Research (125 respondents): 32.8% cite delivery delays (causing 30% churn and 20-pt CSAT drop) and 54.4% cite product-description mismatches.`,
+    contextMetrics: [
+      { label: "Meesho MAU", value: "120M+ (500M+ DL)" },
+      { label: "Mismatch Pain", value: "54.4% Users" },
+      { label: "Delivery Delay", value: "32.8% (30% churn)" },
+      { label: "Priority Formula", value: "(Impact × Strat.) / Effort" },
+    ],
+    frameworkUsed: "Sentiment Analysis (10K+ Reviews) + Priority Score Matrix ((I × S) / E)",
+    walkthroughSteps: [
+      {
+        stepTitle: "1. Quantify Priorities with (Impact × Strategic Alignment) / Effort",
+        detail:
+          "Scored Delivery Delays highest (11.6), followed by Product Mismatch (10.3), Post-Purchase Engagement (8.4), and Personalization (7.0).",
+      },
+      {
+        stepTitle: "2. Solve Product Mismatch & Logistics Trust",
+        detail:
+          "Mandate standardized visual quality checks/real-buyer photo tags for unbranded SKUs and introduce reseller-tier loyalty perks + proactive 3PL delay alerts.",
+      },
+    ],
+    keyTakeaways: [
+      "Scoring problem statements with a transparent (Impact × Strategic Alignment) / Effort formula makes prioritization defensible.",
+    ],
+  },
+  {
+    id: "case-myntra-fashion-discovery",
+    slug: "myntra-capstone-effortless-fashion-discovery",
+    track: "pm",
+    level: "Intermediate",
+    badge: "PM Capstone • Drive Library",
+    industry: "Fashion & Retail",
+    company: "Myntra",
+    title: "Myntra Capstone: Fixing Funnel Drop-Offs in Fashion Discovery",
+    subtitle:
+      "Rescuing a -25% Browse→Search and -15% List→PDP drop-off across 90,000+ M-Now SKUs and surging Tier 2/3 fashion shoppers.",
+    readTime: "10 min read",
+    month: "Sep 2026",
+    problemStatement: `Background: Myntra (₹5,122 Cr FY24 revenue, ₹31 Cr net profit, 30–35% Indian online fashion share, 90,000+ M-Now quick-commerce SKUs) sees high early session exits within 1–2 minutes.
+
+Funnel Drop-Offs: Browse→Search (-25%, 70%→45%), Search→List (-10%, 45%→35%), List→PDP (-15%, 35%→20%), and PDP→Checkout (-12%, 20%→8%).`,
+    contextMetrics: [
+      { label: "FY24 Revenue", value: "₹5,122 Cr (30-35% share)" },
+      { label: "Browse → Search", value: "-25% Drop-off" },
+      { label: "List → PDP", value: "-15% Drop-off" },
+      { label: "M-Now Q-Comm", value: "90,000+ SKUs" },
+    ],
+    frameworkUsed: "Conversion Funnel Decomposition + Tier 2/3 UX Audit",
+    walkthroughSteps: [
+      {
+        stepTitle: "1. Cut Browse-to-Search Friction (-25% Leak)",
+        detail:
+          "Replace generic metro-heavy carousels with occasion/budget-led visual discovery feeds and vernacular/visual search shortcuts for Tier 2/3 shoppers.",
+      },
+      {
+        stepTitle: "2. Lift List-to-PDP & Checkout Conversion",
+        detail:
+          "Add fit-confidence badges, quick-size availability previews on listing cards, and highlight M-Now fast-delivery filters upfront.",
+      },
+    ],
+    keyTakeaways: [
+      "Pinpointing exact step-by-step funnel percentages (70%→45%→35%→20%→8%) focuses engineering effort on the biggest leaks.",
+    ],
+  },
+  {
+    id: "case-mosaic-verified-flatmates",
+    slug: "mosaic-verified-flatmates-co-living-capstone",
+    track: "pm",
+    level: "Beginner",
+    badge: "PM Capstone • 0-to-1 Product",
+    industry: "PropTech & Co-Living",
+    company: "MOSAIC",
+    title: "MOSAIC: Designing a 0-to-1 Verified Flatmate Discovery Platform",
+    subtitle:
+      "Solving the 60% co-living churn caused by incompatible roommates in India's $3B co-living TAM with people-first verification.",
+    readTime: "10 min read",
+    month: "Sep 2026",
+    problemStatement: `Background: 360M internal migrants and 426M millennials drive India's $34.18B rental market ($3.0B co-living TAM, $270M SOM). Yet 60% abandon co-living due to incompatible roommates, lack of verification, and safety risks on broker-led property-first portals.`,
+    contextMetrics: [
+      { label: "Co-Living TAM", value: "$3.0B ($270M SOM)" },
+      { label: "Incompatibility Churn", value: "60% Abandon" },
+      { label: "Top Cities", value: "BLR, GGN, BOM, DEL" },
+      { label: "Stage", value: "0-to-1 MVP" },
+    ],
+    frameworkUsed: "0-to-1 Product Strategy + Compatibility Matching + Trust Verification",
+    walkthroughSteps: [
+      {
+        stepTitle: "1. People-First Verification & Lifestyle Matching",
+        detail:
+          "Mandate Aadhaar/LinkedIn/workplace verification and score lifestyle compatibility (sleep schedule, cleanliness, food habits, WFH vs office) before showing properties.",
+      },
+      {
+        stepTitle: "2. Safe In-App Vibe Check & Split-Rent Onboarding",
+        detail:
+          "Enable masked in-app chat/video intro calls and transparent deposit/rent-split agreements to remove broker dependency.",
+      },
+    ],
+    keyTakeaways: [
+      "In shared housing, roommate compatibility is the primary retention driver—property listings are secondary.",
+    ],
+  },
+  {
+    id: "case-makemytrip-students",
+    slug: "makemytrip-student-international-booking-strategy",
+    track: "consulting",
+    level: "Intermediate",
+    badge: "MMT Young Turks • MDI Gurgaon",
+    industry: "Travel & Hospitality",
+    company: "MakeMyTrip",
+    title: "MakeMyTrip: Winning the International Student Travel Segment",
+    subtitle:
+      "Primary research on 66 overseas students to fix the 48%→27% booking drop-off via baggage clarity, visa bundles, and student fare locks.",
+    readTime: "11 min read",
+    month: "Nov 2026",
+    problemStatement: `Background: Indian students going abroad hit a 6-year high of 750,365 (+68% YoY). Primary research on 66 international student travelers revealed that while 75% explored MakeMyTrip, only 48% booked—citing unclear student discounts (68%), price spikes (44%), and poor customer service (38%).`,
+    contextMetrics: [
+      { label: "India Outbound", value: "750K+ Students (+68%)" },
+      { label: "Primary Research", value: "66 Student Flyers" },
+      { label: "Top Need", value: "94% Baggage Policy" },
+      { label: "Clarity Gap", value: "68% Unclear Deals" },
+    ],
+    frameworkUsed: "Customer Journey Funnel + Persona Segmentation + Feature Prioritization",
+    walkthroughSteps: [
+      {
+        stepTitle: "1. Target Study Abroad Scholars & Budget Explorers",
+        detail:
+          "94% prioritize extra student baggage policies, 67.6% reschedule flexibility, and 61.8% transit-visa clarity over generic hotel upsells.",
+      },
+      {
+        stepTitle: "2. Dedicated Student Hub & Bundled Visa/Stay Flow",
+        detail:
+          "Create a verified '.edu'/offer-letter student portal with transparent baggage allowances, fare-lock options during visa waits, and university-proximity housing bundles.",
+      },
+    ],
+    keyTakeaways: [
+      "Student international bookings are driven by baggage allowances and reschedule flexibility more than marginal base-fare cuts.",
+    ],
+  },
+  {
+    id: "case-cocacola-coke-buddy",
+    slug: "coca-cola-coke-buddy-eb2b-rural-penetration",
+    track: "consulting",
+    level: "Expert",
+    badge: "Coca-Cola Disrupt • MDI Gurgaon",
+    industry: "FMCG & B2B",
+    company: "Coca-Cola (HCCB)",
+    title: "Coca-Cola Disrupt: Scaling 'Coke Buddy' E-B2B App Across Rural Kiranas",
+    subtitle:
+      "Onboarding 180,000 rural outlets via 'Samiti Groups', Buddy Ombudsman, and vernacular voice ('Coke Buddy Bol') at ₹325 CAC.",
+    readTime: "13 min read",
+    month: "Oct 2026",
+    problemStatement: `Objective: Drive onboarding, adoption, and retention of HCCB's E-B2B 'Coke Buddy' app across 12M target rural and upcountry Kiranas currently reliant on wholesalers and RSU/pre-sell visits.
+
+Key Barriers (13 retailer interviews): Lack of app awareness, tech-literacy gaps, fear of losing personal relationships, outlet registration friction, and wholesaler credit preference.`,
+    contextMetrics: [
+      { label: "Target Outlets", value: "180K Rural / Yr 1" },
+      { label: "Expected MTU", value: "135,000 Retailers" },
+      { label: "Variable CAC", value: "₹325 / Outlet" },
+      { label: "Rural ARPU", value: "₹1.45 Lakhs" },
+    ],
+    frameworkUsed: "Channel Conflict Audit + Rural GTM ('Samiti Groups') + Unit Economics",
+    walkthroughSteps: [
+      {
+        stepTitle: "1. 'Samiti Groups' Inspired by HUL Shakti",
+        detail:
+          "Cluster small Kirana/pan-shop owners (especially women-led groups) for group bulk ordering and shared credit discounts—unlocking ~65% of rural demand.",
+      },
+      {
+        stepTitle: "2. 'Coke Buddy Bol' & Buddy Ombudsman",
+        detail:
+          "Deploy native-language voice ordering ('Coke Buddy Bol'), incentivize local 'Cycle Buddy' Ombudsmen for door-to-door onboarding, and add 1-photo damaged-order replacement.",
+      },
+    ],
+    keyTakeaways: [
+      "Rural B2B digitization succeeds when digital apps preserve human trust via local Ombudsmen and group credit.",
+    ],
+  },
+  {
+    id: "case-marico-saffola-fittify",
+    slug: "marico-over-the-wall-saffola-fittify-pro-vit",
+    track: "consulting",
+    level: "Intermediate",
+    badge: "Marico OTW S10 • Finalist",
+    industry: "FMCG & Nutrition",
+    company: "Marico",
+    title: "Marico Over The Wall: Launching Maltitol-Free 'Saffola Fittify Pro-Vit'",
+    subtitle:
+      "Capturing a $6B→$10B healthy snacking market by filling the protein-wafer whitespace with 20g protein, zero-maltitol SKUs.",
+    readTime: "11 min read",
+    month: "Sep 2026",
+    problemStatement: `Objective: Help Marico double its healthy-foods revenue (₹450 Cr → ₹850–1,000 Cr) by launching a differentiated snacking line. Primary research (20 interviews, 105+ survey responses across 7 cities) showed consumers dislike chalky, high-maltitol protein bars.`,
+    contextMetrics: [
+      { label: "TAM (2022→26)", value: "$6B → $10B (6.2% CAGR)" },
+      { label: "Primary Research", value: "105+ Survey / 20 Int." },
+      { label: "SKU Pricing", value: "₹50 (30g) / ₹100 (60g)" },
+      { label: "Protein / Bar", value: "8g – 20g (0 Maltitol)" },
+    ],
+    frameworkUsed: "4Ds Diversification + STP + Gap & Channel Analysis",
+    walkthroughSteps: [
+      {
+        stepTitle: "1. Whitespace: Crunch of Wafers + Clean Protein",
+        detail:
+          "Launch Saffola Fittify Pro-Vit (Oatmeal & Chocolate wafer bars, 20g protein in 60g SKU @ ₹100) with zero Maltitol or artificial preservatives.",
+      },
+      {
+        stepTitle: "2. Channel Mix: General/Modern Trade + Fitness Centers",
+        detail:
+          "Target General Grocery (43.6%), Modern Trade (20.1%), Hypermarts (19.5%), and Fitness Centers (8.7%) for 16–40 yr urban fitness & convenience seekers.",
+      },
+    ],
+    keyTakeaways: [
+      "Addressing an ingredient pain point (Maltitol digestive discomfort) creates a sharp, credible product differentiator.",
+    ],
+  },
+  {
+    id: "case-samsung-smart-gallery",
+    slug: "samsung-edge-genai-sm-art-gallery-retail",
+    track: "consulting",
+    level: "Intermediate",
+    badge: "Samsung E.D.G.E. • MICA",
+    industry: "Consumer Electronics & AI",
+    company: "Samsung",
+    title: "Samsung E.D.G.E.: 'SM-ART Gallery' GenAI Retail Experience",
+    subtitle:
+      "Turning Samsung Experience Stores into live GenAI art galleries on Frame TVs to lift in-store dwell time and brand recall.",
+    readTime: "10 min read",
+    month: "Sep 2026",
+    problemStatement: `Background: Research across 118 consumers (ages 20–35) and 10 Samsung store owners showed 80% value retail experience before gadget purchase and 59% expect cutting-edge digital experiences, yet stores struggle with passive displays.`,
+    contextMetrics: [
+      { label: "Primary Research", value: "118 Consumers + 10 Stores" },
+      { label: "Experience Value", value: "80% Seek In-Store" },
+      { label: "GenAI Expectation", value: "59% Youth" },
+      { label: "Core Tech", value: "Frame TV + Stable Diffusion" },
+    ],
+    frameworkUsed: "Sentiment & Factor Analysis + Experiential Retail Architecture",
+    walkthroughSteps: [
+      {
+        stepTitle: "1. Real-Time GenAI Art & Audio Guides on Frame TVs",
+        detail:
+          "Let visitors speak or prompt themes in-store to generate bespoke artwork live on Samsung Frame TVs, complete with personalized GenAI audio stories.",
+      },
+      {
+        stepTitle: "2. Continuous Feedback Loop & Store Conversion",
+        detail:
+          "Use automated quality checks and visitor theme preferences to drive emotional brand recall and Frame TV / ecosystem upsells.",
+      },
+    ],
+    keyTakeaways: [
+      "Experiential retail works best when it showcases flagship hardware (Frame TV) through interactive co-creation.",
+    ],
+  },
 ];
 
 export const ARCHIVE_MONTHS = [

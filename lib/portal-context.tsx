@@ -97,13 +97,13 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
 
   const loadFromStorage = () => {
     try {
-      const savedQueries = localStorage.getItem("prodcon_queries");
+      const savedQueries = localStorage.getItem("pmc_ace_queries");
       if (savedQueries) setQueries(JSON.parse(savedQueries));
 
-      const savedRegs = localStorage.getItem("prodcon_event_regs");
+      const savedRegs = localStorage.getItem("pmc_ace_event_regs");
       if (savedRegs) setEventRegistrations(JSON.parse(savedRegs));
 
-      const savedCases = localStorage.getItem("prodcon_case_solutions");
+      const savedCases = localStorage.getItem("pmc_ace_case_solutions");
       if (savedCases) setSubmissions(JSON.parse(savedCases));
     } catch {
       // ignore
@@ -116,15 +116,15 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const savedTheme = localStorage.getItem("prodcon_theme");
+      const savedTheme = localStorage.getItem("pmc_ace_theme");
       if (savedTheme === "dark" || savedTheme === "light") {
         setTheme(savedTheme);
         document.documentElement.classList.toggle("dark", savedTheme === "dark");
       }
-      const savedModules = localStorage.getItem("prodcon_completed_modules");
+      const savedModules = localStorage.getItem("pmc_ace_completed_modules");
       if (savedModules) setCompletedModuleIds(JSON.parse(savedModules));
 
-      const savedEvents = localStorage.getItem("prodcon_registered_events");
+      const savedEvents = localStorage.getItem("pmc_ace_registered_events");
       if (savedEvents) setRegisteredEventIds(JSON.parse(savedEvents));
     } catch {
       // Ignore storage parsing errors
@@ -163,7 +163,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     setTheme(next);
     document.documentElement.classList.toggle("dark", next === "dark");
     try {
-      localStorage.setItem("prodcon_theme", next);
+      localStorage.setItem("pmc_ace_theme", next);
     } catch {
       // ignore
     }
@@ -180,7 +180,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
         ? prev.filter((id) => id !== moduleId)
         : [...prev, moduleId];
       try {
-        localStorage.setItem("prodcon_completed_modules", JSON.stringify(next));
+        localStorage.setItem("pmc_ace_completed_modules", JSON.stringify(next));
       } catch {
         // ignore
       }
@@ -199,7 +199,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     setQueries((prev) => {
       const next = [entry, ...prev];
       try {
-        localStorage.setItem("prodcon_queries", JSON.stringify(next));
+        localStorage.setItem("pmc_ace_queries", JSON.stringify(next));
       } catch {
         // ignore
       }
@@ -219,7 +219,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     setEventRegistrations((prev) => {
       const next = [entry, ...prev];
       try {
-        localStorage.setItem("prodcon_event_regs", JSON.stringify(next));
+        localStorage.setItem("pmc_ace_event_regs", JSON.stringify(next));
       } catch {
         // ignore
       }
@@ -229,7 +229,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       if (prev.includes(reg.eventId)) return prev;
       const next = [...prev, reg.eventId];
       try {
-        localStorage.setItem("prodcon_registered_events", JSON.stringify(next));
+        localStorage.setItem("pmc_ace_registered_events", JSON.stringify(next));
       } catch {
         // ignore
       }
@@ -249,7 +249,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     setSubmissions((prev) => {
       const next = [entry, ...prev];
       try {
-        localStorage.setItem("prodcon_case_solutions", JSON.stringify(next));
+        localStorage.setItem("pmc_ace_case_solutions", JSON.stringify(next));
       } catch {
         // ignore
       }
@@ -263,7 +263,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       setQueries((prev) => {
         const next = prev.filter((item) => item.id !== id);
         try {
-          localStorage.setItem("prodcon_queries", JSON.stringify(next));
+          localStorage.setItem("pmc_ace_queries", JSON.stringify(next));
         } catch {
           // ignore
         }
@@ -273,7 +273,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       setEventRegistrations((prev) => {
         const next = prev.filter((item) => item.id !== id);
         try {
-          localStorage.setItem("prodcon_event_regs", JSON.stringify(next));
+          localStorage.setItem("pmc_ace_event_regs", JSON.stringify(next));
         } catch {
           // ignore
         }
@@ -283,7 +283,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       setSubmissions((prev) => {
         const next = prev.filter((item) => item.id !== id);
         try {
-          localStorage.setItem("prodcon_case_solutions", JSON.stringify(next));
+          localStorage.setItem("pmc_ace_case_solutions", JSON.stringify(next));
         } catch {
           // ignore
         }

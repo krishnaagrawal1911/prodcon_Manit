@@ -23,9 +23,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "ProdCon MANIT | Product Management & Consulting Club • NIT Bhopal",
+  title: "PMC Ace | Product Management & Consulting Prep Hub",
   description:
-    "Official learning, roadmap, case study, and AI mentorship hub for ProdCon — the Product Management & Consulting Club at MANIT Bhopal.",
+    "Private learning, roadmap, case study, and AI mentorship hub for Product Management & Consulting — PMC Ace.",
 };
 
 export default function RootLayout({
@@ -42,7 +42,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('prodcon_theme');if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('pmc_ace_theme');if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`,
           }}
         />
       </head>

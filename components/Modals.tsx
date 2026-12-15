@@ -300,7 +300,7 @@ export function EventRegisterModal() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="rohan@stu.manit.ac.in"
+                placeholder="rohan@example.com"
                 className="mt-1 w-full rounded-xl border border-mist-300 bg-mist-50 px-3 py-2 text-sm text-slate-900 focus:border-plum-600 focus:outline-none dark:border-plum-700 dark:bg-plum-900/60 dark:text-white"
               />
             </div>
@@ -338,7 +338,7 @@ export function SendQueryModal() {
     });
     setSubmitting(false);
     if (ok) {
-      showToast("Query saved! Our ProdCon MANIT team will get back to you.");
+      showToast("Query saved! The PMC Ace team will get back to you.");
       setUsername("");
       setEmail("");
       setQuery("");
@@ -363,7 +363,7 @@ export function SendQueryModal() {
         <div className="bg-plum-hero flex items-center justify-between px-5 py-4 text-white">
           <div>
             <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-gold-400">
-              <Sparkles className="h-3.5 w-3.5" /> ProdCon MANIT Bhopal
+              <Sparkles className="h-3.5 w-3.5" /> PMC Ace
             </p>
             <h3 className="mt-1 font-display text-lg font-bold">
               Send Query
@@ -402,7 +402,7 @@ export function SendQueryModal() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@stu.manit.ac.in"
+              placeholder="you@example.com"
               className="mt-1 w-full rounded-xl border border-mist-300 bg-mist-50 px-3 py-2 text-sm text-slate-900 focus:border-plum-600 focus:outline-none dark:border-plum-700 dark:bg-plum-900/60 dark:text-white"
             />
           </div>
@@ -416,7 +416,7 @@ export function SendQueryModal() {
               rows={4}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Ask your question about ProdCon, roadmaps, or events..."
+              placeholder="Ask your question about PMC Ace, roadmaps, or events..."
               className="mt-1 w-full rounded-xl border border-mist-300 bg-mist-50 px-3 py-2 text-sm text-slate-900 focus:border-plum-600 focus:outline-none dark:border-plum-700 dark:bg-plum-900/60 dark:text-white"
             />
           </div>

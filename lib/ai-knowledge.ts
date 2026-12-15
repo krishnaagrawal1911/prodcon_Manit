@@ -11,10 +11,10 @@ interface KnowledgeEntry {
 
 const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   {
-    keywords: ["prodcon", "manit", "club", "bhopal", "join", "what is this", "about"],
-    answer: `**ProdCon MANIT** is the official Product Management & Consulting Club of Maulana Azad National Institute of Technology (NIT Bhopal).
+    keywords: ["pmc ace", "pmc", "ace", "join", "what is this", "about"],
+    answer: `**PMC Ace** is a private Product Management & Consulting preparation hub.
 
-We help MANIT students become placement- and competition-ready across two core tracks:
+We help aspiring PMs and consultants become placement- and competition-ready across two core tracks:
 • **Product Management**: Beginner-to-Expert roadmaps, PRD & prioritization playbooks, product teardowns (Spotify, Blinkit, Flipkart), and interactive quizzes.
 • **Management & Strategy Consulting**: MECE structuring, profitability & market-entry frameworks, guesstimates, and strategy case studies.
 
@@ -32,7 +32,7 @@ Start from the **Beginner Roadmap** on either track or explore **Trending Cases*
 1. **Core Focus**: PMs build, ship, and grow *one* product end-to-end with engineers & designers. Consultants solve diverse strategic/operational problems across *multiple clients*.
 2. **Core Skills**: PM relies on user empathy, prioritization (RICE/MoSCoW), metrics/RCA, and PRDs. Consulting relies on MECE issue trees, profitability/market entry math, and executive storytelling.
 3. **Interviews**: PM interviews test Product Design, Root Cause Analysis (RCA), Metrics & Strategy. Consulting interviews test Profitability, Market Entry, Guesstimates, and Fit/PEI.
-4. **Can you prep both at MANIT?** Yes! Problem structuring and user-centric thinking overlap heavily — check the **PM vs Consulting** table on the Home page.`,
+4. **Can you prep both tracks?** Yes! Problem structuring and user-centric thinking overlap heavily — check the **PM vs Consulting** table on the Home page.`,
     suggestions: [
       "Explain MECE & Issue Trees",
       "What is RICE prioritization?",
@@ -44,7 +44,7 @@ Start from the **Beginner Roadmap** on either track or explore **Trending Cases*
     answer: `**Product Management 101:**
 A Product Manager sits at the intersection of **Users (UX)**, **Business**, and **Technology** — responsible for deciding *what* to build and *why*, and aligning teams to deliver measurable user value.
 
-**Recommended 3-Step Starter Path at ProdCon:**
+**Recommended 3-Step Starter Path at PMC Ace:**
 1. Work through **Beginner Level** in the PM Roadmap (PM role, product lifecycle, user stories).
 2. Practice writing a 1-page **PRD** (Problem, Goals, User Stories, Edge Cases, Success Metrics).
 3. Teardown an Indian app you use daily (Blinkit, Spotify, Zomato) in our Case Studies section.`,
@@ -159,7 +159,7 @@ Check our featured **Zepto Quick-Commerce Unit Economics** case study on the Tre
   },
   {
     keywords: ["resume", "cv", "ppt", "deck", "competition", "finance", "ebitda"],
-    answer: `**Interview, Resume & Case Deck Prep at ProdCon:**
+    answer: `**Interview, Resume & Case Deck Prep at PMC Ace:**
 • **Resume**: Keep it strictly 1 page, use XYZ bullets (*"Accomplished X as measured by Y by doing Z"*), quantify every metric, and highlight case competitions or product builds. See the full Do's & Don'ts checklist in **Resources Hub**.
 • **PPT & Decks**: Follow the Pyramid Principle with action titles on every slide, structured issue trees, and quantified financial impact.
 • **Finance Basics**: Master Gross Margin, EBITDA, Cash Flow, and LTV/CAC under the Finance section in **Resources Hub**.`,
@@ -210,13 +210,13 @@ export function answerBasicQuestion(question: string): LocalAiReply {
   }
 
   return {
-    answer: `Great question! As **ProdCon AI Mentor (MANIT Bhopal)**, I can help you with core Product Management and Consulting concepts right away:
+    answer: `Great question! As **PMC Ace AI Mentor**, I can help you with core Product Management and Consulting concepts right away:
 
 • **Product Management**: *What is PM*, *PRD writing*, *RICE / MoSCoW / Kano*, *North Star & AARRR metrics*, *RCA (DAU drop)*, *AI PM*.
 • **Consulting**: *MECE & Issue Trees*, *Profitability & Unit Economics*, *Market Entry (3C/4P/Porter's 5 Forces)*, *Guesstimates & TAM/SAM/SOM*, *M&A Synergies*.
-• **MANIT Prep**: *Resume tips*, *PPT deck structure*, *Finance fundamentals (EBITDA, LTV/CAC)*.`,
+• **Interview Prep**: *Resume tips*, *PPT deck structure*, *Finance fundamentals (EBITDA, LTV/CAC)*.`,
     suggestions: [
-      "What is ProdCon MANIT?",
+      "What is PMC Ace?",
       "Explain MECE & Issue Trees",
       "How do I write a PRD?",
       "How to approach guesstimates?",

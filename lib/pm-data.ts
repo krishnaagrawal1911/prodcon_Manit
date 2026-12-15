@@ -26,7 +26,7 @@ export const PM_ROADMAP: RoadmapTier[] = [
           "Always separate symptoms/feature requests ('Add a dark mode button') from underlying user pain ('Students read late at night in hostels and strain their eyes').",
           "Use The Mom Test during discovery: ask about past behavior ('Walk me through the last time you ordered food with friends') instead of hypothetical opinions ('Would you use feature X?').",
         ],
-        deliverable: "Write a 1-page teardown of an app you use daily at MANIT (e.g., UPI, Zomato, or Swiggy).",
+        deliverable: "Write a 1-page teardown of an app you use daily (e.g., UPI, Zomato, or Swiggy).",
       },
       {
         id: "pm-b2",

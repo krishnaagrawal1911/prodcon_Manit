@@ -8,6 +8,8 @@ import {
   CheckCircle2,
   Circle,
   Download,
+  ExternalLink,
+  FolderOpen,
   HelpCircle,
   RotateCcw,
   Search,
@@ -22,6 +24,11 @@ import {
   Track,
 } from "@/lib/types";
 import { usePortal } from "@/lib/portal-context";
+import {
+  CONSULTING_DRIVE_RESOURCES,
+  DRIVE_MAIN_FOLDER,
+  PM_DRIVE_RESOURCES,
+} from "@/lib/resources-data";
 
 interface TrackPageViewProps {
   track: Track;
@@ -116,7 +123,7 @@ export function TrackPageView({
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>ProdCon MANIT - ${escapeHtml(title)} Cheat Sheet</title>
+<title>PMC Ace - ${escapeHtml(title)} Cheat Sheet</title>
 <style>
   body { font-family: system-ui, -apple-system, sans-serif; background: #DDE3E8; color: #1c101b; margin: 0; padding: 32px; }
   .sheet { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #C5D0DA; }
@@ -134,8 +141,8 @@ export function TrackPageView({
 <body>
   <div class="sheet">
     <div class="hero">
-      <h1>ProdCon MANIT • ${escapeHtml(title)} Cheat Sheet</h1>
-      <p>Product Management &amp; Consulting Club, MANIT Bhopal — Quick Revision Reference</p>
+      <h1>PMC Ace • ${escapeHtml(title)} Cheat Sheet</h1>
+      <p>Product Management &amp; Consulting — Quick Revision Reference</p>
     </div>
     <div class="grid">
       ${cheatSheet
@@ -156,7 +163,7 @@ export function TrackPageView({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `ProdCon_MANIT_${track === "pm" ? "PM" : "Consulting"}_CheatSheet.html`;
+    a.download = `PMC_Ace_${track === "pm" ? "PM" : "Consulting"}_CheatSheet.html`;
     a.click();
     URL.revokeObjectURL(url);
     showToast(`Downloaded ${title} Cheat Sheet!`);
@@ -183,7 +190,7 @@ export function TrackPageView({
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/50 bg-gold-500/20 px-3 py-1 text-xs font-bold text-gold-300">
                 <Sparkles className="h-3.5 w-3.5" />
-                ProdCon MANIT Track
+                PMC Ace Track
               </span>
               <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
                 {title}
@@ -253,7 +260,7 @@ export function TrackPageView({
               type="button"
               onClick={() =>
                 askAiWithPrompt(
-                  `Create a 4-week beginner study plan for ${title} at MANIT Bhopal.`
+                  `Create a 4-week beginner study plan for ${title} with PMC Ace.`
                 )
               }
               className="inline-flex items-center gap-1.5 rounded-xl border border-plum-300 bg-white px-3 py-1.5 text-xs font-bold text-plum-800 shadow-sm transition hover:border-gold-500 dark:border-plum-700 dark:bg-plum-900 dark:text-gold-300"
@@ -328,7 +335,7 @@ export function TrackPageView({
                 2. Case Studies
               </h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-mist-300">
-                Real problem statements, structured walkthroughs &amp; ProdCon
+                Real problem statements, structured walkthroughs &amp; PMC Ace
                 reference decks.
               </p>
             </div>
@@ -385,6 +392,78 @@ export function TrackPageView({
                 </article>
               );
             })}
+          </div>
+        </section>
+
+
+        {/* Drive Vault & Playbooks */}
+        <section id="drive-vault" className="scroll-mt-20">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="font-display text-2xl font-bold text-plum-900 dark:text-white">
+                {track === "pm"
+                  ? "PM Drive Vault & Playbooks"
+                  : "Consulting Drive Vault & Casebooks"}
+              </h2>
+              <p className="mt-1 text-sm text-slate-600 dark:text-mist-300">
+                Direct access to the curated Google Drive library — books,
+                casebooks, PRD/AI guides, and winning decks.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={
+                  track === "pm"
+                    ? "https://drive.google.com/drive/folders/1iHW_mmSLK-z-nKIVKtKXeVxCdNdzBZe_"
+                    : "https://drive.google.com/drive/folders/1jO7-uovawK5tH-7q7QT--NOFTk3x78Ts"
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-plum-800 px-4 py-2 text-xs font-bold text-gold-300 shadow-sm transition hover:bg-plum-700"
+              >
+                <FolderOpen className="h-3.5 w-3.5" />
+                {track === "pm" ? "Open PM Folder" : "Open Casebooks Folder"}
+                <ExternalLink className="h-3 w-3" />
+              </a>
+              <a
+                href={DRIVE_MAIN_FOLDER.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-mist-300 bg-white px-4 py-2 text-xs font-bold text-plum-900 transition hover:border-gold-500 dark:border-plum-700 dark:bg-[#1b0b1a] dark:text-white"
+              >
+                Full Drive Vault
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {(track === "pm" ? PM_DRIVE_RESOURCES : CONSULTING_DRIVE_RESOURCES).map(
+              (doc) => (
+                <a
+                  key={doc.title}
+                  href={doc.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col justify-between rounded-2xl border border-mist-300 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-gold-500 hover:shadow-card dark:border-plum-800 dark:bg-[#1b0b1a]"
+                >
+                  <div>
+                    <span className="inline-block rounded-full bg-plum-800/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-plum-800 dark:bg-gold-500/20 dark:text-gold-300">
+                      {doc.category}
+                    </span>
+                    <h3 className="mt-2.5 font-display text-sm font-bold text-plum-900 group-hover:text-plum-700 dark:text-white dark:group-hover:text-gold-400">
+                      {doc.title}
+                    </h3>
+                    <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-600 dark:text-mist-300">
+                      {doc.summary}
+                    </p>
+                  </div>
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-plum-800 dark:text-gold-400">
+                    Open PDF <ExternalLink className="h-3 w-3" />
+                  </span>
+                </a>
+              )
+            )}
           </div>
         </section>
 
@@ -448,7 +527,7 @@ export function TrackPageView({
               ))}
               {filteredTerms.length === 0 && (
                 <p className="col-span-2 py-6 text-center text-xs text-slate-500">
-                  No terms matched &ldquo;{termQuery}&rdquo;. Try asking ProdCon
+                  No terms matched &ldquo;{termQuery}&rdquo;. Try asking PMC Ace
                   AI!
                 </p>
               )}
@@ -518,7 +597,7 @@ export function TrackPageView({
                       : "Keep Practicing with the Roadmap!"}
                   </h3>
                   <p className="text-xs text-slate-600 dark:text-mist-300">
-                    Review any missed explanations or ask ProdCon AI Mentor to
+                    Review any missed explanations or ask PMC Ace AI Mentor to
                     drill weak topics.
                   </p>
                   <div className="flex gap-2">

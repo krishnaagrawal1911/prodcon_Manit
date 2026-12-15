@@ -221,7 +221,7 @@ export function GlobalSearchModal() {
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-plum-800 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-plum-700 dark:bg-gold-500 dark:text-plum-950"
             >
               <Sparkles className="h-4 w-4 text-gold-400 dark:text-plum-900" />
-              Ask ProdCon AI Mentor about &ldquo;{query.trim()}&rdquo;
+              Ask PMC Ace AI Mentor about &ldquo;{query.trim()}&rdquo;
             </button>
           )}
         </div>

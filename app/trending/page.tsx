@@ -91,7 +91,7 @@ export default function TrendingCasesPage() {
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-mist-200 sm:text-base">
             Spotlight on the PM teardowns, consulting unit-economics breakdowns,
-            and national case competition problems MANIT students are solving
+            and national case competition problems aspirants are solving
             right now.
           </p>
 

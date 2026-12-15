@@ -13,13 +13,13 @@ export default function EventsPage() {
       <section className="bg-plum-hero border-b border-plum-700/60 text-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/50 bg-gold-500/20 px-3 py-1 text-xs font-bold text-gold-300">
-            <Sparkles className="h-3.5 w-3.5" /> ProdCon MANIT Calendar
+            <Sparkles className="h-3.5 w-3.5" /> PMC Ace Calendar
           </span>
           <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
             Events &amp; Workshops
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-mist-200 sm:text-base">
-            Official hub for upcoming ProdCon MANIT workshops, speaker
+            Official hub for upcoming PMC Ace workshops, speaker
             sessions, teardowns, and case sprints.
           </p>
         </div>
@@ -35,7 +35,7 @@ export default function EventsPage() {
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600 dark:text-mist-300">
             This section is currently empty while our team plans the next lineup
-            of MANIT Bhopal sessions. Have a workshop suggestion? Send us a
+            of curated prep sessions. Have a workshop suggestion? Send us a
             query!
           </p>
 

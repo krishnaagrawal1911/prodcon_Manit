@@ -14,13 +14,13 @@ export default function ContactUsPage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/50 bg-gold-500/20 px-3 py-1 text-xs font-bold text-gold-300">
-                <Sparkles className="h-3.5 w-3.5" /> ProdCon MANIT Bhopal
+                <Sparkles className="h-3.5 w-3.5" /> PMC Ace
               </span>
               <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
                 Contact Us
               </h1>
               <p className="mt-2 max-w-2xl text-sm text-mist-200 sm:text-base">
-                Connect with the ProdCon MANIT Bhopal team. Have a question or
+                Connect with the PMC Ace team. Have a question or
                 collaboration idea? Send us a query anytime.
               </p>
             </div>
@@ -45,7 +45,7 @@ export default function ContactUsPage() {
             Team &amp; Photos Coming Soon
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600 dark:text-mist-300">
-            This section is currently empty — ready for our ProdCon MANIT
+            This section is currently empty — ready for PMC Ace's
             team photos and coordinator profiles.
           </p>
 

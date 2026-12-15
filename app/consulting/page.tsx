@@ -12,7 +12,7 @@ import { ALL_CASE_STUDIES } from "@/lib/home-trending-data";
 export default function ConsultingPage() {
   const consultingCases = ALL_CASE_STUDIES.filter(
     (c) => c.track === "consulting"
-  ).slice(0, 3);
+  );
 
   return (
     <TrackPageView

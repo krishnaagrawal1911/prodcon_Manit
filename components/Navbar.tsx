@@ -35,19 +35,19 @@ export function Navbar() {
         {/* Brand */}
         <Link href="/" className="flex shrink-0 items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-gold-500/50 bg-plum-800 font-display text-sm font-bold tracking-tight text-gold-400 shadow-sm">
-            PC
+            PA
           </div>
           <div className="leading-tight">
             <div className="flex items-center gap-1.5">
               <span className="font-display text-base font-bold tracking-tight text-plum-900 dark:text-white">
-                ProdCon
+                PMC
               </span>
               <span className="rounded bg-plum-800 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-400 dark:bg-gold-500 dark:text-plum-950">
-                MANIT
+                ACE
               </span>
             </div>
             <p className="hidden text-[11px] font-medium text-mist-500 dark:text-mist-300 2xl:block">
-              Product &amp; Consulting Society • NIT Bhopal
+              Product Management &amp; Consulting
             </p>
           </div>
         </Link>

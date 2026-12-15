@@ -20,7 +20,7 @@ interface ChatMessage {
 }
 
 const STARTER_PROMPTS = [
-  "What is ProdCon MANIT?",
+  "What is PMC Ace?",
   "PM vs Consulting: which should I pick?",
   "Explain MECE & Issue Trees",
   "How do I write a PRD?",
@@ -65,7 +65,7 @@ export function AiMentorWidget() {
     {
       id: "welcome",
       role: "assistant",
-      text: "Hi! I'm **ProdCon AI Mentor** for MANIT Bhopal. Ask me basic questions on Product Management, Consulting frameworks, Guesstimates, PRDs, or case study strategy!",
+      text: "Hi! I'm **PMC Ace AI Mentor**. Ask me basic questions on Product Management, Consulting frameworks, Guesstimates, PRDs, or case study strategy!",
       mode: "built-in",
       suggestions: STARTER_PROMPTS.slice(0, 4),
     },
@@ -136,7 +136,7 @@ export function AiMentorWidget() {
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gold-500 text-plum-950">
             <Bot className="h-3.5 w-3.5" />
           </span>
-          <span>Ask ProdCon AI</span>
+          <span>Ask PMC Ace AI</span>
         </button>
       )}
 
@@ -151,12 +151,12 @@ export function AiMentorWidget() {
               </div>
               <div>
                 <h3 className="font-display text-sm font-bold">
-                  ProdCon AI Mentor
+                  PMC Ace AI Mentor
                 </h3>
                 <p className="text-[11px] text-mist-200">
                   {customApiKey.trim()
                     ? "Gemini 4 Hydrogen (Key Active)"
-                    : "Smart Club Mentor + Gemini Ready"}
+                    : "Private Prep Mentor + Gemini Ready"}
                 </p>
               </div>
             </div>
@@ -228,7 +228,7 @@ export function AiMentorWidget() {
                       <Sparkles className="h-3 w-3" />
                       {msg.mode === "gemini"
                         ? "Gemini 4 Hydrogen"
-                        : "ProdCon Mentor"}
+                        : "PMC Ace Mentor"}
                     </div>
                   )}
 

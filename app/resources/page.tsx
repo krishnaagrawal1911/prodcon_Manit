@@ -10,7 +10,9 @@ import {
   Calendar,
   CheckCircle2,
   Cpu,
+  ExternalLink,
   FileSpreadsheet,
+  FolderOpen,
   FileText,
   Presentation,
   Sparkles,
@@ -18,7 +20,11 @@ import {
 } from "lucide-react";
 import {
   AI_PM_GUIDE,
+  CONSULTING_DRIVE_RESOURCES,
+  DRIVE_LIBRARY_FOLDERS,
+  DRIVE_MAIN_FOLDER,
   FINANCE_MODULES,
+  PM_DRIVE_RESOURCES,
   GUESSTIMATE_BENCHMARKS,
   GUESSTIMATE_EXAMPLES,
   INDUSTRY_PRIMERS,
@@ -45,8 +51,8 @@ export default function ResourcesHubPage() {
                 Resources Hub
               </h1>
               <p className="mt-2 max-w-2xl text-sm text-mist-200 sm:text-base">
-                Self-contained guides for MANIT Bhopal students: 6-slide PPT
-                blueprints, Guesstimate benchmarks &amp; worked cases, 4-sector
+                Self-contained prep guides: 6-slide PPT
+                blueprints, Guesstimate benchmarks &amp; worked cases, 8-sector
                 Industry Primers, 3-Statement Finance Handbook, PRD &amp; AI PM
                 playbooks, and Resume checklists.
               </p>
@@ -77,6 +83,7 @@ export default function ResourcesHubPage() {
           {/* Section Jump Pills */}
           <div className="mt-6 flex flex-wrap gap-2">
             {[
+              { href: "#drive-vault", label: "Drive Vault" },
               { href: "#ppt-samples", label: "PPT Blueprint" },
               { href: "#guesstimates", label: "Guesstimates" },
               { href: "#industry-primers", label: "Industry Primers" },
@@ -119,7 +126,7 @@ export default function ResourcesHubPage() {
             {
               letter: "I",
               color: "bg-amber-600 text-white",
-              title: "4-Sector Industry Primers",
+              title: "8-Sector Industry Primers",
               desc: "EV, Fintech, Oil & Gas, and Infrastructure value chains, shares & drivers.",
               cta: "Read primers",
               href: "#industry-primers",
@@ -170,6 +177,98 @@ export default function ResourcesHubPage() {
               </span>
             </a>
           ))}
+        </section>
+
+
+        {/* 0. Google Drive Prep Vault */}
+        <section id="drive-vault" className="scroll-mt-20 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <FolderOpen className="h-5 w-5 text-plum-800 dark:text-gold-400" />
+              <h2 className="font-display text-2xl font-bold text-plum-900 dark:text-white">
+                Google Drive Prep Vault
+              </h2>
+            </div>
+            <a
+              href={DRIVE_MAIN_FOLDER.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-plum-800 px-4 py-2 text-xs font-bold text-gold-300 shadow-sm transition hover:bg-plum-700"
+            >
+              Open Full Drive Folder <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {DRIVE_LIBRARY_FOLDERS.map((folder) => (
+              <a
+                key={folder.title}
+                href={folder.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between rounded-2xl border border-mist-300 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-gold-500 hover:shadow-card dark:border-plum-800 dark:bg-[#1b0b1a]"
+              >
+                <div>
+                  <span className="inline-block rounded-full bg-gold-500/20 px-2.5 py-0.5 text-[10px] font-bold text-plum-900 dark:text-gold-300">
+                    {folder.count}
+                  </span>
+                  <h3 className="mt-2.5 font-display text-sm font-bold text-plum-900 dark:text-white">
+                    {folder.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-mist-300">
+                    {folder.description}
+                  </p>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-plum-800 dark:text-gold-400">
+                  Open Folder <ExternalLink className="h-3 w-3" />
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="rounded-2xl border border-mist-300 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-[#1b0b1a]">
+              <h3 className="font-display text-base font-bold text-plum-900 dark:text-white">
+                PM Books, Casebooks &amp; AI Guides
+              </h3>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                {PM_DRIVE_RESOURCES.map((item) => (
+                  <li key={item.title}>
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-2 rounded-xl border border-mist-200 bg-mist-50/70 px-3 py-2 text-xs font-semibold text-plum-900 transition hover:border-gold-500 dark:border-plum-800 dark:bg-plum-900/30 dark:text-mist-100"
+                    >
+                      <span className="truncate">{item.title}</span>
+                      <ExternalLink className="h-3 w-3 shrink-0 text-gold-600 dark:text-gold-400" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-mist-300 bg-white p-5 shadow-sm dark:border-plum-800 dark:bg-[#1b0b1a]">
+              <h3 className="font-display text-base font-bold text-plum-900 dark:text-white">
+                Consulting Casebooks &amp; Classics
+              </h3>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                {CONSULTING_DRIVE_RESOURCES.map((item) => (
+                  <li key={item.title}>
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-2 rounded-xl border border-mist-200 bg-mist-50/70 px-3 py-2 text-xs font-semibold text-plum-900 transition hover:border-gold-500 dark:border-plum-800 dark:bg-plum-900/30 dark:text-mist-100"
+                    >
+                      <span className="truncate">{item.title}</span>
+                      <ExternalLink className="h-3 w-3 shrink-0 text-gold-600 dark:text-gold-400" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
 
         {/* 1. PPT Formats & Slide Blueprints */}
@@ -277,7 +376,7 @@ export default function ResourcesHubPage() {
             <div className="flex items-center gap-2">
               <Briefcase className="h-5 w-5 text-amber-600 dark:text-gold-400" />
               <h2 className="font-display text-2xl font-bold text-plum-900 dark:text-white">
-                4-Sector Industry Primers
+                8-Sector Industry Primers
               </h2>
             </div>
             <span className="text-xs font-semibold text-slate-500 dark:text-mist-300">
