@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ImagePlus, Mail, MessageSquare, Sparkles } from "lucide-react";
+import { Mail, MessageSquare, Sparkles } from "lucide-react";
 import { usePortal } from "@/lib/portal-context";
 
 export default function ContactUsPage() {
@@ -50,7 +50,7 @@ export default function ContactUsPage() {
             {
               email: "samriddhi.yadav7579@gmail.com",
               badge: "Direct Contact",
-              title: "Team Contact",
+              title: "Personal Email",
               badgeClass:
                 "bg-plum-100 text-plum-800 dark:bg-plum-800/60 dark:text-gold-300",
             },
@@ -85,31 +85,6 @@ export default function ContactUsPage() {
               </p>
             </a>
           ))}
-        </div>
-
-        <div className="rounded-2xl border border-dashed border-mist-400 bg-white p-10 text-center shadow-card dark:border-plum-700 dark:bg-[#1b0b1a]">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-plum-800/10 text-plum-800 dark:bg-gold-500/20 dark:text-gold-400">
-            <ImagePlus className="h-7 w-7" />
-          </div>
-          <h2 className="mt-5 font-display text-2xl font-bold text-plum-900 dark:text-white">
-            Team &amp; Photos Coming Soon
-          </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600 dark:text-mist-300">
-            This section is currently empty — ready for PMC Ace&apos;s team
-            photos and coordinator profiles.
-          </p>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {[1, 2, 3].map((slot) => (
-              <div
-                key={slot}
-                className="flex h-44 flex-col items-center justify-center rounded-2xl border border-dashed border-mist-300 bg-mist-50/70 text-xs font-medium text-slate-400 dark:border-plum-800 dark:bg-plum-900/20 dark:text-mist-400"
-              >
-                <ImagePlus className="mb-2 h-6 w-6 opacity-60" />
-                Photo Slot {slot}
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </div>
