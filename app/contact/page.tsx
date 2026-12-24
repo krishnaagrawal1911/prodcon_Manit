@@ -57,7 +57,7 @@ export default function ContactUsPage() {
             {
               email: "krishnaagra2056@gmail.com",
               badge: "Direct Contact",
-              title: "Founder / Personal Email",
+              title: "Personal Email",
               badgeClass:
                 "bg-plum-100 text-plum-800 dark:bg-plum-800/60 dark:text-gold-300",
             },
