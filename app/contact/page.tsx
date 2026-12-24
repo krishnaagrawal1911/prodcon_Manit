@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ImagePlus, MessageSquare, Sparkles } from "lucide-react";
+import { ImagePlus, Mail, MessageSquare, Sparkles } from "lucide-react";
 import { usePortal } from "@/lib/portal-context";
 
 export default function ContactUsPage() {
@@ -20,8 +20,8 @@ export default function ContactUsPage() {
                 Contact Us
               </h1>
               <p className="mt-2 max-w-2xl text-sm text-mist-200 sm:text-base">
-                Connect with the PMC Ace team. Have a question or
-                collaboration idea? Send us a query anytime.
+                Connect with the PMC Ace team. Have a question or collaboration
+                idea? Reach out directly by email or send us a query anytime.
               </p>
             </div>
             <button
@@ -36,7 +36,57 @@ export default function ContactUsPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-5xl px-4 pt-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl space-y-8 px-4 pt-12 sm:px-6 lg:px-8">
+        {/* Direct Email Contact Cards */}
+        <div className="grid gap-5 md:grid-cols-3">
+          {[
+            {
+              email: "prodconmanit@gmail.com",
+              badge: "Official Email",
+              title: "PMC Ace Support & Inquiries",
+              badgeClass:
+                "bg-gold-100 text-gold-700 dark:bg-gold-500/20 dark:text-gold-300",
+            },
+            {
+              email: "samriddhi.yadav7579@gmail.com",
+              badge: "Direct Contact",
+              title: "Team Contact",
+              badgeClass:
+                "bg-plum-100 text-plum-800 dark:bg-plum-800/60 dark:text-gold-300",
+            },
+            {
+              email: "krishnaagra2056@gmail.com",
+              badge: "Direct Contact",
+              title: "Founder / Personal Email",
+              badgeClass:
+                "bg-plum-100 text-plum-800 dark:bg-plum-800/60 dark:text-gold-300",
+            },
+          ].map((contact) => (
+            <a
+              key={contact.email}
+              href={`mailto:${contact.email}`}
+              className="group rounded-2xl border border-mist-300 bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:border-gold-500 hover:shadow-card-hover dark:border-plum-700 dark:bg-[#1b0b1a]"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold ${contact.badgeClass}`}
+                >
+                  <Mail className="h-3.5 w-3.5" /> {contact.badge}
+                </span>
+                <span className="shrink-0 text-xs font-semibold text-gold-600 transition group-hover:translate-x-0.5 dark:text-gold-400">
+                  Send Email →
+                </span>
+              </div>
+              <h2 className="mt-4 font-display text-lg font-bold text-plum-900 dark:text-white">
+                {contact.title}
+              </h2>
+              <p className="mt-1 break-all text-sm font-semibold text-plum-700 dark:text-gold-300">
+                {contact.email}
+              </p>
+            </a>
+          ))}
+        </div>
+
         <div className="rounded-2xl border border-dashed border-mist-400 bg-white p-10 text-center shadow-card dark:border-plum-700 dark:bg-[#1b0b1a]">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-plum-800/10 text-plum-800 dark:bg-gold-500/20 dark:text-gold-400">
             <ImagePlus className="h-7 w-7" />
@@ -45,8 +95,8 @@ export default function ContactUsPage() {
             Team &amp; Photos Coming Soon
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600 dark:text-mist-300">
-            This section is currently empty — ready for PMC Ace's
-            team photos and coordinator profiles.
+            This section is currently empty — ready for PMC Ace&apos;s team
+            photos and coordinator profiles.
           </p>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-3">

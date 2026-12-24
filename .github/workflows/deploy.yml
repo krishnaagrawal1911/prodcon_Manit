@@ -1,4 +1,4 @@
-name: Deploy ProdCon MANIT to GitHub Pages
+name: Deploy PMC Ace to GitHub Pages
 
 on:
   push:

@@ -411,6 +411,17 @@ export function TrackPageView({
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
+              {track === "pm" && (
+                <a
+                  href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/flipkart-ppi-winning-ppt.pdf`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gold-500 px-4 py-2 text-xs font-bold text-plum-950 shadow-sm transition hover:bg-gold-400"
+                >
+                  Flipkart PPI Winning PPT (PDF)
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              )}
               <a
                 href={
                   track === "pm"

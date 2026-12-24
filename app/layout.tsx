@@ -40,6 +40,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <link rel="icon" type="image/png" href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo.png`} />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('pmc_ace_theme');if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`,

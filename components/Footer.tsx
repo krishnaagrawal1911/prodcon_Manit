@@ -15,9 +15,11 @@ export function Footer() {
           {/* Left Identity */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold-500/60 bg-plum-800 font-display text-sm font-bold text-gold-400">
-                PA
-              </div>
+              <img
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo.png`}
+                alt="PMC Ace Logo"
+                className="h-10 w-10 rounded-xl border border-gold-500/60 bg-mist-200 object-cover shadow-sm"
+              />
               <div>
                 <h3 className="font-display text-lg font-bold text-white">
                   PMC Ace

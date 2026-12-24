@@ -34,9 +34,11 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link href="/" className="flex shrink-0 items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-gold-500/50 bg-plum-800 font-display text-sm font-bold tracking-tight text-gold-400 shadow-sm">
-            PA
-          </div>
+          <img
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo.png`}
+            alt="PMC Ace Logo"
+            className="h-9 w-9 rounded-xl border border-gold-500/50 bg-mist-200 object-cover shadow-sm"
+          />
           <div className="leading-tight">
             <div className="flex items-center gap-1.5">
               <span className="font-display text-base font-bold tracking-tight text-plum-900 dark:text-white">
