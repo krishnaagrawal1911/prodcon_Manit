@@ -1,3 +1,28 @@
+import {
+  ALL_CASE_STUDIES,
+  COMPARISON_ROWS,
+  RELATED_COMPANIES,
+} from "./home-trending-data";
+import { PM_CHEAT_SHEET, PM_QUIZ, PM_ROADMAP } from "./pm-data";
+import {
+  CONSULTING_CHEAT_SHEET,
+  CONSULTING_QUIZ,
+  CONSULTING_ROADMAP,
+} from "./consulting-data";
+import {
+  AI_PM_GUIDE,
+  CONSULTING_DRIVE_RESOURCES,
+  FINANCE_MODULES,
+  GUESSTIMATE_BENCHMARKS,
+  GUESSTIMATE_EXAMPLES,
+  INDUSTRY_PRIMERS,
+  PM_DRIVE_RESOURCES,
+  PPT_SLIDE_TEMPLATES,
+  PRD_SECTIONS,
+  RESUME_CHECKLIST,
+} from "./resources-data";
+import { CaseStudy, CheatSheetTerm, RoadmapModule } from "./types";
+
 export interface LocalAiReply {
   answer: string;
   suggestions: string[];
@@ -9,216 +34,820 @@ interface KnowledgeEntry {
   suggestions: string[];
 }
 
-const KNOWLEDGE_BASE: KnowledgeEntry[] = [
-  {
-    keywords: ["pmc ace", "pmc", "ace", "join", "what is this", "about"],
-    answer: `**PMC Ace** is a private Product Management & Consulting preparation hub.
+const STOP_WORDS = new Set([
+  "a",
+  "an",
+  "the",
+  "is",
+  "are",
+  "was",
+  "were",
+  "what",
+  "which",
+  "who",
+  "when",
+  "where",
+  "why",
+  "how",
+  "can",
+  "could",
+  "should",
+  "would",
+  "do",
+  "does",
+  "did",
+  "tell",
+  "me",
+  "about",
+  "explain",
+  "give",
+  "show",
+  "find",
+  "help",
+  "for",
+  "in",
+  "on",
+  "of",
+  "to",
+  "from",
+  "with",
+  "and",
+  "or",
+  "my",
+  "i",
+  "you",
+  "we",
+  "it",
+  "this",
+  "that",
+  "please",
+  "ka",
+  "ki",
+  "ke",
+  "kya",
+  "hai",
+  "kaise",
+  "batao",
+  "samjhao",
+  "karo",
+  "de",
+  "do",
+]);
 
-We help aspiring PMs and consultants become placement- and competition-ready across two core tracks:
-• **Product Management**: Beginner-to-Expert roadmaps, PRD & prioritization playbooks, product teardowns (Spotify, Blinkit, Flipkart), and interactive quizzes.
-• **Management & Strategy Consulting**: MECE structuring, profitability & market-entry frameworks, guesstimates, and strategy case studies.
+function tokenize(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9+&/\s-]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length > 1 && !STOP_WORDS.has(w));
+}
 
-Start from the **Beginner Roadmap** on either track or explore **Trending Cases**!`,
-    suggestions: [
-      "PM vs Consulting: which should I pick?",
-      "Where should a beginner start?",
-      "Explain MECE & Issue Trees",
-    ],
-  },
-  {
-    keywords: ["pm vs consulting", "difference", "compare", "which track", "better"],
-    answer: `**Product Management vs Consulting — Quick Breakdown:**
-
-1. **Core Focus**: PMs build, ship, and grow *one* product end-to-end with engineers & designers. Consultants solve diverse strategic/operational problems across *multiple clients*.
-2. **Core Skills**: PM relies on user empathy, prioritization (RICE/MoSCoW), metrics/RCA, and PRDs. Consulting relies on MECE issue trees, profitability/market entry math, and executive storytelling.
-3. **Interviews**: PM interviews test Product Design, Root Cause Analysis (RCA), Metrics & Strategy. Consulting interviews test Profitability, Market Entry, Guesstimates, and Fit/PEI.
-4. **Can you prep both tracks?** Yes! Problem structuring and user-centric thinking overlap heavily — check the **PM vs Consulting** table on the Home page.`,
-    suggestions: [
-      "Explain MECE & Issue Trees",
-      "What is RICE prioritization?",
-      "How do I start guesstimates?",
-    ],
-  },
-  {
-    keywords: ["what is pm", "product manager", "product management", "beginner pm", "start pm"],
-    answer: `**Product Management 101:**
-A Product Manager sits at the intersection of **Users (UX)**, **Business**, and **Technology** — responsible for deciding *what* to build and *why*, and aligning teams to deliver measurable user value.
-
-**Recommended 3-Step Starter Path at PMC Ace:**
-1. Work through **Beginner Level** in the PM Roadmap (PM role, product lifecycle, user stories).
-2. Practice writing a 1-page **PRD** (Problem, Goals, User Stories, Edge Cases, Success Metrics).
-3. Teardown an Indian app you use daily (Blinkit, Spotify, Zomato) in our Case Studies section.`,
-    suggestions: [
-      "How do I write a PRD?",
-      "Explain RICE and MoSCoW",
-      "What is a North Star Metric?",
-    ],
-  },
-  {
-    keywords: ["prd", "requirements", "user story", "user stories", "agile", "mvp"],
-    answer: `**How to Write a Crisp PRD (Product Requirements Document):**
-A strong PRD keeps engineers, designers, and stakeholders aligned on scope and outcomes:
-1. **Context & Problem Statement**: What user pain are we solving and why now?
-2. **Goals & Success Metrics**: North Star metric + guardrail metrics.
-3. **Non-Goals (Out of Scope)**: Crucial to prevent scope creep!
-4. **User Personas & Stories**: *"As a [hostel student], I want [group UPI split] so that [I don't chase friends manually]."*
-5. **User Flow, Wireframes & Edge Cases**: Empty states, failed payments, latency fallbacks.
-6. **MVP Cut & Rollout Plan**: Smallest testable version to validate the core hypothesis.`,
-    suggestions: [
-      "Explain RICE prioritization",
-      "What are guardrail metrics?",
-      "How to solve a DAU drop (RCA)?",
-    ],
-  },
-  {
-    keywords: ["rice", "moscow", "kano", "prioritize", "prioritization"],
-    answer: `**Top 3 Prioritization Frameworks for PMs:**
-• **RICE Score** = \`(Reach × Impact × Confidence) / Effort\` — best when comparing many roadmap features quantitatively.
-• **MoSCoW** = *Must-have, Should-have, Could-have, Won't-have* — ideal for locking MVP sprint scope under tight deadlines.
-• **Kano Model** = Categorizes features into *Basic (Must-be)*, *Performance (More is better)*, and *Delighters (Unexpected wow)*.`,
-    suggestions: [
-      "How to solve a DAU drop (RCA)?",
-      "What is a North Star Metric?",
-      "How do I write a PRD?",
-    ],
-  },
-  {
-    keywords: ["north star", "metric", "metrics", "aarrr", "heart", "rca", "dau", "drop", "churn", "retention", "ltv", "cac"],
-    answer: `**PM Metrics & Root Cause Analysis (RCA) Essentials:**
-• **North Star Metric**: One metric capturing core value delivered (e.g., *Time Spent Listening* on Spotify, *Weekly Orders Delivered* on Zepto). Always pair with **Guardrail Metrics** (churn, app crashes, refund rate).
-• **AARRR Funnel**: Acquisition → Activation → Retention → Referral → Revenue.
-• **Solving an RCA ("DAU dropped 15%")**:
-  1. Clarify scope (platform, region, user cohort, timeframe).
-  2. Check **Internal Factors** first: recent app release, crash spikes, OTP/payment outage, broken tracking.
-  3. Check **External Factors**: seasonality/exams, competitor promo, ISP/regulatory issues.`,
-    suggestions: [
-      "Explain Spotify India conversion case",
-      "Explain LTV vs CAC",
-      "What is Product-Market Fit?",
-    ],
-  },
-  {
-    keywords: ["mece", "issue tree", "pyramid", "so-what", "so what", "structure", "structuring"],
-    answer: `**MECE & Issue Trees (Consulting Core):**
-• **MECE** = *Mutually Exclusive, Collectively Exhaustive* — zero overlaps between branches, zero gaps in coverage.
-  - *Example*: Splitting customers by age \`0–18 | 19–35 | 36–60 | 60+\` is MECE. Splitting by *"Students | Techies | Metro Residents"* is NOT MECE (people overlap!).
-• **Issue Tree**: Breaks an ambiguous problem into measurable drivers (e.g., \`Profit = Revenue − Cost\`).
-• **Minto Pyramid Principle**: Lead with your **recommendation ("So-What") first**, then present 2–3 supporting pillars backed by data.`,
-    suggestions: [
-      "How to solve a profitability case?",
-      "How to approach guesstimates?",
-      "Explain Market Entry & 3C/4P",
-    ],
-  },
-  {
-    keywords: ["profitability", "profit", "cost", "revenue", "breakeven", "contribution margin", "unit economics", "zepto"],
-    answer: `**Profitability & Unit Economics Framework:**
-Start with: **Profit = Revenue − Costs**
-1. **Revenue** = \`Price × Volume\` (segment by product line, geography, or channel to check *mix shift*).
-2. **Costs** = \`Fixed Costs\` (rent, salaries, tech) + \`Variable Costs\` (COGS, packaging, rider payout, discounts).
-3. **Unit Economics**:
-   - \`Contribution Margin = Selling Price − Variable Cost per unit\`
-   - \`Breakeven Orders = Fixed Costs / Contribution Margin\`
-
-Check our featured **Zepto Quick-Commerce Unit Economics** case study on the Trending Cases page!`,
-    suggestions: [
-      "Explain Market Entry & 3C/4P",
-      "How do I read a P&L statement?",
-      "Explain MECE & Issue Trees",
-    ],
-  },
-  {
-    keywords: ["guesstimate", "market sizing", "tam", "sam", "som", "estimate"],
-    answer: `**How to Ace Guesstimates in 4 Steps:**
-1. **Clarify Scope**: Geography (India vs Bhopal), timeframe (daily vs annual), units (₹ revenue vs volume).
-2. **Choose Top-Down or Bottom-Up**:
-   - *Top-Down*: Population (1.4B India / ~25L Bhopal) → Urban/Rural → Target Age → Income Tier → Adoption % × Frequency.
-   - *Bottom-Up*: Supply bottleneck (e.g., # of dark stores × orders/hour × operating hours).
-3. **State Assumptions Clearly**: Round numbers cleanly (e.g., 140 Cr, 70% rural / 30% urban) and explain *why*.
-4. **Sanity Check**: Verify per-capita output makes intuitive sense!`,
-    suggestions: [
-      "Explain TAM, SAM, SOM",
-      "Market Entry framework (3C/4P)",
-      "How to solve a profitability case?",
-    ],
-  },
-  {
-    keywords: ["market entry", "3c", "4p", "porter", "five forces", "m&a", "synergy", "merger"],
-    answer: `**Market Entry & Strategy Frameworks:**
-• **Market Entry 4-Pillar Check**:
-  1. *Market Attractiveness*: TAM/SAM/SOM, growth rate, profitability.
-  2. *Competitive Landscape*: Porter's 5 Forces (Rivalry, New Entrants, Substitutes, Buyer/Supplier Power).
-  3. *Capabilities (3C)*: Company strengths, Customer pain, Competitor gaps.
-  4. *Entry Mode*: Build organically vs Acquire (M&A) vs Joint Venture / Partnership.
-• **M&A Cases**: Evaluate Standalone Value + **Revenue Synergies** (cross-sell) + **Cost Synergies** (shared supply chain/SG&A) − Integration Risks.`,
-    suggestions: [
-      "What is a So-What insight?",
-      "Explain MECE & Issue Trees",
-      "How to approach guesstimates?",
-    ],
-  },
-  {
-    keywords: ["resume", "cv", "ppt", "deck", "competition", "finance", "ebitda"],
-    answer: `**Interview, Resume & Case Deck Prep at PMC Ace:**
-• **Resume**: Keep it strictly 1 page, use XYZ bullets (*"Accomplished X as measured by Y by doing Z"*), quantify every metric, and highlight case competitions or product builds. See the full Do's & Don'ts checklist in **Resources Hub**.
-• **PPT & Decks**: Follow the Pyramid Principle with action titles on every slide, structured issue trees, and quantified financial impact.
-• **Finance Basics**: Master Gross Margin, EBITDA, Cash Flow, and LTV/CAC under the Finance section in **Resources Hub**.`,
-    suggestions: [
-      "What is EBITDA?",
-      "Explain LTV vs CAC",
-      "Explain MECE & Issue Trees",
-    ],
-  },
-  {
-    keywords: ["ai", "llm", "agent", "genai", "prompt"],
-    answer: `**AI Product Management Fundamentals:**
-AI PM focuses on data pipelines, model selection (RAG vs fine-tuning), offline/online **evals**, latency-cost trade-offs, and safe UX fallbacks for non-deterministic outputs.
-
-Check **Module 7 (Product Strategy & AI Product Management)** inside the Expert PM Roadmap for hands-on exercises!`,
-    suggestions: [
-      "How do I write a PRD?",
-      "Explain RICE prioritization",
-      "What is a North Star Metric?",
-    ],
-  },
-];
-
-export function answerBasicQuestion(question: string): LocalAiReply {
-  const q = question.toLowerCase().trim();
-
-  let bestEntry: KnowledgeEntry | null = null;
-  let bestScore = 0;
-
-  for (const entry of KNOWLEDGE_BASE) {
-    let score = 0;
-    for (const kw of entry.keywords) {
-      if (q.includes(kw)) {
-        score += kw.split(" ").length * 2;
-      }
-    }
-    if (score > bestScore) {
-      bestScore = score;
-      bestEntry = entry;
+function scoreTokens(tokens: string[], haystack: string): number {
+  if (tokens.length === 0) return 0;
+  const hay = haystack.toLowerCase();
+  let score = 0;
+  for (const tok of tokens) {
+    const escaped = tok.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (new RegExp(`\\b${escaped}\\b`, "i").test(hay)) {
+      score += tok.length >= 5 ? 4 : 3;
+    } else if (tok.length >= 4 && hay.includes(tok)) {
+      score += 2;
     }
   }
+  return score;
+}
 
-  if (bestEntry && bestScore > 0) {
+function formatCaseStudyReply(c: CaseStudy): LocalAiReply {
+  const metrics = c.contextMetrics
+    .slice(0, 4)
+    .map((m) => `• **${m.label}**: ${m.value}`)
+    .join("\n");
+  const steps = c.walkthroughSteps
+    .slice(0, 3)
+    .map((s) => `• **${s.stepTitle}**: ${s.detail}`)
+    .join("\n");
+  const takeaways = c.keyTakeaways.map((t) => `• ${t}`).join("\n");
+
+  return {
+    answer: `**${c.title}** (${c.company} • ${c.industry} • ${c.level})
+
+**Framework:** ${c.frameworkUsed}
+
+**Key Context Metrics:**
+${metrics}
+
+**Core Walkthrough:**
+${steps}
+
+**Key Takeaways:**
+${takeaways}`,
+    suggestions: [
+      c.track === "pm"
+        ? "Give me a PM practice drill"
+        : "Give me a Consulting practice drill",
+      `Explain ${c.frameworkUsed.split("+")[0].trim()}`,
+      "Suggest a 4-week study plan",
+    ],
+  };
+}
+
+function formatCheatSheetReply(
+  item: CheatSheetTerm,
+  trackLabel: "Product Management" | "Consulting"
+): LocalAiReply {
+  return {
+    answer: `**${item.term}** (${trackLabel} • ${item.category})
+
+**Definition:** ${item.shortDef}
+
+**Practical Example:** ${item.example}`,
+    suggestions: [
+      trackLabel === "Product Management"
+        ? "Give me a PM practice drill"
+        : "Give me a Consulting practice drill",
+      "PM vs Consulting: which should I pick?",
+      "Suggest a 4-week study plan",
+    ],
+  };
+}
+
+function formatModuleReply(
+  mod: RoadmapModule,
+  trackLabel: "Product Management" | "Consulting",
+  level: string
+): LocalAiReply {
+  const notes = mod.studyNotes.map((n) => `• ${n}`).join("\n");
+  return {
+    answer: `**${mod.title}** (${trackLabel} • ${level} • ${mod.duration})
+
+${mod.summary}
+
+**Key Study Notes:**
+${notes}
+
+**Hands-on Deliverable:** ${mod.deliverable}`,
+    suggestions: [
+      `Suggest a 4-week ${trackLabel} study plan`,
+      `Give me a ${trackLabel} practice drill`,
+      "Explain MECE & Issue Trees",
+    ],
+  };
+}
+
+function buildStudyPlanReply(q: string): LocalAiReply {
+  const wantsPm = /\b(pm|product\w*)\b/i.test(q);
+  const wantsConsulting = /\b(consult\w*|strategy|case\w*)\b/i.test(q);
+
+  if (wantsConsulting && !wantsPm) {
     return {
-      answer: bestEntry.answer,
-      suggestions: bestEntry.suggestions,
+      answer: `**4-Week Consulting Prep Roadmap (PMC Ace):**
+
+• **Week 1 — Structuring & Math:** Master MECE, Issue Trees, and Minto Pyramid (*Consulting Beginner Modules 1–2*), plus memorize India demographic benchmarks.
+• **Week 2 — Profitability & Unit Economics:** Drill \`Profit = Revenue − Cost\`, contribution margin, and breakeven cases (*zepto* & *starbucks* cases).
+• **Week 3 — Market Entry & Guesstimates:** Practice 3C/4P/Porter's 5 Forces + 5 bottom-up & top-down guesstimates from **Resources Hub**.
+• **Week 4 — M&A, Pricing & Synthesis:** Solve expert M&A synergy cases, review IIM A/B/C transcripts in **Drive Vault**, and time 20-min mock synthesis.`,
+      suggestions: [
+        "Give me a Consulting practice drill",
+        "Explain MECE & Issue Trees",
+        "How to approach guesstimates?",
+      ],
+    };
+  }
+
+  if (wantsPm && !wantsConsulting) {
+    return {
+      answer: `**4-Week Product Management Prep Roadmap (PMC Ace):**
+
+• **Week 1 — Product Thinking & Discovery:** Complete *PM Beginner Modules 1–2* (UX/Tech/Business, Double Diamond, JTBD, The Mom Test) and write 1 app teardown.
+• **Week 2 — PRDs & Prioritization:** Draft a crisp 1-page PRD (Goals, Non-Goals, Edge Cases) and practice **RICE, MoSCoW & Kano** trade-offs.
+• **Week 3 — Metrics, Funnels & RCA:** Master North Star + Guardrail metrics, AARRR, and Android-vs-iOS DAU drop RCA drills (*Spotify* & *Flipkart* cases).
+• **Week 4 — Growth, Pricing & AI PM:** Study **Flipkart WiRED PPI**, Experimentation (A/B tests), and AI PM (RAG, Evals, Token unit economics).`,
+      suggestions: [
+        "Give me a PM practice drill",
+        "How do I write a PRD?",
+        "How to solve a DAU drop (RCA)?",
+      ],
     };
   }
 
   return {
-    answer: `Great question! As **PMC Ace AI Mentor**, I can help you with core Product Management and Consulting concepts right away:
+    answer: `**4-Week Dual PM + Consulting Starter Plan (PMC Ace):**
 
-• **Product Management**: *What is PM*, *PRD writing*, *RICE / MoSCoW / Kano*, *North Star & AARRR metrics*, *RCA (DAU drop)*, *AI PM*.
-• **Consulting**: *MECE & Issue Trees*, *Profitability & Unit Economics*, *Market Entry (3C/4P/Porter's 5 Forces)*, *Guesstimates & TAM/SAM/SOM*, *M&A Synergies*.
-• **Interview Prep**: *Resume tips*, *PPT deck structure*, *Finance fundamentals (EBITDA, LTV/CAC)*.`,
+• **Week 1 — Shared Core:** Learn MECE issue trees + User Discovery (JTBD, Mom Test) — structured problem solving powers both tracks.
+• **Week 2 — Execution & Math:** Write a 1-page **PRD** + practice **Profitability & Guesstimates** (India population, urban/rural splits, unit economics).
+• **Week 3 — Case Teardowns:** Solve 2 PM teardowns (**Flipkart Discovery**, **Spotify India**) and 2 Consulting cases (**Zepto Unit Economics**, **Market Entry**).
+• **Week 4 — Interview Polish:** Take both interactive Quizzes, review **3-Statement Finance**, and polish a quantified 1-page XYZ resume.`,
     suggestions: [
-      "What is PMC Ace?",
+      "4-week Product Management study plan",
+      "4-week Consulting study plan",
+      "Quiz me on a PM or Consulting concept",
+    ],
+  };
+}
+
+function buildDrillReply(q: string, priorAssistantTexts: string[]): LocalAiReply {
+  const wantsConsulting = /\b(consult|profit|market entry|mece|ebitda|guesstimate|finance)\b/i.test(q);
+  const wantsPm = /\b(pm|product|prd|rice|rca|dau|metric|circles)\b/i.test(q);
+  const wantsFinanceOrGuess = /\b(guesstimate|finance|ebitda|ltv|cac|sizing)\b/i.test(q);
+
+  if (wantsFinanceOrGuess) {
+    const unusedFin = FINANCE_MODULES.find(
+      (f) => !priorAssistantTexts.some((t) => t.includes(f.title))
+    );
+    if (unusedFin) {
+      return {
+        answer: `**Quick Finance & Estimation Drill — ${unusedFin.title} (${unusedFin.badge}):**
+
+**Try answering first:** How does **${unusedFin.title}** connect revenue, costs, or cash flow in a case?
+
+**Summary:** ${unusedFin.summary}
+
+**Key Equations to Know:**
+${unusedFin.formulas.map((eq) => `• \`${eq}\``).join("\n")}
+
+Want to test a live guesstimate? Estimate *daily quick-commerce orders in Bhopal*!`,
+        suggestions: [
+          "Show Bhopal quick-commerce guesstimate",
+          "Give me another practice drill",
+          "Explain LTV vs CAC",
+        ],
+      };
+    }
+  }
+
+  const pool =
+    wantsConsulting && !wantsPm
+      ? CONSULTING_QUIZ
+      : wantsPm && !wantsConsulting
+      ? PM_QUIZ
+      : [...PM_QUIZ, ...CONSULTING_QUIZ];
+
+  const picked =
+    pool.find((item) => !priorAssistantTexts.some((t) => t.includes(item.question))) ||
+    pool[priorAssistantTexts.length % pool.length];
+
+  const opts = picked.options
+    .map((o, i) => `${String.fromCharCode(65 + i)}. ${o}`)
+    .join("\n");
+
+  return {
+    answer: `**Practice Interview Drill:**
+
+**Question:** ${picked.question}
+
+${opts}
+
+**Answer:** **${String.fromCharCode(65 + picked.correctIndex)}. ${picked.options[picked.correctIndex]}**
+**Why:** ${picked.explanation}`,
+    suggestions: [
+      "Give me another practice drill",
+      "Give me a Consulting practice drill",
+      "Quiz me on Guesstimates & Finance",
+    ],
+  };
+}
+
+const KNOWLEDGE_BASE: KnowledgeEntry[] = [
+  {
+    keywords: ["hi", "hello", "hey", "hii", "namaste", "help", "what can you do"],
+    answer: `Hi! I'm **PMC Ace AI Mentor**. Ask me anything across Product Management & Strategy Consulting — no API key needed for built-in Q&A (or add your Gemini key via the key icon above for open-ended custom prompts):
+
+• **PM Prep:** PRD writing, CIRCLES design, RICE/MoSCoW/Kano, North Star & Guardrails, RCA (DAU drop), A/B testing, Pricing, AI PM.
+• **Consulting Prep:** MECE & Issue Trees, Profitability, Market Entry (3C/4P/Porter's), M&A Synergies, Guesstimates, Finance (EBITDA, Cash Flow).
+• **Cases & Vault:** Ask about **Zepto**, **Flipkart WiRED PPI**, **Blinkit**, **Spotify**, **Netflix**, **RazorpayX**, **IIM Casebooks**, or ask for a **4-week study plan** / **practice drill**!`,
+    suggestions: [
+      "Suggest a 4-week study plan",
+      "Give me a PM practice drill",
+      "Explain Flipkart WiRED PPI case",
+      "How to approach guesstimates?",
+    ],
+  },
+  {
+    keywords: ["pmc", "pmc ace", "ace", "what is this", "about"],
+    answer: `**PMC Ace** is a focused Product Management & Strategy Consulting preparation hub covering two full tracks:
+
+• **Product Management:** Beginner-to-Expert roadmaps (9 modules), 14 real PM case studies (including **Flipkart WiRED PPI Winner**, Spotify, Blinkit, Netflix, Meta), cheat sheets, and interactive quizzes.
+• **Management & Strategy Consulting:** 9 structured modules, 10 consulting case studies (**Zepto Unit Economics**, RazorpayX, Airtel, FMCG), guesstimates, and industry primers.
+• **Resources Hub & Drive Vault:** 6-slide PPT blueprints, 8-sector industry primers, 3-Statement Finance handbook, PRD/AI PM guides, and curated IIM/B-school casebooks.`,
+    suggestions: [
+      "PM vs Consulting: which should I pick?",
+      "Suggest a 4-week study plan",
+      "Which companies hire for PM & Consulting?",
+    ],
+  },
+  {
+    keywords: ["pm vs consulting", "difference", "compare", "which track", "which should i pick"],
+    answer: `**Product Management vs Consulting — Quick Breakdown:**
+
+${COMPARISON_ROWS.map((r) => `• **${r.dimension}:** *PM* — ${r.pm} | *Consulting* — ${r.consulting}`).join("\n")}
+
+**Bottom line:** Choose **PM** if you want to own one product deeply with engineering & design; choose **Consulting** if you enjoy structured business math, fast-paced industry variety, and executive storytelling. Both share structured problem-solving at their core!`,
+    suggestions: [
+      "Suggest a 4-week PM study plan",
+      "Suggest a 4-week Consulting study plan",
+      "Which companies hire for PM & Consulting?",
+    ],
+  },
+  {
+    keywords: [
+      "what is pm",
+      "product manager",
+      "product management",
+      "double diamond",
+      "jtbd",
+      "mom test",
+      "mvp",
+      "pmf",
+      "product market fit",
+      "discovery",
+    ],
+    answer: `**Product Management & Discovery Essentials:**
+A PM owns the **What** and **Why** at the intersection of **UX (Desirable)**, **Tech (Feasible)**, and **Business (Viable)**.
+
+• **Double Diamond:** Explore *Discover → Define* (Problem Space) thoroughly before jumping into *Develop → Deliver* (Solution Space).
+• **Jobs-To-Be-Done (JTBD):** *"When [situation], I want [motivation], so I can [expected outcome]."*
+• **The Mom Test:** Ask about past real behavior (*"Walk me through the last time you ordered groceries"*) rather than hypotheticals (*"Would you use X?"*).
+• **MVP & PMF:** Test your riskiest assumption with the smallest build; Product-Market Fit shows up as flattening retention cohorts and organic referrals.`,
+    suggestions: [
+      "How do I write a PRD?",
+      "Explain CIRCLES product design framework",
+      "Explain RICE prioritization",
+    ],
+  },
+  {
+    keywords: ["circles", "product design", "design question", "improve product", "favorite product"],
+    answer: `**Cracking Product Design Interviews with CIRCLES:**
+
+1. **C — Comprehend:** Clarify goal, platform, geography, and constraints (*"Are we optimizing engagement or monetization in India?"*).
+2. **I — Identify Personas:** Pick 2–3 distinct cohorts (avoid vague "all users") and select 1 underserved priority segment.
+3. **R — Report Needs:** Map user journey & 3–4 sharp pain points.
+4. **C — Cut (Prioritize):** Pick the highest-severity pain point.
+5. **L — List Solutions:** Brainstorm 3 creative ideas (1 safe, 1 bold/AI-powered, 1 ecosystem play).
+6. **E — Evaluate Trade-offs:** Compare impact vs effort/risks (e.g., RICE) and define **North Star + Guardrail metrics**.
+7. **S — Summarize:** Restate chosen persona, top solution, and rollout MVP.`,
+    suggestions: [
+      "Explain Netflix for Senior Citizens case",
+      "Explain Meta Park Connect case",
+      "Explain RICE prioritization",
+    ],
+  },
+  {
+    keywords: ["prd", "requirements", "user story", "user stories", "non-goals", "acceptance criteria"],
+    answer: `**How to Write a Crisp 1-Page PRD (Product Requirements Document):**
+
+${PRD_SECTIONS.map((s) => `• **${s.step}:** ${s.detail}`).join("\n")}`,
+    suggestions: [
+      "Explain RICE and MoSCoW",
+      "What are guardrail metrics?",
+      "AI Product Management basics",
+    ],
+  },
+  {
+    keywords: ["rice", "moscow", "kano", "ice", "prioritize", "prioritization", "backlog"],
+    answer: `**Top Prioritization Frameworks for PMs:**
+
+• **RICE Score** = \`(Reach × Impact × Confidence) / Effort\` — best for ranking quantitative roadmap ideas objectively.
+• **MoSCoW** = *Must-have, Should-have, Could-have, Won't-have* — ideal for locking strict MVP sprint boundaries.
+• **Kano Model** = Splits features into *Basic (Must-be)* (failure causes anger), *Performance (Linear)*, and *Delighters (Unexpected wow)*.
+• **ICE Score** = \`Impact × Confidence × Ease\` — faster lightweight scoring for growth experiments.`,
+    suggestions: [
+      "How do I write a PRD?",
+      "How to solve a DAU drop (RCA)?",
+      "Give me a PM practice drill",
+    ],
+  },
+  {
+    keywords: [
+      "north star",
+      "metric",
+      "metrics",
+      "guardrail",
+      "aarrr",
+      "heart",
+      "ab test",
+      "a/b",
+      "experiment",
+      "retention",
+      "churn",
+      "cohort",
+      "funnel",
+      "conversion",
+    ],
+    answer: `**PM Metrics, Funnels & Experimentation:**
+
+• **North Star Metric (NSM):** Single metric capturing real user value (Spotify: *Time Spent Listening*; Zepto: *Weekly Orders Delivered*). Always pair with **Guardrail Metrics** (uninstalls, crash rate, refund rate, latency).
+• **AARRR Funnel:** Acquisition → Activation (*Aha! moment*) → Retention (D1/D7/D30 cohort curve) → Referral → Revenue.
+• **HEART Framework:** Happiness, Engagement, Adoption, Retention, Task Success.
+• **A/B Testing:** Define hypothesis, primary + guardrail metric, sample size & duration (min 1–2 full weekly cycles), and avoid peeking early (Novelty effect).`,
+    suggestions: [
+      "How to solve a DAU drop (RCA)?",
+      "Explain Spotify India conversion case",
+      "Give me a PM practice drill",
+    ],
+  },
+  {
+    keywords: ["rca", "root cause", "dau", "drop", "decline", "dropped"],
+    answer: `**Step-by-Step Root Cause Analysis (RCA) — "Metric Dropped X%":**
+
+1. **Clarify & Scope:** Exact metric definition, absolute vs %, timeframe (sudden vs gradual), platform (Android/iOS/Web), geography, and user segment (new vs repeat).
+2. **Data Integrity Check:** Rule out logging/telemetry outages or denominator changes first.
+3. **Internal Factors:** Recent app release, crash spikes, OTP/UPI payment gateway failures, broken search/recommendation ranker, pricing or UI changes.
+4. **External Factors:** Seasonality/festivals/exams, competitor promo blitz, regulatory bans, ISP/network outages.
+5. **Hypothesize & Validate:** Inspect funnel step-by-step (*Open → Search → Cart → Checkout*) to isolate the exact breaking step before proposing fixes.`,
+    suggestions: [
+      "Explain Flipkart Product Discovery case",
+      "What are guardrail metrics?",
+      "Give me a PM practice drill",
+    ],
+  },
+  {
+    keywords: ["pricing", "monetize", "monetization", "freemium", "subscription", "gtm", "go to market", "launch"],
+    answer: `**Product Pricing, Monetization & Go-To-Market (GTM):**
+
+• **3 Core Pricing Lenses:** *Cost-plus* (margin floor), *Competitor-anchored* (market ceiling), and *Value-based* (willingness to pay — best for SaaS & tech).
+• **Models:** Freemium (Spotify/Notion), Tiered SaaS (per seat/usage), Take-rate / Commission (marketplaces like Swiggy/Zomato), Subscriptions / Loyalty (Zomato Gold).
+• **GTM Launch Checklist:** Target Beachhead ICP → Positioning & Messaging → Acquisition Channels (Organic, Referral, Paid, Partnerships) → Beta Rollout → Launch North Star + CAC Payback tracking.`,
+    suggestions: [
+      "Explain Spotify India conversion case",
+      "Explain Market Entry & 3C/4P",
+      "Explain LTV vs CAC",
+    ],
+  },
+  {
+    keywords: ["ai", "ai pm", "llm", "rag", "eval", "evals", "fine-tuning", "agent", "genai", "api", "system design", "tech for pm", "token"],
+    answer: `**AI Product Management & Tech Fundamentals:**
+
+${AI_PM_GUIDE.map((item) => `• **${item.pillar}:** ${item.points.join(" ")}`).join("\n")}
+
+• **Tech Basics for PM Interviews:** Know 3-tier architecture (Client ↔ API Gateway ↔ Service/DB), REST vs WebSockets, Latency vs Throughput, Caching (Redis), and SQL vs NoSQL trade-offs.`,
+    suggestions: [
+      "How do I write a PRD?",
+      "Explain FMCG AI & Digital Supply Chain case",
+      "Show PM Drive books & guides",
+    ],
+  },
+  {
+    keywords: ["mece", "issue tree", "pyramid", "so-what", "so what", "structure", "structuring", "hypothesis"],
+    answer: `**MECE, Issue Trees & Minto Pyramid Principle:**
+
+• **MECE** (*Mutually Exclusive, Collectively Exhaustive*): Zero overlap between branches, zero gaps in total coverage. Example: \`0–18 | 19–35 | 36–60 | 60+\` is MECE; \`Students | Techies | Metro Users\` overlaps!
+• **Issue Tree:** Breaks an ambiguous problem into math or logical drivers (e.g., \`Profit = Revenue − Costs\`).
+• **Hypothesis-Driven Solving:** State your working hypothesis early, test the biggest branch first, and prune dead branches cleanly.
+• **Minto Pyramid Principle:** Lead executive synthesis with your **Recommendation ("Answer First")**, backed by 2–3 quantified pillars and key risks.`,
+    suggestions: [
+      "How to solve a profitability case?",
+      "How to approach guesstimates?",
+      "Give me a Consulting practice drill",
+    ],
+  },
+  {
+    keywords: ["profitability", "profit", "cost", "revenue", "breakeven", "contribution margin", "unit economics", "aov", "payback"],
+    answer: `**Profitability & Unit Economics Framework:**
+
+Start with: **Profit = (Price × Volume) − (Fixed Costs + Variable Costs)**
+• **Revenue Drivers:** Check price realization, order frequency, discount leakage, and **product/channel mix shift** (high-volume low-margin SKUs diluting profit).
+• **Cost Drivers:** Fixed (store/dark-store rent, core tech, corporate SG&A) vs Variable (COGS, packaging, rider payout, payment MDR, returns).
+• **Core Unit Metrics:**
+  - \`Contribution Margin (CM) = Net Revenue/order − Variable Cost/order\`
+  - \`Breakeven Volume = Fixed Costs / CM\`
+  - \`CAC Payback (months) = CAC / (Monthly ARPU × Gross Margin %)\``,
+    suggestions: [
+      "Explain Zepto Unit Economics case",
+      "Explain 3-Statement Finance basics",
+      "Give me a Consulting practice drill",
+    ],
+  },
+  {
+    keywords: ["guesstimate", "market sizing", "tam", "sam", "som", "estimate", "sizing", "bhopal", "delhi"],
+    answer: `**How to Ace Guesstimates & Market Sizing:**
+
+**1. Key India Benchmarks to Memorize:**
+${GUESSTIMATE_BENCHMARKS.slice(0, 6).map((b) => `• **${b.label}:** ${b.value} (${b.note})`).join("\n")}
+
+**2. 4-Step Execution:** Clarify geography/timeframe/units → Pick **Top-Down** (Population funnel) or **Bottom-Up** (Supply capacity bottleneck) → State round assumptions explicitly → Sanity-check per-capita output!
+
+**3. Worked Examples Available in Resources Hub:**
+${GUESSTIMATE_EXAMPLES.map((g) => `• **${g.title}** (*${g.approach}*): ${g.steps[g.steps.length - 1]}`).join("\n")}`,
+    suggestions: [
+      "Show Bhopal quick-commerce guesstimate",
+      "Explain Market Entry & 3C/4P",
+      "Quiz me on Guesstimates & Finance",
+    ],
+  },
+  {
+    keywords: [
+      "market entry",
+      "3c",
+      "4p",
+      "porter",
+      "five forces",
+      "m&a",
+      "synergy",
+      "merger",
+      "acquisition",
+      "bcg matrix",
+      "ansoff",
+      "swot",
+      "value chain",
+    ],
+    answer: `**Market Entry, M&A & Strategy Frameworks:**
+
+• **Market Entry 4-Pillar Check:**
+  1. *Market Attractiveness:* TAM/SAM/SOM, growth %, margin pool.
+  2. *Competition (Porter's 5 Forces):* Rivalry, New Entrants, Substitutes, Buyer Power, Supplier Power.
+  3. *Capabilities (3C):* Company strengths, Customer pain, Competitor white spaces.
+  4. *Entry Mode & GTM (4P):* Build organically vs Acquire vs JV/Partnership + Product, Price, Place, Promotion.
+• **M&A Cases:** \`Deal Value = Standalone Value + Revenue Synergies (cross-sell/geo) + Cost Synergies (shared supply chain/SG&A) − Integration & Cultural Risk\`.
+• **Growth Matrices:** *Ansoff* (Market Penetration, Market Dev, Product Dev, Diversification) & *BCG* (Stars, Cash Cows, Question Marks, Dogs).`,
+    suggestions: [
+      "Explain RazorpayX B2B expansion case",
+      "Explain MECE & Issue Trees",
+      "Give me a Consulting practice drill",
+    ],
+  },
+  {
+    keywords: ["finance", "p&l", "income statement", "balance sheet", "cash flow", "ebitda", "working capital", "ltv", "cac", "roe", "roce", "dcf"],
+    answer: `**3-Statement Finance & Ratios Essentials:**
+
+${FINANCE_MODULES.map(
+  (f) => `• **${f.title}:** ${f.summary} (Key: \`${f.formulas[0]}\`)`
+).join("\n")}
+
+**Must-Know Ratios:**
+• \`LTV = (ARPU × Gross Margin %) / Monthly Churn\` (Healthy target: **LTV:CAC ≥ 3:1**)
+• \`Free Cash Flow = Operating Cash Flow − CapEx\`
+• \`Working Capital = Current Assets − Current Liabilities\``,
+    suggestions: [
+      "Quiz me on Guesstimates & Finance",
+      "How to solve a profitability case?",
+      "Explain Zepto Unit Economics case",
+    ],
+  },
+  {
+    keywords: ["pei", "behavioral", "star", "why consulting", "why pm", "tell me about yourself", "strength", "weakness", "conflict", "leadership"],
+    answer: `**Behavioral / PEI & Fit Interview Guide (STAR-L):**
+
+• **Structure Every Story with STAR-L:** *Situation* (20s) → *Task* (your specific ownership) → *Action* (what *you* did, trade-offs, stakeholder alignment) → *Result* (quantified impact) → *Learning*.
+• **"Why PM?"** Highlight user empathy, structured prioritization, shipping/building ownership, and analytical product curiosity (reference a product teardown you wrote!).
+• **"Why Consulting?"** Highlight structured problem solving (MECE), steep multi-industry learning curve, client impact, and teamwork under tight deadlines.
+• **Prep 4 Core Stories:** Leadership/Initiative, Conflict Resolution, Failure & Recovery, and Measurable Analytical Impact.`,
+    suggestions: [
+      "How to make an interview-ready resume?",
+      "Suggest a 4-week study plan",
+      "Which companies hire for PM & Consulting?",
+    ],
+  },
+  {
+    keywords: ["resume", "cv", "ats", "ppt", "deck", "slide", "action title", "competition"],
+    answer: `**Resume & Case Competition PPT Blueprint:**
+
+**1-Page Resume Rules:**
+${RESUME_CHECKLIST.dos.slice(0, 3).map((d) => `• ${d}`).join("\n")}
+
+**6-Slide Competition Deck Structure:**
+${PPT_SLIDE_TEMPLATES.map((s) => `• **${s.slide}:** ${s.purpose}`).join("\n")}`,
+    suggestions: [
+      "Explain Flipkart WiRED PPI case",
+      "Show PM & Consulting Drive books",
+      "Behavioral / PEI interview guide",
+    ],
+  },
+  {
+    keywords: ["company", "companies", "hiring", "recruiters", "google", "mckinsey", "bain", "bcg", "atlassian", "amazon"],
+    answer: `**Top Companies & Interview Focus:**
+
+${RELATED_COMPANIES.map(
+  (g) =>
+    `**${g.label}:**\n` +
+    g.companies.map((c) => `• **${c.name}** — ${c.focus}`).join("\n")
+).join("\n\n")}`,
+    suggestions: [
+      "Suggest a 4-week study plan",
+      "Explain Flipkart WiRED PPI case",
+      "Give me a PM practice drill",
+    ],
+  },
+  {
+    keywords: ["book", "books", "casebook", "iim", "drive", "pdf", "resources", "material"],
+    answer: `**Top Books & Casebooks in PMC Ace Drive Vault:**
+
+**Product Management:**
+${PM_DRIVE_RESOURCES.slice(0, 5).map((r) => `• **${r.title}** (*${r.category}*) — ${r.summary}`).join("\n")}
+
+**Consulting:**
+${CONSULTING_DRIVE_RESOURCES.slice(0, 5).map((r) => `• **${r.title}** (*${r.category}*) — ${r.summary}`).join("\n")}
+
+Open any of these directly from **Resources Hub → Google Drive Prep Vault** or the PM/Consulting track pages!`,
+    suggestions: [
+      "Suggest a 4-week study plan",
       "Explain MECE & Issue Trees",
       "How do I write a PRD?",
+    ],
+  },
+];
+
+function searchDynamicSiteContent(question: string): {
+  score: number;
+  reply: LocalAiReply;
+} | null {
+  const tokens = tokenize(question);
+  if (tokens.length === 0) return null;
+
+  let bestScore = 0;
+  let bestReply: LocalAiReply | null = null;
+
+  // 1. Search Case Studies (24 cases)
+  for (const c of ALL_CASE_STUDIES) {
+    const titleScore = scoreTokens(tokens, `${c.company} ${c.title} ${c.badge}`);
+    const bodyScore = scoreTokens(
+      tokens,
+      `${c.subtitle} ${c.industry} ${c.frameworkUsed} ${c.problemStatement}`
+    );
+    const total = titleScore * 2 + bodyScore;
+    if (total > bestScore) {
+      bestScore = total;
+      bestReply = formatCaseStudyReply(c);
+    }
+  }
+
+  // 2. Search Cheat Sheet Terms
+  const allTerms: Array<{
+    term: CheatSheetTerm;
+    track: "Product Management" | "Consulting";
+  }> = [
+    ...PM_CHEAT_SHEET.map((term) => ({
+      term,
+      track: "Product Management" as const,
+    })),
+    ...CONSULTING_CHEAT_SHEET.map((term) => ({
+      term,
+      track: "Consulting" as const,
+    })),
+  ];
+  for (const entry of allTerms) {
+    const nameScore = scoreTokens(tokens, entry.term.term) * 3;
+    const defScore = scoreTokens(
+      tokens,
+      `${entry.term.shortDef} ${entry.term.example} ${entry.term.category}`
+    );
+    const total = nameScore + defScore;
+    if (total > bestScore) {
+      bestScore = total;
+      bestReply = formatCheatSheetReply(entry.term, entry.track);
+    }
+  }
+
+  // 3. Search Industry Primers
+  const wantsIndustry = /\b(industry|sector|primer|market size)\b/i.test(question);
+  for (const p of INDUSTRY_PRIMERS) {
+    const sectorHits = scoreTokens(tokens, p.sector);
+    const total =
+      sectorHits * (wantsIndustry ? 4 : 3) +
+      scoreTokens(tokens, `${p.marketSize} ${p.valueChain} ${p.keyPlayers} ${p.driversAndRisks}`);
+    if (sectorHits > 0 && total > bestScore) {
+      bestScore = total;
+      bestReply = {
+        answer: `**Industry Primer — ${p.sector}**
+
+• **Market Size & Growth:** ${p.marketSize}
+• **Value Chain:** ${p.valueChain}
+• **Key Players:** ${p.keyPlayers}
+• **Drivers & Risks:** ${p.driversAndRisks}`,
+        suggestions: [
+          "Explain Market Entry & 3C/4P",
+          "How to approach guesstimates?",
+          "Give me a Consulting practice drill",
+        ],
+      };
+    }
+  }
+
+  // 4. Search Roadmap Modules
+  const allModules: Array<{
+    mod: RoadmapModule;
+    track: "Product Management" | "Consulting";
+    level: string;
+  }> = [
+    ...PM_ROADMAP.flatMap((tier) =>
+      tier.modules.map((mod) => ({
+        mod,
+        track: "Product Management" as const,
+        level: tier.level,
+      }))
+    ),
+    ...CONSULTING_ROADMAP.flatMap((tier) =>
+      tier.modules.map((mod) => ({
+        mod,
+        track: "Consulting" as const,
+        level: tier.level,
+      }))
+    ),
+  ];
+  for (const entry of allModules) {
+    const total =
+      scoreTokens(tokens, entry.mod.title) * 2 +
+      scoreTokens(
+        tokens,
+        `${entry.mod.summary} ${entry.mod.topics.join(" ")} ${entry.mod.studyNotes.join(" ")}`
+      );
+    if (total > bestScore) {
+      bestScore = total;
+      bestReply = formatModuleReply(entry.mod, entry.track, entry.level);
+    }
+  }
+
+  // 5. Search Guesstimate Examples directly
+  for (const g of GUESSTIMATE_EXAMPLES) {
+    const total = scoreTokens(tokens, `${g.title} ${g.approach} ${g.steps.join(" ")}`) * 2;
+    if (total > bestScore) {
+      bestScore = total;
+      bestReply = {
+        answer: `**Worked Guesstimate — ${g.title}** (*${g.approach}*)
+
+${g.steps.map((s, idx) => `${idx + 1}. ${s}`).join("\n")}`,
+        suggestions: [
+          "How to approach guesstimates?",
+          "Give me a Consulting practice drill",
+          "Explain 3-Statement Finance basics",
+        ],
+      };
+    }
+  }
+
+  return bestReply && bestScore >= 4 ? { score: bestScore, reply: bestReply } : null;
+}
+
+export function answerBasicQuestion(
+  question: string,
+  priorAssistantTexts: string[] = []
+): LocalAiReply {
+  const q = question.toLowerCase().trim();
+
+  // Priority 1: Study Plan / Starter Path / Practice Drills
+  if (
+    /\b(study plan|4-week|4 week|prep plan|where should a beginner start|beginner start|roadmap plan)\b/i.test(
+      q
+    )
+  ) {
+    return buildStudyPlanReply(q);
+  }
+
+  if (/\b(drill|drills|quiz me|practice question|test me|give me another|mock question)\b/i.test(q)) {
+    return buildDrillReply(q, priorAssistantTexts);
+  }
+
+  // Priority 2: Score Curated Knowledge Base
+  let bestKbEntry: KnowledgeEntry | null = null;
+  let bestKbScore = 0;
+
+  for (const entry of KNOWLEDGE_BASE) {
+    let score = 0;
+    for (const kw of entry.keywords) {
+      if (kw.includes(" ")) {
+        if (q.includes(kw)) score += kw.split(" ").length * 3;
+      } else if (new RegExp(`\\b${kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(q)) {
+        score += 4;
+      } else if (q.includes(kw) && kw.length >= 4) {
+        score += 2;
+      }
+    }
+    if (score > bestKbScore) {
+      bestKbScore = score;
+      bestKbEntry = entry;
+    }
+  }
+
+  // Priority 3: Score Dynamic Site Content (Cases, Terms, Primers, Modules, Guesstimates)
+  const dynamicMatch = searchDynamicSiteContent(question);
+
+  // Pick whichever is more specific (prefer dynamic case/term match when user names a specific company/term)
+  if (dynamicMatch && (!bestKbEntry || dynamicMatch.score > bestKbScore + 2)) {
+    return dynamicMatch.reply;
+  }
+
+  if (bestKbEntry && bestKbScore >= 2) {
+    return {
+      answer: bestKbEntry.answer,
+      suggestions: bestKbEntry.suggestions,
+    };
+  }
+
+  if (dynamicMatch) {
+    return dynamicMatch.reply;
+  }
+
+  // Smart fallback with topic ideas & Gemini key hint
+  return {
+    answer: `I didn't find an exact match for **"${question.trim()}"** in the built-in offline library, but here is what I can walk you through right away:
+
+• **Specific Cases:** Ask about *Zepto*, *Flipkart WiRED PPI*, *Blinkit*, *Spotify*, *RazorpayX*, *Netflix*, *Meta*, *Starbucks*, or *FMCG Analytics*.
+• **PM Topics:** *PRD writing*, *CIRCLES design*, *RICE / Kano / MoSCoW*, *North Star & Guardrail metrics*, *RCA (DAU drop)*, *A/B Testing*, *Pricing*, *AI PM*.
+• **Consulting & Finance:** *MECE & Issue Trees*, *Profitability*, *Market Entry (3C/4P/Porter's)*, *M&A*, *Guesstimates*, *EBITDA / Cash Flow / LTV:CAC*.
+• **Open-Ended Custom Prompts:** Click the **key icon** in the top bar of this chat to paste a free Gemini API key for live open-ended answers on any custom prompt!`,
+    suggestions: [
+      "Suggest a 4-week study plan",
+      "Give me a PM practice drill",
+      "Explain Flipkart WiRED PPI case",
       "How to approach guesstimates?",
     ],
   };
